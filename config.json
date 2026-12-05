@@ -1,0 +1,25 @@
+{
+  "provider": "apify",
+  "reviews_limit": 100,
+  "reviews_limit_update": 30,
+  "locals": [
+    {
+      "id": "manacor",
+      "name": "Manacor 51A",
+      "url": "PEGA_AQUI_EL_ENLACE_DE_GOOGLE_MAPS_DE_MANACOR_51A",
+      "place_id": ""
+    },
+    {
+      "id": "darder",
+      "name": "Josep Darder 9",
+      "url": "PEGA_AQUI_EL_ENLACE_DE_GOOGLE_MAPS_DE_JOSEP_DARDER_9",
+      "place_id": ""
+    },
+    {
+      "id": "balmes",
+      "name": "Jaume Balmes 33",
+      "url": "PEGA_AQUI_EL_ENLACE_DE_GOOGLE_MAPS_DE_JAUME_BALMES_33",
+      "place_id": ""
+    }
+  ]
+}
