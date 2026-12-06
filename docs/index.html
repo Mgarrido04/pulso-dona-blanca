@@ -130,6 +130,13 @@ button{font:inherit;color:inherit}
 .rtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px}
 .tab{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:.9rem;min-height:40px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--ink2);flex:1 1 200px;min-width:0}
+.filters select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.starbox{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--ink2)}
+.starbox select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.rcount{font-size:.88rem;color:var(--ink2);margin:6px 0 2px}
 .tab[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .rev{display:flex;flex-direction:column;gap:8px;padding:16px 0;border-top:1px solid var(--line)}
 .rev:first-child{border-top:0;padding-top:4px}
@@ -166,6 +173,10 @@ button{font:inherit;color:inherit}
       <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="label" id="menuLabel">Todos los locales</span>
     </button>
+    <label class="starbox">
+      <span class="starlbl">Estrellas</span>
+      <select id="starSel" aria-label="Filtrar por número de estrellas"></select>
+    </label>
     <div class="menu" id="menu" hidden></div>
   </nav>
 
@@ -216,6 +227,15 @@ button{font:inherit;color:inherit}
         <h2>Reseñas</h2>
         <div class="tabs" id="tabs" role="group" aria-label="Filtrar reseñas"></div>
       </div>
+      <div class="filters">
+        <label>Ordenar por
+          <select id="sortSel">
+            <option value="new">Más recientes primero</option>
+            <option value="old">Más antiguas primero</option>
+          </select>
+        </label>
+      </div>
+      <p class="rcount" id="rcount" aria-live="polite"></p>
       <div id="recent"></div>
       <button class="btn" id="more" type="button" hidden>Ver más reseñas</button>
     </section>
@@ -274,7 +294,7 @@ function analyze(text,rating){
 }
 
 /* ---------- estado y utilidades ---------- */
-let reviews=[];let filter="all";let rfilter="all";let shown=8;let loaded=false;let current="resumen";
+let reviews=[];let filter="all";let rfilter="all";let sfilter="all";let sortDir="new";let shown=8;let loaded=false;let current="resumen";
 const $=id=>document.getElementById(id);
 const el=(tag,props,...kids)=>{const e=document.createElement(tag);
   if(props)for(const k in props){if(k==="class")e.className=props[k];else if(k==="text")e.textContent=props[k];else if(k.startsWith("on"))e[k]=props[k];else e.setAttribute(k,props[k]);}
@@ -283,7 +303,9 @@ const pct=(a,b)=>b?Math.round(a*100/b):0;
 const dec=(n,d=1)=>n.toFixed(d).replace(".",",");
 const plural=(n,one,many)=>n+" "+(n===1?one:many);
 const fmtDate=d=>{const [y,m,dd]=d.split("-");return dd+"/"+m+"/"+y;};
-const filtered=()=>filter==="all"?reviews:reviews.filter(r=>r.local===filter);
+const sOK=r=>sfilter==="all"||r.rating===Number(sfilter);
+const inLocal=()=>filter==="all"?reviews:reviews.filter(r=>r.local===filter);
+const filtered=()=>inLocal().filter(sOK);
 const avgStars=rs=>{const x=rs.filter(r=>r.rating);return x.length?x.reduce((a,r)=>a+r.rating,0)/x.length:null;};
 const dayNum=d=>Math.floor(new Date(d+"T00:00:00Z").getTime()/86400000);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -310,7 +332,7 @@ function renderMenu(){
   $("menuLabel").textContent=filter==="all"?"Todos los locales":(LNAME[filter]||"Todos los locales");
   const box=$("menu");box.textContent="";
   box.append(el("p",{class:"menu-title",text:"Ver los datos de…"}));
-  const items=[{id:"all",name:"Todos los locales",n:reviews.length},...LOCALS.map(l=>({id:l.id,name:l.name,n:reviews.filter(r=>r.local===l.id).length}))];
+  const items=[{id:"all",name:"Todos los locales",n:reviews.filter(sOK).length},...LOCALS.map(l=>({id:l.id,name:l.name,n:reviews.filter(r=>r.local===l.id&&sOK(r)).length}))];
   items.forEach(it=>box.append(el("button",{class:"item",type:"button","aria-pressed":String(filter===it.id),onclick:()=>{filter=it.id;shown=8;store.set("pulso-local",it.id);closeMenu();renderAll();$("menuBtn").focus();}},
     el("span",{text:it.name}),el("small",{text:plural(it.n,"reseña","reseñas")}))));
 }
@@ -376,10 +398,10 @@ function stacked(c,n,label){
 function renderByLocal(){
   const box=$("bylocal");box.textContent="";
   const ids=filter==="all"?LOCALS.map(l=>l.id):[filter];
-  const has=ids.filter(id=>reviews.some(r=>r.local===id));
+  const has=ids.filter(id=>reviews.some(r=>r.local===id&&sOK(r)));
   if(!has.length){box.append(el("p",{class:"empty",text:"Sin datos todavía."}));return;}
   has.forEach(id=>{
-    const rs=reviews.filter(r=>r.local===id);const n=rs.length;
+    const rs=reviews.filter(r=>r.local===id&&sOK(r));const n=rs.length;
     const c={positiva:0,neutra:0,negativa:0};rs.forEach(r=>c[r.label]++);
     const avg=avgStars(rs);
     box.append(el("div",{class:"row"},
@@ -449,15 +471,21 @@ function renderTrend(){
   box.append(s);
   say(keys.length-1);
 }
+const baseList=filtered;
 function renderTabs(){
-  const rs=filtered();const box=$("tabs");box.textContent="";
+  const rs=baseList();const box=$("tabs");box.textContent="";
   const cnt={all:rs.length,negativa:rs.filter(r=>r.label==="negativa").length,positiva:rs.filter(r=>r.label==="positiva").length};
   [["all","Todas"],["negativa","Negativas"],["positiva","Positivas"]].forEach(([id,name])=>{
     box.append(el("button",{class:"tab",type:"button","aria-pressed":String(rfilter===id),text:name+" ("+cnt[id]+")",onclick:()=>{rfilter=id;shown=8;renderTabs();renderRecent();}}));
   });
+  const sel=$("starSel"),all=inLocal();sel.textContent="";
+  sel.append(el("option",{value:"all",text:"Todas ("+all.length+")"}));
+  [5,4,3,2,1].forEach(n=>sel.append(el("option",{value:String(n),text:n+(n===1?" estrella":" estrellas")+" ("+all.filter(r=>r.rating===n).length+")"})));
+  sel.value=sfilter;$("sortSel").value=sortDir;
 }
 const stars=n=>n?"★".repeat(n)+"☆".repeat(5-n):"";
 const byDate=(a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0);
+const byDateAsc=(a,b)=>{if(!a.date!==!b.date)return a.date?-1:1;return (a.date||"").localeCompare(b.date||"")||(a.createdAt||0)-(b.createdAt||0);};
 function reviewItem(r){
   return el("div",{class:"rev"},
     el("div",{class:"rmeta"},
@@ -469,8 +497,9 @@ function reviewItem(r){
 }
 function renderRecent(){
   const box=$("recent");box.textContent="";
-  const all=filtered().filter(r=>rfilter==="all"||r.label===rfilter).sort(byDate);
+  const all=baseList().filter(r=>rfilter==="all"||r.label===rfilter).sort(sortDir==="old"?byDateAsc:byDate);
   const rs=all.slice(0,shown);
+  $("rcount").textContent=loaded?"Mostrando "+Math.min(shown,all.length)+" de "+plural(all.length,"reseña","reseñas"):"";
   if(!rs.length){box.append(el("div",{class:"empty",text:loaded?"No hay reseñas de este tipo.":"Cargando reseñas…"}));$("more").hidden=true;return;}
   rs.forEach(r=>box.append(reviewItem(r)));
   $("more").hidden=all.length<=shown;
@@ -484,6 +513,8 @@ function renderFirst(){
   $("seeNeg").textContent="Ver todas las negativas ("+neg.length+")";
 }
 $("more").onclick=()=>{shown+=8;renderRecent();};
+$("sortSel").addEventListener("change",e=>{sortDir=e.target.value;shown=8;renderRecent();});
+$("starSel").addEventListener("change",e=>{sfilter=e.target.value;shown=8;renderAll();});
 function renderAll(){renderMenu();renderHero();renderByLocal();renderFirst();renderTopics();renderTabs();renderRecent();if(current==="evolucion")renderTrend();}
 
 /* ---------- orden y nombres de los locales ----------
