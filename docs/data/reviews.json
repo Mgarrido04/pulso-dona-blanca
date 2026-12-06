@@ -1,0 +1,3527 @@
+{
+ "updated": "2026-12-06T00:10:19+00:00",
+ "locals": [
+  {
+   "id": "manacor",
+   "name": "Manacor 51A"
+  },
+  {
+   "id": "darder",
+   "name": "Josep Darder 9"
+  },
+  {
+   "id": "balmes",
+   "name": "Jaume Balmes 33"
+  },
+  {
+   "id": "inca",
+   "name": "Avinguda del Bisbe Llompart 164"
+  },
+  {
+   "id": "forti",
+   "name": "Francesc Marti i Mora 3c"
+  }
+ ],
+ "reviews": [
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2twV1h6TkZlRXMxZEV0UE9FVjVSbk5OVFc5WFpuYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Emily es muy amable y atenta, su atención se hace sentir a gusto",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tKVmJEazRNbWxsWmtrd2VqUnZUMkpzU1c5NFpHYxAB",
+   "local": "manacor",
+   "rating": 2,
+   "text": "",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pSWGJqQnVaVWswVEZoNVJEWkhPWEZIVERFM1UwRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "El Mejor Lugar Para Compartir 💯",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tRMlRrNUdVVFl4WlhaS1VtNTJZMEZZTkV0TlFYYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Un lugar muy agradable,donde puedes encontrar variedad de productos y comidas deliciosasss,súper recomendado,además la atención 10/10.",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xCUWFIWTNWVlEwVTFGNlQxUlZZMXBNUTNWVkxWRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Muy buena atención..",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2twclkwWlhjV3hxUW14WFRGOVVhREIzVEdaUU0wRRAB",
+   "local": "darder",
+   "rating": 1,
+   "text": "Muy buena la atención  por parte de ka señora Mónica",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tJMk1FbERPWFl0YW1oWFRqZFljbk0zYjFKMWJHYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Muy bueno todo, y la atención de la señora Mónica súper bien",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2s5eFNDMVBORGhGTkMxdFIyeGFjMGRST0VkNGJYYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Muy bueno todo y la atención de la señora Mónica muy buena",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xvdFFVeG5kMlZRVlc1SmJ6QnNlbWRZYVZOUFpuYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Muy buena atención y muy amables",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2sxZk5IbDRhVGxyY1RjMFZXaFFNRkp1UW04elUxRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Excelente servicio! Muy buena atención muy bien ambiente Y la comida! La señorita Valeria Excelente servicio!",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2sxMlIzVkZTRTFRZVZWSVQxcDJUalpPTjJwbVRXYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-05"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xkVWRWbFRSVFY0VVVwUWFrRTRVVkZUTldGRWRXYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy rico todo",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xOdmFEVnFPV3BTWm5CMlVVTTBZMFY1TjFKMWQxRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy buen servicio y buena atención muy rico todo",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xOck5qZDRUR0pSU1U5T1dVdEhORGx3TjNOWk9VRRAB",
+   "local": "manacor",
+   "rating": 4,
+   "text": "Las sopas del menú estaban muy buenas",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tWck5rWjBjWEkyY25SMFRVSk5Na3hXVld0aFJsRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Un sitio típico de Colombia , tome la comida y muy buen sabor y abundante variedad. El camarero muy eficiente y simpático<br>Muy recomendable !!😀😀",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tKTVpWbHNVMmN0Y1RKRWFHUmpVRVpEYkVSWVRrRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Fuy por la mañana a desayunar y me antendio Emily muy buen servicio fue encantadora volveré!",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2swNFlVNHRUM0pEZGpScVlsUm9lREl3T0hjMmFYYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25kb0xWWjRkbnBzY2xvNE5UZEljRnBIU1Y5NmJuYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Me encanta el servicio y la comida deliciosa.",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT21kNWNGTlpSRGxPYjNWaVFqWmFZVkpyYjBNelJVRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "La experiencia fue maravillosa buena atención y el verdadero sazon colombiana en su comida!!<br>Volvería sin duda alguna",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT210NFdXbzVVRkJHVlhCYU9FMWZOa1p3Vm5OSFkzYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT205M2MxQmlNVkJWU1dNdFVYVTBUa3h2VmxSVmNXYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Me atendió yinae sentí muy a gusto muy buena camarera muy amable volveré",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT25KaU5YQmFObUpQZG00NFVuZEdTMmxWZGt0MlRFRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Excelente atención muy buena comida  recomendado 100%",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xkWFMyeHVhbGt4VDFCbU5FczFPV3BEVlhCM2VGRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Me ha encantado , todo está delicioso y sobretodo la atención de uno de los camareros , llamado Santiago,  ha hecho que sea mejor la experiencia. Ha sido muy amable durante todo el servicio.",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25SdGQybEJWRTh0YVVJeFpXMDFUa1J3TVZKUE5tYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Muy buena atención ,buen camarero Santi muy atento",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25CTFR6UkdVRGt3VjJ0T01uZE1aMk16U2pGWU5uYxAB",
+   "local": "balmes",
+   "rating": 4,
+   "text": "Quiero destacar la excelente atención de Santi. Ha sido un camarero muy amable, atento & profesional. Da gusto encontrar personas que disfrutan de su trabajo y transmiten tanta simpatía. Sin duda, una experiencia para repetir.",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tSeWQyaExSelJmY21wSE4wOXlObXhEWWxFNFNHYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tSYVMwOXZWVTB3YVZCZmVESTBOa05xWDFkMFVHYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy buena atención",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tOU1RURlpTbFJTUkZaSmEzZFZXSEZ3V0U1blYwRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Todo muy bien 👍🏾",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2t3NVJHRTVaalZ4ZUd4bGVVUjBTMDlyTlVwSWFGRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pBMFVETmtVRzVpTlcxbmMxOXpaMHRVT0hscmRWRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25GVWRtSTJTME5MWW1GVFgydGliRWMyVFdVeVozYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Me encanto la mesera 10/10",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tsVWIydFlSMFJHTlRaaWVWbHZXWGR3Ym5KNlUxRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2toRWFWazRjRXhGZFVneVNXTmpjRmw0TW5CR1RWRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tkUU5EZENiV3BrVlRobk1FWTRVbTU0Wm1GQmIzYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tOeFlrTjNOWGwxT0hWek5qUlVWRTlrY0VwSmNrRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tGTVMydGxVelZDZGxkWU1rOHhORzV1TVZCT1kzYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Estaba todo muy rico y muy buena atención , de Sonia volveremos",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2pVd1JrZGphRU5YZWtOMmRWTlFNMDkxY0U1TlZHYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "la atención por parte de Sonia y lucia  excelente muy profesionales , atentas y muy simpáticas sitio recomendado 10/10 la comida espectacular",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21ocWNYSkRaMHBHZWpGTmNYVkJla054Tm1WUlUxRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Sonia y Luisa excelente trabajo",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xrMmQzVkhZWEF3YTNCNWQwdFNiemR6Y2pnMmJrRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "La comida buenísima y el servicio excepcional.<br>Sin duda volveremos!<br><br>Muchas gracias al camarero Santi por su atención.",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tGVFZHdGxjelIxYkZOZk0xZGlVWFZYUkdwNlltYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "¡Excelente empanadas y pan de bono! El servicio también estupendo, gracias Santiago por atendernos.",
+   "date": "2026-12-03"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xoaU1uRXROVE5rUVZKSVZtZDVjR1IwUkROeWQxRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tjMGFscHRPRVExTnkxNlV5MUpXR1EyZFhaR2RYYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25OTVFYQTFZVkJVUzBKU05UaGhhRTVhWDFaMUxWRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Uno de los mejores lugares sin duda para comer comida colombiana, me encanto su variedad, especialmente las salchipapas, además de un excelente servicio, la camarera Emily nos atendió con mucha amabilidad y un trato cercano que nos hizo sin duda querer volver.",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25GUGJ6ZEJVM1JKTXpJMlgxQmxMV1kwUldocmRXYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Un super servicio, el personal muy atento y la comida excelente. Visitó el establecimiento con frecuencia y la verdad siempre salgo satisfecho 😌😌😌",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25CWVZFVmxSSEpDWjA1NU1sSldjVVI0VlhablZGRRAB",
+   "local": "manacor",
+   "rating": 4,
+   "text": "",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT21Ka1JFbEhUbUpDV1ZWTWQxaHhSSGhGZGxsMVkzYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Excelente servicio",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT20xUVVXNUNZMUo0ZVRac2JqRTJPRzlMV0RobWIxRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT20wMGJWSlJjM2xSUjNWbWNrbE5WVkZ0UjI1MlUyYxAB",
+   "local": "manacor",
+   "rating": 1,
+   "text": "El otro dia un nuevo camarero estaba atendiendo a las personas de muy mala leche, como puede ser esto posible? Una vez mas, la atencion al publico sigue sin ser la mas correcta, sobre todo con camareras-os, que la arrogancia y la falta de profesionalismo no los deja evolucionar. Aparte de eso les importa un huevo hacer esperar a las personas mientras ellos estan ocupados a discutir o en ocaciones pendientes de sus telefonos mobiles. a ello agregarle la calidad y el precio de sus productos, que pareciera que en lugar de mejorar todo van en retroceso y es una lastima. Pero desafortunademente no sois los unicos! Esperemos que todo mejore! 🙏🏽",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2pOV1FXTXlkVkEyTFROd01sQmtOVFJNYkMxVVEwRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Es un bar apropiado para sudamericanos",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "forti:ChdDSUhNMG9nS0VJQ0FnSURlNmR6M2dRRRAB",
+   "local": "forti",
+   "rating": 3,
+   "text": "Buenos precios y atención",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xseVIzRjJXVVkwYVdORGRISklVa2hzU25Vd1dHYxAB",
+   "local": "darder",
+   "rating": 3,
+   "text": "",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2w5dVkzcFBaMkUwVDFObWJFSTNaMUZ3U1dOQk1WRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tGNlYzTmtaR2hOVDBWQmFHbHJkbVV5YlU1UGVYYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Excelente atención",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2pkbFRVdEVYelZFWW5KTGFTMVJVRTUyZVV0T1QwRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Doña blanca de Médico José Darder su camarera super maja muy buena atención trato muy cálido y Familiar recomendable al 💯😎🤗",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2pFM1VsZHRkMlZvVkd0cFlWUklkRlZsZUU4NFRrRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Muy buena atención la del camarero Santi 🙂",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21kYVpHeEtaSEl3TUVod2IxZFVWR3R0ZFZKclNYYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "¡Una experiencia excelente! 🇨🇴 La comida estaba deliciosa, todo muy rico y con ese auténtico sabor colombiano que te hace sentir como en casa. El ambiente fue muy agradable y, sobre todo, queremos destacar la atención de Santiago, que fue súper amable, atento y profesional en todo momento. Nos hizo sentir muy cómodos y estuvo pendiente de que no nos faltara nada. ¡Sin duda volveremos y lo recomendamos muchísimo!",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT213dGMwcHVNVXRWYzBwek4zbFllbWxMY21KRWRFRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Santi el camarero muy buena atención",
+   "date": "2026-12-02"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT201NlZrcE1hRjlSVFY5TVlXSlFZVXQwWWpORldrRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy buen servicio de los camareros , y las empadas y los pan de bonos muy ricos .",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xaVGNWbDBiRlY2Tms1ME4zQnRZVnBVTFZGNVJrRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Excelente la atención de Diego ❤️",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xCelNUYzFVMVZMUjJkd1luSnhNRmhMVGpVNU1HYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tzeE1XdFdablo2TFZad1RGb3laSFZoYVRSNmRFRRAB",
+   "local": "darder",
+   "rating": 3,
+   "text": "",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tOWGVqTjZXVGhpZFhabFRHWlpWbDh4VFZCa2VVRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Muy bueno todo, y las camareras Evelyn y Luisa un amor!",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2t3eFExVkhUWFJGU2swMVMwTnRSRGt3VURKWGExRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tWUllYVmxUbEpZU1VOeGVrWjFjVkJvT0VGa2JsRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Super bien restaurante super rica la comida, me encanta porque cada comida te llena mucho, y la atención 10/10, me encanta😍",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2pSRmJHTnFTbEYwVFVSTlpGQlVVMmh4TVhOVGJYYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "camareras muy guapas 💕",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2pFM1ZWcGxUbTR0Y3psSk1WcFJTV05xVjE5Q2EzYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Los pandebonos recien hechos a las 17:15 aproximadamente! Todo delicioso! Y la camarera que nos atendió Valeria super atenta y amable aún teniendo un montón de trabajo tuvo tiempo para atendernos perfectamente.",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25OeVZuZEhVelozTFd4aU5YcEtVREJQY0d0M1ExRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Súbanle el sueldo a Gerson, excelente persona",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21aclowcFdSRlZuYkdWYVVWUnJVbUZXVTBGWVVHYxAB",
+   "local": "balmes",
+   "rating": 4,
+   "text": "El sitio acogedor y agradable.  Las empanadas riquísimas . Valeria la chica que nos atendió muy amable. Volveremos!",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21VM01rSmpVVU5HU2xCRWVFWnRTeTFFVGxoTWJHYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Excelente atención, estamos muy contentos con Gerson.",
+   "date": "2026-12-01"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2pjdE0yVldjbGxuWldKRVVGcDRlbVp2WlU4M1JWRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Muy buena atención! Los cafés muy ricos y las empanadas!!! Lola la mejor!!❤️🫂🫂",
+   "date": "2026-11-30"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tOYVNWaFFTMnd6T1hGUk5HOVJkMm96VDFCbWNtYxAB",
+   "local": "balmes",
+   "rating": 4,
+   "text": "Todo muy delicioso, y muy colombiano 🥰 excelente atención de Santi y Yerson 👌🏻",
+   "date": "2026-11-30"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2t0bWRFOWpjVVV6VjJoVVNEQlBibEl3YVZaV1ZWRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Super rica la comida, buena cantidad, buena atención al cliente y muy barato,  100% recomendado para disfrutar de una buena comida Colombia",
+   "date": "2026-11-30"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2s1MWFqTjRRMHd6VEZadFJrTlNYMWMyYWpKQ2NrRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Deliciosa la comida y el servicio increíble 😋",
+   "date": "2026-11-30"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2pOeVpsZHJVRWRFZDBGV2VHNXNja2hRZEVnNVdtYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Comida super rica ... Atención espectacular!!! 😍 😍. ...Atendidas por Santi y Yerson ...",
+   "date": "2026-11-30"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21aWlFtSkdjMVpwVTJGbFVIUkdXSFpNUkVWck1VRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "🥳Que delicioso más que satisfechos nos vamos felices todo en general el servicio 100/100 la comida excelente 🥳🤩",
+   "date": "2026-11-30"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT201aVF6STNiRFpEVlRsUVJIVkhUMmcxUlZsQ1JsRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "¡Muy buena experiencia! El local es muy agradable y está muy limpio. Nada más entrar, me recibieron con mucha amabilidad y un trato excelente especialmente Emily fue un 10/10. Pedí una salchipapa para llevar y estaba buenísima. Además, fueron muy rápidos y atentos en todo momento, cuidando cada detalle. Da gusto encontrar sitios donde, además de comer bien, te atienden tan bien. ¡Sin duda, repetiré! 😊",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tsdVQybzRhMDFqZG1GaFRtcE5jMFU0VWpCYVdrRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Excelente trato, buena comida y buen ambiente, Juan David, David, Y Jhoan Muchas Gracias...❤️",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tOWmRXVm1hamhLVjBZek4zaDVlVGgyTVMxMWJVRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Muy bueno . Y la atención muy buena .",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2tGRFdFZzFSRE5EWlVNeFYxRlFibmxOZUZWa1ZrRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Muy  rica  la  comida  y el  servio muy excelente y  Valeria tiene muy bien  caracter para atender",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xOV1ZGZzVTWEk0Y21sTlRWaGFUekZLYVZGdGVGRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Recomendado 100% comida y atención de la mejor, “ Luisa “ la mejor…",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xOMmFsVkxNR1U1WjI5NVVVWTBZMWRFTUdwRVJHYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "La comida está rica y muy buena la atención por parte de Luisa",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xCSGFuVnlZbGxyV201SGNubENSREpaWWpadU0zYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Muy buena atención de hoy la de Luisa",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tzM04zZDBTRlp5VTJrNFFsSnRSVko0WmtSSWNYYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Muy buena atención de la señora Luisa",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2pkdFYzbFdibEJ1Y21oaWIxVm5VRGN5ZG5Cc09GRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Muy Buena la comida y Luisa atiende muy bien",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2paTVgzSlRhRlYwZW1OMVNUTlZjVUUyUjNJNWRXYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "He venido a comer con mi madre y fue todo excelente, la comida el ambiente y el servicio de Luisa la Camarera excepcional, repetiremos sin dudarlo.",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT25wcFFWOXlXV0pXV1RGTmJHYzNVbkJVV0hVd1lVRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "El servicio de la camarera Luisa marco la diferencia en nuestra visita a el restaurante Doña Blanca, mostró mucha profesionalidad, eficiencia y amabilidad. Gestionando nuestra mesa con rapidez incluso en un momento de mucho movimiento",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT25aMFdqUmlORVZHTTNreWJXSnFTMmN0TFZKUlVXYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Ha sido la primera vez y todo ha sido fenomenal, y la camarera Luisa nos ha dado todas las explicaciones de los productos",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT25WRlQwUm5XV0Y0UTAweWJIUkhhV3BFTjNoV00xRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Queremos destacar que la atención de la camarera Luisa nos hizo sentir como en casa desde el primer minuto nos recomendó genial y estuvo pendiente de todo sin agobiar un 10",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21OVmEyWm9NazVzTUVGaGNWaE9RWE5vYld0MVEyYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Execelente servicio por parte de la camarera Luisa . Muy atenta, rápida y con una sonrisa en todo momento. Repetiremos seguro ✨✨🙂‍↔️",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT210T1JXWkVNM2xqWVVKdmRIWm5ZblZhYUZaSFZYYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "La chicas que me atendieron super bien un buen servicio",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xadGNERjRSRFpZTUdOeFYyZHVjbkU0WmtsNlgyYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Jerson nos atendió muy amable 😊",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25VNGFHNXNOMGx4UWxSSWFYVnZiVTVzZVdvMlJYYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Jerson ruiz",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25OVFpVUnRWMDVtUVhkcExVcHVha0ZMV1hoTFQxRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Jerson Ruiz excelente servicio",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21wM2VVcExNM0l4U3pKTE1USlJMV1Z6YjJaQ0xVRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Delicioso como siempre la atención y las recomendaciones espectaculares<br>Gracias",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21OclpEVTVVak5YU2t4UGFtRXlSSGRrV1ZGNU4xRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Jerson Ruiz un excelente servicio",
+   "date": "2026-11-29"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xKZmRYQlRRMmxWWmxSMFMzUTFlR1UyWm1wSFMxRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Servicio rápido y muy cordial.",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2toclRXRXRXazVWYm5WTlFtdFhVelpvTjFKMGVXYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "todo Melo caramelo",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tKUFdIcFZZbUZSWVRGQ2NsY3pla3BOVUdnMFpGRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy bien a tendida por la niña katerin",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2t3MWEwMUVhM013VkRWc2FUZDZMWFJDYzNvM1YwRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Un muy buen servicio en general, el personal de trabajo muy amable, servicial y educado ante todo.",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pkV1YxWmhaRFJpV1VsQ1VHOXdlbE5pVVU1cFZtYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Excelentet el servicio. .la comida   10 de 10  super recomendado",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pOWmVrRTRRVVY2U214NFYzaFdNMU5oZUVKbk0yYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25KaE9YaHRUWEZWWjNsYVRGQk9lV05SVG1nd1dtYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy bien servicio",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT21sbWIzWkVjRXRhY1ZwaVZtbFhlRzR3U2xSdE5XYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy buen servicio<br>Todo muy rico<br>Y la atención se Katherine<br>Siempre un 10",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT214blJUZFFSMloxTjBkWmNXOTFZbWN3YzJod1ZtYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Excelente picada",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25WblFuVTJWMnhOVDFWdlNVMHlibGw2VkY5RGEzYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21sbFZEWmpVMlpXYkhKWVdUZENURWRFYUc5bGIwRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Fuimos porque vimos las salchipapas y nos llamaron la atención, una vez ahí, el chico que nos atendió fue súper amable y nos recomendó que podíamos pedir, la comida muy buena, y en cantidad.",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT20wdFpGQXpYMWRUVWtZd2FuSmthSGhwZUZobk5tYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Todo riquísimo y el personal de 10. Repetiremos seguro porque todo tiene una pinta estupenda.",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "inca:ChdDSUhNMG9nS0VJQ0FnSUM1cnBLTzBBRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Ya se están pasando con los precios de los productos entre más días son más caros y la calidad a bajado",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xaak9IVjRjVTFmWm5CZmVsQmpMV2hvT0VaNGNFRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "El servicio excelente y la comida deliciosa, muy recomendado si quieres recordar los sabores de Colombia , Diego nos atendió muy bien y fue muy amable. Sin duda un lugar para repetir muchas veces",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2tGd1pXVmxjRmRmVUdWSVJtOVFlVVJYWjNsbFRsRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Excelente local",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2tGQ1p6WnFlWGRFVURKbFRGaExjVko1VUdjeFRrRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Muy bueno todo la comida y la atención ☺️",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2paUVNISTFhazV3TTNkck1ubHVWMmwzWm1GaE1VRRAB",
+   "local": "forti",
+   "rating": 4,
+   "text": "Mi experiencia fue muy agradable, muy buena relación calidad precio ..y la atención del camarero muy atento y simpático....gracias Diego...volveremos...",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21SbGJITm9lRVZPVG5wMWJFcHpUMlJ4YVdKdGFYYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xsck4zQm5aSEEzWHpWTFVXdENNSFozWW5sZlJWRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Siempre vuelvo a doña blanca José darder, su amabilidad me hace sentir como en casa",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21wb1ZrOTVaRjlDYlhCb1MyMHlWMWRRUTBGcFJuYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Muy deliciosa la comida y la atención es excelente y las sopa recomendadisima",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21KaVUyWXpabmRQVjB4SlIyRkZNMnRzUzI1MmMwRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Buena atencion de la señorita luisa,muy amable y cariñosa excelente sitio para pasar el rato muy agradeble lo recomiendo",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xreU5GQXpabHBOTlU5TWVXeGxXSHAzTm1SRE5tYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Valeria atendió 10/19",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xjemEyeFFNM05EZEVWWE1tdEdSVWx0TFhVd2RVRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Exercelente santi",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xKNlZreENWRWxYZWxSUFowWXlaWEp5YWpsbE5sRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Muy buen servicio de marbellís y Santiago Dama y Valeria y los chocolates divinos  comida 10/10",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tzelJESTVZVkZFU0c4MVQyeHpORTloTFdkT1UxRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Un buen servicio al cliente el chico Santi y Jersón  se los recomiendo y buenas comidas",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tsUFFXVkdTeTA0TlZkRmJsSlVPVEpUWDJWVVRWRRAB",
+   "local": "balmes",
+   "rating": 1,
+   "text": "Fatal,servicio pésimo,<br>Pedimos un chocolate y nos traen un agua chirrri,le decimos que nos lo cambien por un lacao y es todo espuma,les tenemos que volver a decir que nos lo vuelvan a calentar.<br>Vamos a pagar y nos cobran el chocolate que eso no se podía ni beber.<br>Aprovecho para decir que la comida que está en la vitrina deja mucho que desear.<br>No lo recomiendo.<br>Sobre todo las camareras de que estan en la caja",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tocFdYTlRTM0JVWlhwMFNuTk1aRUZUYmxSbVNuYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2paaVJWRkROV0pGTldwbmMyTkNWRWhYVjE5MFdsRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Excelente lugar para venir con la familia.",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25wNlJqZG1PR2RwVW5CUFNqWkJNVTgzWlhKYWVrRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25BdGJGWnNOWFZFYW5kblpVMVFNSGRTY3pSZlgxRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Muy buena atención de parte de santiago",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21wdE1YTTNkSHAwYkRCc2RYUlRabUZqV0VKSVdXYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Excelente atención y muy buen servicio. El personal es amable, atento y siempre dispuesto a ayudar. Santi destaca por su trato cercano, simpatía y profesionalidad, haciendo que la experiencia sea muy agradable. Además, cuentan con una gran variedad de productos de panadería, bollería y pastelería. ¡Un sitio muy recomendable!",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21scVgxQTJXa1pWYmpsMmJuTlhiVWwwT0dKemFHYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "La mejor experiencia, La comida estaba deliciosa y la atencion de Santi me encantó, fue muy amable y atento en todo momento, me gusto todo.",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21acWVYWnFOVFZrYm5WdkxWOXlUWGxtTm5GRlRrRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Tienen una buena atención al cliente nos recibieron Santi y Gerson",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21OdWRsRlpiMFZyU0hCMVlVSnRaMEZXYzAxQmNFRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Excelente la atención de Jerson y todo el personal, las porciones son muy generosas y todo muy rico!!",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21GUFpFOUhXVzUwYW04MVlWWjJXa2hRYjJaWldGRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "chocolate y empanadas muy buenas",
+   "date": "2026-11-28"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xGTmJpMDRVMUV4TmpSTVVrZDJTREY2UWpkRGFHYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xCTFJHVllka0ZpYmpOeVoyeDZVRTF0Y0Vsc1ZsRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy buena experiencia para ir en familia",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2t4bVNVSm9NMWRNTkdvMFpuVklhbXBDUVRGbldIYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Lo mejor de lo mejor",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2psdGJUQlNlRFJYWDNaRFpETjZWVEY1ZDJsNk0xRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Me siento como en casa soy un cliente habitual y solo quiero decir que no se come mejor en toda la isla les invito a todos a venir a comer aquí , muchas gracias Dios los bendiga❤️😊",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25nMmVWTmFiMm8wUTJOcll6WkpaVE54ZVUxVE5GRRAB",
+   "local": "manacor",
+   "rating": 1,
+   "text": "Hoy fui a comprar y que mala atención la  señora que me atendió en la caja la que tiene aumento de labios, tras de que atiende lento, ella comiendo en la caja, y los clientes esperando, deben de darles un receso para comer a los trabajadores no cuando están atendiendo porque da muy  mal imagen solo es una crítica constructiva.",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT214bFpqVjRSVzl2Ukc5SWIxSXlOR2RHVFU5MlpXYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Buena comida y buen servicio.",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tnMVV6YzJNVmsxZG5ST1kyRkNhSGt5ZEdzM2JVRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Tenía antojos de Frisoles y vine directamente aquí!!! Me voy satisfecho.",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2pKaVpUaDNUbTlUTlRGTmVHVkRSVlZYYW5Kc2RuYxAB",
+   "local": "inca",
+   "rating": 4,
+   "text": "",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25jNWJYRnVSREpOUWxScFFVRmhhblEwUVRSM1ZXYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Nos ha encantado.",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25aS2RqSlJYM0ZJTkVGYVVIZFNjMjVwYkhWVWVGRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xodGN6ZzVWV1JXWDNaSWJWbHFNbDlpYlhKU1ptYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Deliciosoooo😋😋😋😋<br>Y la atención especialmente de Briana y yina♥️",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2poUGNUbEZlR1ZoUW1NdGRqSnNSekE1WVhJMllWRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25oTGMyVm5URE5IUVdOa05ESnBlVTB3WkZGaGEyYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Muy agradables las camareras y la de cocina muy amable",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25aRFdFZFNVblYxYUd4WlVXTnJPV1ZuVldoSFVtYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Buen buena de valeria super rapida y formal!!!",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25WT1ZUaElSREl5T0dkSllVUjNiRkpHYWtKeGExRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Un muy buen servicio, la camarera Valeria me atendió super bien muy amable y servicial, felicidades por la comida y por la calidez de su personal.",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25SMU9Xd3lMVzlhWW1wRU5sZG5UMUo2V1RCdVZYYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Un lugar donde disfrutar platos colombianos típicos y con muy buena tensión!<br>Viviana, Valeria y Lola, gracias!",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25Ob1dVdE9WakUwVm1OTFowUk5XVEU0Y0dwaGRXYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Muy satisfecha de la atención de Valeria Lola y Viviana muy rico volveremos",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21aa1RIcEpaRXQyUkY5SGNrWmpWR0Z4U0hwNWNIYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Excelente servicio el de Valeria, amable y atenta.  El desayuno excelente 100 de 100. Volveré sin dudarlo.",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21ObFlYUmhOVEI1YzNCWmFWcDBVaTEyVjAxbk5sRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Muy bien desayuno, servicio rápido, local limpió, nos atendió valeriana buena chica muy cordial<br>Gracias  por  la atención",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21ORlowTTNPRFk1WTJrME0wNU1RbWQxV1RSUlUwRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "La atención de yina. Y Diana súper bien me encantó todo  m eboy muy feliz de este lugar",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21GMFJtTkhZbW8yTjIweWRrZ3RTRTg0Y1ZOU2IyYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Una increíble experiencia sobre todo el servicio de Valeria , encantado de desayunar siempre en este sitio",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xwU1Z6WlhlRFpwYTNOSU5qVkxaa2RHVVhSZmNsRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Excelente , súper recomendado 👌🏽",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xob1YwOWpTRXd0TUV4MFp6VlJNbXBEUTJwVE5GRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xjMlNGVkpWbTEyTURGVVdrcFJhMHR4ZWpkWVZGRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Hoy he pasado por doña Blanca a comerme una deliciosa Salchipapa gratinada y estaba buenísima, aparte el servicio 100 de 100, muy atentos y simpáticos, así da gusto sentarse a comer.",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tWcE1raFlhMkU0WkdGVGVreDVNbVpST0RscmFIYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Comida muy buena, Monica y Raquel muy amables!.",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tVNWVGSkZkRGhWTWs1MU9VbEZjRnBhWVZVeWRVRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Luisa y Evelyn excelente atención y buena comida agradecido",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2t0WFprTXhkMDltVm5KdWRVMVhlbVp5V1Zkc1VVRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Muy buena atención, Mónica y sus compañeras nos atendieron rápido y la comida deliciosa 😋",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2psTWF6QkVOak53U1hCZlNVSllUSFZHYzBwYWRYYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Excelente ambiente evelin nos atendió muy bien la música y la comida super bien recomendado",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2pWa2VFbEpVV1ZKYzFOdlJtdzFRVE5ZZWpOV1kwRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT205NVJucENSVTlMYkZkUWNWSnFabGQxZDJsM2IwRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT201RFdIZ3lZbTR4VjFRMlRISkxiVzkyWTNvd2VtYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "La atención de Raquel y Monica excelente, la comida muy buena el sabor colombiano en Mallorca volveré pronto.",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xwaU5IZFdSRk5pWTIxNFQzUnZXbnBRVW5Jd2MyYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Tuve una experiencia excelente en el restaurante. Quiero destacar especialmente la atención de Jerson, que fue muy amable, atento y profesional en todo momento. Nos hizo sentir muy cómodos y estuvo pendiente de cada detalle, siempre con una sonrisa y una actitud estupenda. Da gusto encontrarse con personas que hacen que la experiencia sea todavía mejor. ¡Sin duda, volveremos!",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xSZmJUVXdkV3htVlZCc1JuSkpZbHBZVmtkMlExRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Buen servicio y buena atención, m gustó el lugar y el ambiente",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xNeVZXVTNlalpLUW5GNFducG1hM05yZGtzeE1IYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Hoy he venido por primera vez y la verdad es que me ha encantado. El sitio es precioso, tiene un ambiente muy bonito y acogedor. La atención ha sido de 10, todo el personal muy amable y atento. Sin duda, una experiencia muy agradable y un lugar al que volveré. ¡Totalmente recomendable!",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tZelVUaE1TVU5LYUVsamMxUTRNVzlEUmsxRk9IYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Muy buenos los desayunos y un buen servicio se los recomiendo",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tKQmFtUkJjVVpRV0RsWldGUllSRGRtUjJWQ1gzYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Es agradable ir a un lugar donde te sientes como en casa. La comida fenomenal y Juan súper simpático. Volveremos pronto.",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tJeFJrRkxTa3hCTW1sTlZIZDVkV2xNU2sxUGQxRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Salchipapas fenomenales!<br>Y el servicio un 10!<br>Repetiremos!!!",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2s5YU5uZ3RiblZwVlhKTVprYzRSVE5xUVd4VllVRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Comida deliciosa y camarero Juan muy simpático,atento en todo momento, mi amiga se sintió como en su tierra.",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2pSQ1RGUmtNbnBtZURoRGVuRXpVV1kxWWs1ak1HYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Jersón muy buen empleado, muy buena atención y a disposición de los clientes, me quede muy satisfecha con el servicio.",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2pNNVRqVTJRa1Z2Y0VKSGVHUndRa3hrYVVsdVZrRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Yerson, muchas gracias por la atención recibida eres muy amable.",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2pKRVRIQjBNMVIzY0RCamJpMDFOMDgwWmtJMVpIYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Excelente calidad/cantidad de comida. Trato exquisito, resaltando Santi y Vanesa",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25GSU1XZDJabkJ1ZG1zd2JuaGpNMFoyT0hob2NtYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Buen servicio, comida deliciosa y personal muy amable",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21zeWJuSjRXR28zYmpSb2RHWktaRTgwU1VkSlJuYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Muy delicioso,buena atención,me gusto el lugar❤️",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21wQk4zazFOWFpsZURaNlRVSjBMVmczVmxWVVgyYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Me atendió un chico llamado Jersón que la atención fue excelente , sin duda volvere",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21ZMGVtbDVNVVZFT0VkdFdVaFViVkZNUzBWbWRtYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Muy bien atendidos por jerson",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21WQ1lsaG9hbVUyZFhkQ2JERTBUWFpIVm5SbmJHYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Excelente servicio y lugar agradable para ir en familia, la comida riquísima ❤️🔥👏🏼👏🏼<br>Un rinconcito de Colombia 🇨🇴",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21GRU9ESTVUa1ZUZUZscVFtSnRTelZ0WkVRM2FrRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Aparte de estar rica la comida, la atención al cliente es súper buena y chévere más el ambiente con música y todo es espectacular.😍",
+   "date": "2026-11-27"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT214Q2VrVXpWWGd4VkdOR1pXY3lhbGRpVFdwd2FtYxAB",
+   "local": "manacor",
+   "rating": 4,
+   "text": "La verdad que quiero agradecer especialmente a Emili por su atención. Fue muy amable y atenta con nosotros en todo momento. Da gusto encontrarse con personas así, que te tratan tan bien y hacen que la experiencia sea mucho mejor. ¡Muchas gracias por todo, Emili! 😊",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2xWV2RWOXFWMXA2YVc5bmRFVjNUakJJZUZOQlVIYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Todo muy rico y el servicio rápido, el camarero deivid fue muy amable y rápido",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2xFMlQzZ3RWRTlrYVdWM2MzUmtPVVZRTlU5TlNVRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tkNUxTMVBTbmRsV2t0d1RUUkZZVEF3VDNvNWVVRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2t4aFZqVlNhM1ZvVEVaU01rcFlYMWN0YUdoWlozYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "La comida estupenda, el trato genial. El chico que nos atendió fue súper amable.",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2t4NVFsSkVSbGRwV1ZoMlpIQmxka3RGY21nNFQwRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2s1RlFpMXJSMGQxVWs5T04yNDBaMjFVVUZwVlFrRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Sancocho muy bueno espero volver a repetir",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2prNFkyMXRNVUptU205V0xXMVVMWEJvTVdGaVJFRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Un genio Deivid buen trabajo hace y en general todos también 👍🏼",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2paWU4zb3dkak5IZEVKdVlYVkdZa2xPYkhNM1VsRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2pNd2VYQXpRMDVRTkRkdFJVOTVVMFZNUlMxNE1FRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Gracias David por guardarme el chocolate y los buñuelos",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25kVVpGWjVkR05FWVdOWVNpMVZjRGxoZFZWTmFuYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Super todo ♥️",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25WR05YWXRXVkJWUVdGTlFYWmllV1pRTldvd2JVRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25Cak1IQjBjSFpSV1cwMmRtOXBhblZ5VUdod1RGRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21sSU1tZzBVbWRYUWpKUWVIRjJZbWxQTFdkalUxRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21oTFRHVlhPRlJUYkd3eVdXMWFOMUZOUVdaSFlVRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Excelente",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21keWVqTlRhblZZYVhKbVdsbFpOemxMVG5Cc05tYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Todo perfecto, muy amable",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21GNGRtWnlSbms0YjFGdFpqRjJTWFpyUkZocVMwRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Todo muy bien",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT20xRVVVWmhOMmhTUkRneVpuSlJMWGxSVEV0akxXYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "La comida un 10 se nota que todo es casero y está todo buenísimo, las arepas muy generosas con un plato de arepas quedas muy satisfecha, y el trato del personal es excepcional,  repetiré sin duda!",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "inca:ChZDSUhNMG9nS0VJQ0FnSUN0Z01tX1JnEAE",
+   "local": "inca",
+   "rating": 5,
+   "text": "Todo súper rico y con muy buen ambiente, el mesero deivid muy servicial y todos muy amables",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xkb1FUSm9Ubko1VW1JNGFGUTNRMDgwWVVORWVVRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Un buen lugar para comer muy buen trato al cliente sobre todo de pete de Lola la del pelo rojo y también los compañero Lola eres la mejor❤️",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tNM05YZFRkRGt3WmtzdFdreENSRXh0YW5vMWRuYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2t0Q2NtWjNTVGRzTFdrNU5VbzFkWEZCU1dwNmRWRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT25Kb2VYVlVlVWR4ZGtOTGNHNTFOV0pKYW1KQ2RWRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Muy buena atenciónbal cliente y comida muy buena, en especial Sonia y luisa",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21JMmRtNHRlVGhNVldkdVkzSm1OMUJJT1dWbldrRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "El servicio  y el trato de sonia y luisa  muy bueno primera vez q vengo, comida excepcional  de calidad vale mucho la pena",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21ST1ExQk1NRnBsV0c5UWNUZExMWGhIYzBsdVRGRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Muy agradable el sitio y la gente que nos atendió, con muy buena predisposición, ya que pregunté por opciones vegetarianas me hicieron un plato vegetariano buenísimo adaptándomelo fuera de carta. Nos atendió Estefanía, todo muy agradable.",
+   "date": "2026-11-26"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2s5cFVtbFFUMjlYUTNOaFdVZElYMDFVTW14S2JXYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Excelente la atención de Omar para recalcar, deliciosa la comida.<br>Lugar acogedor",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT21SRmNsRnhPUzFHU1hsMlFuWlRaMGN6TTJGRmRVRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Excelente Servicio de Jenifer, Katherin y Angelica, siempre quedo muy satisfecha. Gracias !",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2t4eVEyOU5WR2RmVVhCdGNUQklkelZyUW5BeFMxRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Excelente servicio",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xscVkyZEhNamxVVldkclRYZGthV1ZFVUdjNFVVRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Valeria me atendió súper bien a pesar de q estaba liada con el cambio del sistema y Lola también es un amor bueno todos son un amor q sigan así",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xOalNqQjBNa2x5TUZkTFFXaHdVVFpLUVV0MlpHYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Excelente la atencion por parte de la señorita valeria volveremos.<br>Muy bueno el desayuno",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2pSWldIaDZlR1JVWTNSbmRWWnJWWGh0T0VjM05VRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "La atención increible, la chica súper atenta y simpática, con su atención siempre dan ganas de volver.<br>Muchas gracias Valeria!!",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21aVFpXSjJXR3RNWjFsM2NVOUtVR3cxYzB4V01GRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Valeria y Juan nos han prestado un excelente servicio,  mucha calidad humana,son muy amables y simpáticos que hacen que el ambiente sea muy agradable al estar aquí.",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21aUk1YZE1NMTkzZWpCQmNVZGhWMFUzV0dKZmRFRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Muy rico, hemos desayunado huevos revueltos (perico) con arepa y queso.   Añadimos a parte el pan de bono relleno de queso que ha completado nuestra experiencia colombiana",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21SemMwMVVWWGhOV1doeFdURjFlbmx0VUhvMldHYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "La comida muy buena y buena cantidad en los platos y la atencion inmejorable las chicas son muy amables en especial Luisa.",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "darder:ChZDSUhNMG9nS0VJQ0FnTUNnenRPUUhREAE",
+   "local": "darder",
+   "rating": 5,
+   "text": "Buena comida , excelente servicio<br>Mi tienda favorita siempre  médico José darder!!! Excelente atención luisa y Raquel. Gracias por todo el cariño",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xSelUwODJTV040U0ZadlpVVm9aMlpMZHpGUVgxRRAB",
+   "local": "balmes",
+   "rating": 1,
+   "text": "Pésima atención. La comida fría, aun estando vacío el lugar se toman su tiempo para servirte. La comida está ahí, ya hecha solo para calentar y servir. No lo calientan sino que lo ponen en un plato y se lo pasan de un lado a otro a ver quién lo sirve (me puse a observar la situación). Les dices que no está caliente y se enojan y te reclaman argumentando que lo calentaron por 2 min aprox. No vuelvo y no lo recomiendo",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2twMlJtdDNPWGx3YjBvMVltaFFRVUUyZVZSVFVtYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Buen servio de Santi y S<br>hirley",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tNNFNIRkJWVFZXYTI1alNXRmFaRzVvUjJJeGJVRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Un excelente servicio , muy amables y muy rica la comida!🥰",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25WelEzTnJNMjgzWjNGNGJFZHhiV3hvV0hwNWJuYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Estaba super la  comida, y como siempre muy buena la atencion de valeria.",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25WamVuRmxkV3N5U2xOS1NqVTFVR1p5WlRsbU5YYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Comida y servicio excelente nos ha encantado! Volveremos. Santi y shirley",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25OUlNHZGFkMmwwVEV0Sk9WQmxhRTl3V2pOcWVuYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Muy bna la atención y la chica Sheila y Juan muy amables",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25CTVNIazVXbXhyVjJGUFNsTlJSbUoxYlVGSGVGRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Muy buena atención, deliciosa la comida , execelte servicio de parte de Sheyla",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21ad1VrZFlkWGxEYkVkNFJVSjNVWEEyVFdWemNHYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Deli todo , valeria siempre nos atiende y me gusta xq nos da siempre muy buen servicio  un 10 para ella !!!",
+   "date": "2026-11-25"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25jMVdWOTRZMnRHV25ReVdWTktUMnR2WVRRMFZtYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Buenas tardes.<br>Visitó con frecuencia el restaurante, la comida es muy buena y a tiempo en servir, se nota lo eficiente que son los encargados de la cocina.<br>Lamento decir lo contrario de la atención al cliente con la camarera, se molesta por las preguntas que se hace referente a la comida o al pedido, se nota en su gesto y la forma de hablar al contestar, lo cual si respuesta de despejó la duda de las preguntas.<br>Esto me sucedió día 23 de noviembre tarde noche",
+   "date": "2026-11-24"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT21kaE4yZDNhbGt4VmtwMlUyNHRUMDl3WjBaRVVtYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Agradable camarera",
+   "date": "2026-11-24"
+  },
+  {
+   "id": "inca:ChZDSUhNMG9nS0VJQ0FnTURBcGFteUx3EAE",
+   "local": "inca",
+   "rating": 2,
+   "text": "Excelente atención!!<br>Rápida y buen trato<br>La comida como siempre deliciosas hoy h nos comido Sándwich Cubano",
+   "date": "2026-11-24"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tSTlZXaHpRMHQyZURCR1VGOUNiRTlLVFVvemJWRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Excelente servicio , muy buena atención, camareras muy atenta. Recomiendo visitar a doña blanca.",
+   "date": "2026-11-23"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pZdFRGUkZheTFyV210elQxWXdUR2RSYldGeFNuYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Delicia de comida la atención muy agradable y te traen la comida súper rápido volveremos",
+   "date": "2026-11-23"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pNdFJ6bEpNMUZ6YkRkdFltTjZZbk4yY3pGTFEzYxAB",
+   "local": "manacor",
+   "rating": 1,
+   "text": "Hoy pedí un pan por domicilio y al destaparlo tenía moho",
+   "date": "2026-11-23"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pCUVFXRkNPWFpYUmxCUlZqZEtlbEY2UzIxTFJYYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Gracias emilii por tu atención, y la comida súper rica, el patacón y la arepa delii",
+   "date": "2026-11-23"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25Zd2VEbEpTazVLZEVsMFpFSjBOV2R2YkZobmRrRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Comida rica atención muy buena( lentejas espectaculares)",
+   "date": "2026-11-23"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2toWlR6bElURTlpUXpaTVpuTjFSMmhDWTJ0amVtYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Excelente atencion de las chicas doña blanca, medico jose darder el mejor de todos",
+   "date": "2026-11-23"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xCUGMyeE9TbTVsTTFocmR6SkNNbFkyYW04M09VRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Rico",
+   "date": "2026-11-23"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2pacmFtMUtaVXRQWWtkMGNUUmFSV3hFVVRSdFptYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Excelente atención de Valeria, la comida 10/10 súper recomendado",
+   "date": "2026-11-23"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21oRVdFaERNM1Y2WmtaRU1FRjNlakEyT0d4dGFsRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "¡Muy buena experiencia! La comida estaba deliciosa y la atención fue excelente. Valeria me atendió súper bien, fue muy amable y atenta en todo momento. ¡Sin duda volvería! 100% recomendado. ❤️",
+   "date": "2026-11-23"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xFM1VXaFZhR1E0TlZoQmFEQm5RbGxTTFVaWlZYYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Buen lugar, buena comida y viva Colombia :v",
+   "date": "2026-11-22"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xCWk4ydEhXR1l6WW0xSk5taGpPUzFMU0ZSd2QwRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy rico todo y buena la atención de las chicas,volvería!!",
+   "date": "2026-11-22"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25oUVJTMUtla05uYkZsNk56RlFYMmRWYmtZelNrRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-22"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25WQ1IzZHFjSE5DTFVnNVJUYzNXSHBWYkU5M1FXYxAB",
+   "local": "manacor",
+   "rating": 1,
+   "text": "Comida mala, no tiene sazón. Mala experiencia cada vez que hemos ido",
+   "date": "2026-11-22"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25VMmJVdEdNSFJZTVY4NVowVmZRMnRuZUhFeWRGRRAB",
+   "local": "manacor",
+   "rating": 1,
+   "text": "Horrible la atención de la cajera, ni buenos días, ni responde coherentemente alas preguntas que se le hace referente ala panadería, ni al despedirse y que vergüenza uno ir a comprar casi 40€ en panadería y chocarse con esto, si lo de ella no es atención al cliente pues que se consiga otro trabajo, o que se haga un curso",
+   "date": "2026-11-22"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT21aNlVreGpjRGRoWVZocFJYVkJWMU0yTW5SU01WRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Excelente servicio",
+   "date": "2026-11-22"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT21GT1ZrbzFiMDA0TVhsTk5FMTJTVzVmTmpKTFlYYxAB",
+   "local": "manacor",
+   "rating": 1,
+   "text": "Pésima la atención del personal, no se enteran de nada.",
+   "date": "2026-11-22"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT213elUySjZTVlZuVTJKRFZGRk9WbU5JTWpZNWFuYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy buena comida y atención , mil gracias por el servicio tan especial que nos han brindado",
+   "date": "2026-11-22"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25sa1NIWTNVM05xY1RoNVZHZGtSMXBPV1RZMWRGRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Me encanta la comida de este sitio, la atención de el personas es espectacular, Briana y Lola me atendieron y quedé encantado",
+   "date": "2026-11-22"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tocmN6VklSMnBFY1V0MWFuVlZiMjlyUm05SGVYYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Enhorabuena 👏",
+   "date": "2026-11-22"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2paaGNXSjJjMFZwVlVwU1FuSnJla1ZQUjNneGVFRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Visite el restaurante y me pareció muy buen servicio fui atendido por la chica Stephanie excelente servicio muchas gracias",
+   "date": "2026-11-22"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25aNFNHZHBNMlpJWDFWNlZUaE9ZVmRJWVRGSk1sRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Nos ha gustado la comida y el servicio excelente. Lastima que no hubo con quien bailar esa música tan buena. Y Estefanía muy buena cámarera",
+   "date": "2026-11-22"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21KVGFVNVFUMnhrTlZsNVpVTktPV3cxWDFoZk1tYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Excepcional, es amor de estado puro..Desde Tardeo Mallorca nuestras más gratas felicidades.",
+   "date": "2026-11-22"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21wNGVITldOVmszTlRWcmIzUmFTRGxQYzBGNFZIYxAB",
+   "local": "forti",
+   "rating": 2,
+   "text": "La verdad es que no me he ido contenta por que aparte que se olvidan de traernos esperamos como 10 mins y te cobran 2€ por una unidad (tostada) y las empanadas estaban buenas pero igual de precio es alto . (6,80 por dos empanadas )",
+   "date": "2026-11-21"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2taeGNYZHBVMWwzVkVKaWRtRnFVa3A0VmpRMGRXYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-21"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tFeGRWRjJabTl2TlVsWVgwbEpZbkJJWkRadmMwRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Lesly es una chimba 🫶🏽",
+   "date": "2026-11-21"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2pkM1VEQkpZbXczZFZWYWF5MUJUVkJDUWpaUVNsRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Muy buena la comida y la experiencia, Leslie fue muy amable.",
+   "date": "2026-11-21"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2pZMmNreHdSV3B1YjB4aFYyRkpkazgxUVY5RE4wRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Increible atencion y buenisima la comida, Lesly y Raquel son un amor",
+   "date": "2026-11-21"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT25kRFduVkJZMkZ0Y0hOaFJtNDBWa2hZUVRkcFNuYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-21"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xkRVoyUkRiRFpoTURCNk5FNTBlRXR3UmpWZlNYYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Muy buena la comida y la atencion al cliente muy buena<br>Estefania",
+   "date": "2026-11-21"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xvd1RVeFNkMGx1UkZKeGVuaENTVzVmVjE5VVdWRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "excelente servicio, comida muy agradable, excelente servicio 10/10",
+   "date": "2026-11-20"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xNNGIwMDRSRloyZFVJd2VWYzVOWFJzUWtkd1lsRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "\"Comida deliciosa, platos bien presentados y raciones generosas. El personal fue muy amable desde que entramos. Excelente servicio 👍",
+   "date": "2026-11-20"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2taVE9FOUxkaTFGUm01YVZHMVBhMnhwWkdkQk4zYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-20"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tGYVgyTkVWRWhoVjBoR1dYUjNSSFZYU1hKbGFIYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Todo muy bien , muy rico todo",
+   "date": "2026-11-20"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pKV1puaFdhREV4WjFweGFqTnlTRmRtZVhWTVQwRRAB",
+   "local": "manacor",
+   "rating": 4,
+   "text": "Ambiente tranquilo con buena salsa de fondo para disfrutar mientras se conversa, personal amable y a disposición aunque ligeramente lento para ser sincero en términos generales. Y la comida bien rica, algo fundamental 🌹",
+   "date": "2026-11-20"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT21weldISlNPRll5T0RZMVlURXRRWEpGZVZveVVsRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Todo muy rico",
+   "date": "2026-11-20"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT210R1oyWkpaazlRWWpkc1RXeERaMVUzWnpZdGExRRAB",
+   "local": "manacor",
+   "rating": 4,
+   "text": "La comida en la cede de calle naco muy buena pero la falta de camareros es la falencia mas grande me quedé 15 minutos esperando mientras alguien me podía tomar el pedido porque solo hay dos camareros para tanta gente",
+   "date": "2026-11-20"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT205WGVHOVpSbWRoUVMxalNHdE9hR2hSWkZSV2FXYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "The food is amazing! The service is also top tier... That one at calle Manacor! I would be back fr fr🫶🏿",
+   "date": "2026-11-20"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21od1EwNHRWV2RGVDJoNmRXcHNjekZzVmtGNk4zYxAB",
+   "local": "balmes",
+   "rating": 3,
+   "text": "",
+   "date": "2026-11-20"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2taV01sRkRVR2h3VWpGTGJVWm9UVUptTWpBd1dXYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Relación calidad, precio cinco estrellas. Vl atención me sentí como en familia y la atención de Marisa Es lo máximo",
+   "date": "2026-11-19"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2t4VFJXWjVTa1pITjJVdGJsWlZlbVozTUc0NE4yYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy buena la atención",
+   "date": "2026-11-19"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25veVl6VjZXbE41TlUxRVVtVTNNbFJ3ZEhWTE9GRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-19"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT21ZNU9FbHdkV0ZQWWtkaWNWVTRiMEUwWDNnemVXYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy buena comida",
+   "date": "2026-11-19"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2xveVIwcFZUbUpUTXkweU9VWlpZV1JPYUdsU1RHYxAB",
+   "local": "inca",
+   "rating": 1,
+   "text": "Quería algo de la panadería y oh sorpresa una mosca adornando las roscas.<br><br>Mención especial al mal servicio",
+   "date": "2026-11-19"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tOclNrTkVVRUpZVjI5RFRFTldlRmRuWVZnMVNGRRAB",
+   "local": "balmes",
+   "rating": 1,
+   "text": "Empanadas refritas y grasosas, la papa rellena grasosa y cruda.",
+   "date": "2026-11-19"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pOWlYwdDZNRTU2VmpGeGVXWk1SbGxMZG13eVYyYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Comida rica de verdad",
+   "date": "2026-11-18"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25SVmFFUllOVXRFVlZCWFlsSnlNbTVmT0VKR2MzYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Atención 10 de 10",
+   "date": "2026-11-18"
+  },
+  {
+   "id": "manacor:ChdDSUhNMG9nS0VJQ0FnSUNuOUpyMTJBRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Excelente servicio, comida 100% colombiana",
+   "date": "2026-11-18"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pOSVUyRmhaMU5xVWt0SmVYSnlUekpVU1Zaak1FRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "La comida está súper deliciosas y son comidas con porciones bastante grandes",
+   "date": "2026-11-17"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xGek5Fd3pURWczWlhZNVNWWXdPWGQwZEhsNWQyYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Excelente servicio de principio a fin. Un agradecimiento a Santi por su amabilidad, rapidez y profesionalidad, da gusto ser atendido con una sonrisa. ¡Repetiremos sin duda!",
+   "date": "2026-11-17"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xWd05XSlJjVEZQU0Y4MVdtRlFPRXBrWW1Wd1NVRRAB",
+   "local": "manacor",
+   "rating": 2,
+   "text": "Fui por primera vez a desayunar a éste restaurante y la experiencia no fué nada buena en comparación con los otros restaurantes colombianos a los que he ido, duramos sentados en la mesa esperando a que nos atendieran más de 20 minutos , al final me tocó ir a pedir a la casa, servicio que también fue muy lento porque la cajera no estaba atenta a tomar mi pedido y con una actitud muy seria tanto la mesera como la cajera. No quedé con ganas de regresar, prefiero ir a los otros que están más lejos de mi casa pero la atención al cliente es fenomenal. Te sientes como si estuvieras en Colombia.",
+   "date": "2026-11-16"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2pKSWNXWXRYekl3UVU5UWRIcE1XbVZ0VEY5M2FrRRAB",
+   "local": "inca",
+   "rating": 4,
+   "text": "La comida buena. Para nosotros el servicio lento y pedimos cañas y nos trajeron botellas sin dar opción a cambiar",
+   "date": "2026-11-16"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2twTVRtNWFYM00wYzFONlZYaEpVVlp5ZG1zMGVXYxAB",
+   "local": "balmes",
+   "rating": 4,
+   "text": "Fuimos 9 personas solo familia, la comida exquisita, la chica q nos atendió se notaba q era nueva porq muy insegura y cuando le preguntábamos algo sobre la carta no sé daba por enterada y no nos dijeron q no habían postres, si van a tener abierta cocina todo el día deben de preverlo y avisar con antelación al cliente q no hay postres",
+   "date": "2026-11-16"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xrelgxbEtTREZ0WHpaQ1RqTkZhRkl0ZDJaa2FsRRAB",
+   "local": "manacor",
+   "rating": 1,
+   "text": "Muy mal servicio. Nos viene a tomar la comanda pero se marcha sin terminar de pedir.<br>Nos trae las bebidas y le tenemos que decir que se ha olvidado de tomar nota de lo que queremos comer.<br>Nos toma la comanda y de dos cosas solo trajo una. Veinte minutos después de esperar nos fuimos comiendo una persona y la otra no.<br>Nuevo establecimiento en héroes de manacor pero peor servicio que el establecimiento antiguo.",
+   "date": "2026-11-15"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tOUFdVOXJiRXcxWmxkWlpHcDBNM2MyTUZOVWJIYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Gracias por la atención de la camareras",
+   "date": "2026-11-15"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tKU1FqWmlSRzVHYmpBM2NHNWxhV0ZSYW5wR2VWRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Ambiente familiar agradable, muy buena comida recomendado para recordar la tierra y saciar tu paladar.",
+   "date": "2026-11-15"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25GT1lVVlVWVlIyVFhwU2N6Qm5XRU5EVG5OcWVuYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Excelente atencion",
+   "date": "2026-11-15"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT20xblZGaEpha1kyVUhGbVR6ZHZSMkk1UlhkclVIYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-15"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2w5SVJHbDVXSEZSWkMxRWRGcHZPR0ZrVFdSSlZGRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Bonito lugar atienden muy bien. La comida muy rica :vla neta",
+   "date": "2026-11-15"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21waFVuZEdNRzh5VHpjeFZtRlJTM00xYzFaWFJtYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-15"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xOMGNVaE5XbmhPVkdaR1MzWkVia0ZhU1haVWJsRRAB",
+   "local": "darder",
+   "rating": 1,
+   "text": "Buen sitio pero muy mala gestión, quien en su sano juicio le pone cebolla a una salchipapa, todas las salchipapas vienen con trozos de cebolla muy grandes y aparte tratas de comunicarte para cambiar el pedido y resulta que no tiene línea teléfonica, es decir tampoco puedes cambiarla. Muy rica la comida pero lo de la cebolla en la salchipapa y que no haya una opción para quitarla es pésimo",
+   "date": "2026-11-15"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xSWlFYSTNkemwzVjJ4TFlXNHpZemhoYkc5R2NHYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Muy buen servicio  seguiremos viniendo el ambiente excelente",
+   "date": "2026-11-15"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2pNNVZVNVRhMWczWkZaYWFuTkdaRGx3ZURRMmIxRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Fuimos 5 personas, grandes, de 22 años como media y fuimos con hambre. De entrante pedimos Pan de Bono, que lo sacaron recién hechos, y ya quedamos llenos llenos con la primera Salchipapa (Doña Blanca XXL), además, después pedimos una empanada de pollo (riquísima) Salchipapa Gratinada XL para rematar el hambre, y al final entre los 5 nos salió a unos 14€ por persona (habiendo comido bastante de más).<br><br>Además de precio y calidad de la comida, Santiago (el chico que nos atendió la mayoría de tiempo), fue increíblemente amable, estaba pendiente, recomendaba sin presionar, no tenía problemas con ir y venir 200 veces, la verdad que un servicio de 10. En general todos los empleados han sido súper correctos y muy amables.",
+   "date": "2026-11-15"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25aRU1HbHZObkZzVFd4U1drOVJSelJZTXpKTWNsRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-15"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25CdVJXMWxSblZSVFhNNE1qQjZWSFY2YmxsUlEzYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Nos han tratado muy bien y las salchipapas muy buenas",
+   "date": "2026-11-15"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21ZeFVYZG9kemhzYm5OT1JWZFBTbnBsY0d4bVlVRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Muy deliciosa la comida, muy buena la atención<br>Seguiré viniendo",
+   "date": "2026-11-15"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT200eVRrSXRRWHA2UTBoNVVWQkVPVlJaUW1Rd1EyYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Camarero me tuvo mucha paciencia pregunté 10 veces el precio y siempre me respondió amablemente seguiré viniendo exelente atención.",
+   "date": "2026-11-15"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25oUVkxRmtZWGhtVmtkbGR6aDNORkJaY0RJNVltYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Exelente atencion",
+   "date": "2026-11-14"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25SVWFqVlNha05NY3paNVYxZzBlblpZZDA1WlpYYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-14"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2poaFFXSnVVRU10UTJVNGNIQTVlWGc1U0hac1pHYxAB",
+   "local": "inca",
+   "rating": 1,
+   "text": "No vuelvo más. Me cobraron una empanada que no me sirvieron porque no quedaban. Tardaron 20 min en atendernos y el servicio fue dejado y pésimo.",
+   "date": "2026-11-14"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2pJNWNsUjFOVWxRTVc1S1VIZE5jekV3UWxaVGNsRRAB",
+   "local": "inca",
+   "rating": 2,
+   "text": "Cuando los camareros no quieran trabajar deberían quedarse en casa y no estar haciendo jeta larga todo el tiempo.",
+   "date": "2026-11-14"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xwSGMwNVJjV1ZaYkU1dVZuQlVRVVJ2VFUxUk1IYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Estuvimos cenando ayer y la comida muy deliciosa, nos gustó mucha la atención  Santiago el chico que nos atendió fue muy amable hizo que nuestra visita fuera agradable, el lugar estaba limpio y muy bonitas las instalaciones .",
+   "date": "2026-11-14"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25kVWJUUmhUbTAzY25WWFpEUXpZVTlMWWs4NFQwRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "El servicio y la comida excelente!!! Calidad precio vale mucho la pena! Super recomendado 😍",
+   "date": "2026-11-13"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2w5V2JIRktiMmhhV0cxMlVWRmtVMWhtTFcxSGNsRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "La Atencion exceptional. Santiago el camarero muy majo , comimos todo muy rico y las raciones abundantes tuvimos que pedir para llevar",
+   "date": "2026-11-13"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tGWlUxVkJaRGt0WkhGS2NHaFNSMVZyWTI1cmRYYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Excelente servicio de Santiago y todo el personal. Muy buena comida. Muy recomendado.",
+   "date": "2026-11-13"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tRdGN6bERkRWxhYW1OQlZIUkxhRjl1VVhwdlJWRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Hoy, día 12 de Noviembre he venido con mi pareja a este local a tomarnos algo. Yo iba con la idea de comer unas tostadas con tomate, pero he obtado por una empanada de ternera mechada y un dedo de queso. ¡Riquísimo! Y no puede faltar el café, que también esta ¡delicioso! Sin duda repetiremos y vendremos a probar y a volver a disfrutar de la experencia. Gracias al camarero Santi por la amabilidad, por estar pendiente y las recomendaciones. Un 10 de 10!",
+   "date": "2026-11-12"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25GUmNYb3RPSFJoY2xObGJrNUZNM2hUYVdZd2MxRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Hoy vine a tomar un cafe con mi pareja, y la verdad un sitio de 10, La comida con una pinta exquisita y la amabilidad del camarero Santi un 10, Siempre con una sonrisa y atento a todo, Volveremos pronto , MUY RECOMENDADO",
+   "date": "2026-11-12"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21ONVRIbHlXbFp6VFRZd1NsOTNaMWhpVDJkc1ltYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "La comida muy rica y la atención súper agradable, Santiago fue muy amable y nos atendió súper bien… volveremos",
+   "date": "2026-11-12"
+  },
+  {
+   "id": "manacor:ChZDSUhNMG9nS0VJQ0FnSUNld29PbFVREAE",
+   "local": "manacor",
+   "rating": 2,
+   "text": "Cada día es peor comer ahi, el servicio a mesa, cada semana cambian de personal hay ruido de la gente y ponen música alta,<br>La comida es buena pero no es suficiente para tener un buen restaurante",
+   "date": "2026-11-11"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tOM2MxTlJUelZSYkVzM1YxRTFUakp0TjBGbFUyYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Todo buenísimo! El trato súper simpático, súper buen ambiente y muy económico .<br>La crema de maíz deliciosa !!!<br><br>Haría en falta algún plato más vegetariano para comer pero por lo demás fenomenal :)",
+   "date": "2026-11-11"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21VMVFXRmxZeTFPUldSRFlYZ3dZbUpWWWxORFVWRRAB",
+   "local": "inca",
+   "rating": 1,
+   "text": "Pesimo servicio absolutamente nada que ver con lo que realmente puedes encontrar en colombia. La comida es buena costosa pero pasa revista, los meseros NADA que ver, hay cero empatia con los clientes.",
+   "date": "2026-11-11"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2s1cU1XbGZjM1YzZDFndFFqVk9Ua1F3UkU5SFlsRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Mucho mejor que el que está en calle Manacor, la comida caliente y en poco tiempo!!<br>El sitio muy bonito y con buen ambiente y la amabilidad con la que me  antedio Valeria sin duda la mejor camarera del lugar!!!",
+   "date": "2026-11-11"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25kNU5GOW5kelpRVDBsYVZITlZWR1ZHVFY5UVltYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Una auténtica sorpresa!<br><br>Entré pensando que encontraría una cafetería normal y corriente y me llevé una experiencia gastronómica espectacular.<br><br>Probé el encarcelado con arequipe y la empanada colombiana de ternera, y sinceramente, ¡qué barbaridad! Ambos estaban buenísimos.<br><br>Todo acompañado de un trato agradable y un ambiente estupendo.<br><br>Da gusto encontrar sitios así, donde descubres sabores nuevos y sales con ganas de volver.<br><br>¡Muchísimas gracias y que viva Colombia! 🇨🇴❤️<br><br>¡Volveré sin ninguna duda!",
+   "date": "2026-11-11"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xWd2JtMUxWVXR1YmpSWFdYRnJOMUJMYTNCVFUyYxAB",
+   "local": "balmes",
+   "rating": 1,
+   "text": "Comida acceptable pero pasadísimo de precio.",
+   "date": "2026-11-10"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT210T1duVllMVzg1VjFnMWRHZHpWRmgzWW1wTmNtYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-09"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tJNFRqQmhWRmhwWVVocWNETTJVM1p5VkROSVVtYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-09"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xBMmMxWkVUWEV3ZWkxNWJVWlVaa2xtWDJKb01sRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Un lugar muy bonito, con un mural de las casas de Colombia y su bandera. Ahí alguna foto de los bailes muy amplio y céntrico con un gran ventanal. La comida para llenarte platos asequibles y contundentes.",
+   "date": "2026-11-09"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tWalJFRkNNRkZDZFRWWlUzQldlVTFmTW5KeU4wRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-08"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2kxUFdtSlNabVUxZFc5a2RrOUVRMGh2ZEY5RlRVRRAB",
+   "local": "balmes",
+   "rating": 4,
+   "text": "",
+   "date": "2026-11-08"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2xoT05HRjVRV001ZVRGNVJGTkpjSG93U1Y5bGFuYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-07"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2xoRFpXTlZjMUJQTnpobk1HWjVOekYyU2xZM1IyYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-07"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2xaNWEwYzNhV2xwVERNNVYzbHZaVlZhVG5wRWFXYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Mejor comida colombiana de Inca",
+   "date": "2026-11-07"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2s1NlkwMWFVVm96YkVSb2EzSm9Zak5oWDNjeWNFRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Excelemte atencion de monica? Raquel y lesly y mi enhorabuena a la cocina. Volvere",
+   "date": "2026-11-07"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xsUFpHOUdhbGw2Y21SdGNYRkZTRWd6T0RkMU4yYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Excelente ambiente, una comida deliciosa y un maravilloso servicio de parte de todos",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xZeFFYWXRhazlWUjNaeWNFZHNNbTV3Wm10VU1uYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xWVmMzTTRXbXBFUlRkWU0xVlpUWFZ3Y1RGMFRHYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy buena comida buen ambiente un lugar que te recuerda a Colombia 🇨🇴",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2toTFVuSjNSMUV6TUdwMFpuVTJjMmgzWmxkNGFGRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Exelente atención...la chica que NOS atendió súper amable...y la comida muy ricaa",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2prMVNVNHhNM2sxTnpOQ05sUnBSR0o0WkZONFJVRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Lugar muy agradable buena atención y comida deliciosa",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2poaFJGRTVkbVI0VjA1MGNWSXROM2RxTURKNmMzYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Las salchipapas son una maravilla, además llegan bien calientes.",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pWclIxQnZjVE5zUjNKT1pHOWlWa05oT0hoeE9GRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "La atención buenísima !<br>La comida deliciosa !<br>Super recomendable ❤️",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pOcFpGWnBNWFl6V2tJd01EUldSRFJQWDJGd2FYYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Un lugar espectacular para compartir en familia, amigos y comer delicioso 🤤",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pFNWNGOUtkVlkwZVVKclVrTnpNRTVCY0ZWUmFGRRAB",
+   "local": "manacor",
+   "rating": 4,
+   "text": "",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25GdVJ6STNhMnRyT1VvNE1FRjZVa2RQZWpCUmEyYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT21ObmJVSkVNa1IyVVRGNVFsZExkMGRxVDNOdVgxRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "es como sentirse en casa",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2pGRFRTMXpSek5UZUhCS2NteHlZMDlYY2twa1RsRRAB",
+   "local": "inca",
+   "rating": 4,
+   "text": "No debería aplaudir la obligación de un trabajo bien hecho pero a la vista del nivel de la hostelería en Mallorca.... El almuerzo y el servicio muy bueno.  ¡¡Seguid así,  chicos!!",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2t0WkxYbHBaSGRpYkdaRU15MDVXamh4TVY4MGVWRRAB",
+   "local": "forti",
+   "rating": 4,
+   "text": "",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xoM1ozVTJZMFJIYm5NNFoxcGlYMmd5ZWtsbWRXYxAB",
+   "local": "balmes",
+   "rating": 1,
+   "text": "FATAL!! He acudido muchísimas veces a Doña Blanca de la calle Manacor un sitio con comida en cantidad y buen servicio en cambio aquí nefasto, a la comida le faltaban papa criolla, los torreznos blandos y poca cantidad de comida, y para colmo a las 21:15 no me pueden hacer un batido ni un café porque la batidora está en el lavavajillas y la máquina café ya está limpia porque cierran, y cuando le comento que en la página web pone que cierran 22:30 me dice que ella recoge antes, porque tiene que irse a su hora porque está embarazada, qué tendrá que ver eso con que a las 21:15 no pueda uno tomar un café o un batido, eso sin contar que nos pedían que bebida queríamos desde la barra sin acercarse a la mesa. MUY MAL SERVICIO",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xZNFdGUk1PVUZ1TlV4RFVGVTFNVzVNWkVOeFQyYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-05"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pWT04wOVFheTFhWXpaQlJGTmpPV0pYZW5GdGFrRRAB",
+   "local": "manacor",
+   "rating": 1,
+   "text": "Como es posible que en un restaurante de alta demanda, pongan de cara al público la persona más antipática y grosera que tienen, se nota de lejos que no quiere trabajar y atiende de la peor manera posible, sin ganas, sin prestar atención. Se te quitan las ganas de ir a comer ahí, encima, el restaurante vacío y el pedido tarda más de 40 minutos, muy mal todo.",
+   "date": "2026-11-05"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25GRU1sQnlOVEJQV2pCWlUweHNaakl5VDBwc1oxRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "La comida buenísima, las chicas muy atentas y el local muy limpio!<br>Repetire!!!",
+   "date": "2026-11-05"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25SSGNrdHFTSFJ1ZGxsdk9TMWxhMEpLZFdObFVYYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Lo mejor de lo mejor",
+   "date": "2026-11-05"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21OUk9ESlhUbXhLVVhJMFRGOTRkWHB2Y21WRGJWRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Deliciosa la comidaaaaa, 100% recomendado",
+   "date": "2026-11-05"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2taSk9XUkxhbE5aYjFwSGVscEdka1pvVEZKWGRtYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Buenas atención",
+   "date": "2026-11-05"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25ScWFVaFBSelpCVmxNdFJGcDVORzVXYlhKa2JGRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Estupendo 😊",
+   "date": "2026-11-05"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT205NlptMVZiR2wzTUV0MVFVUlpNWGxXV1RKU05sRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Desayuno exelente ,buena atención y a un buen precio , sale uno hasta comido de la buena porción que sirven",
+   "date": "2026-11-05"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2pOVldYWlNTMGRrYVU5alRubzFXVXhmVHpVeFFYYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "¡Deliciosa comida!<br>Hoy comí el menú del día; con sopa de mondongo, arroz chaufa y agua panela.<br>La atención de Luisa fue excelente.<br>Muchas gracias a todos!",
+   "date": "2026-11-04"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT25sWFltVXdaREZXVTJoZlJqQnJOVTlmUlcxV1FWRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Nos ha atendido Luisa, un servicio excelente, la bandeja paisa y las empanadas muy ricas, volveremos!!",
+   "date": "2026-11-04"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21abk1XOUNOM2hHVFdOUE9EWmxXamg2T0c5dlJtYxAB",
+   "local": "darder",
+   "rating": 1,
+   "text": "Excelente atención de Sonia y luisa",
+   "date": "2026-11-04"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21GQ1praEVaelZvVTBGeFJHUndhMGx0YTBsT2VWRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Sonia y luisa buen servicio",
+   "date": "2026-11-04"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tSRVVta3RSa3hJYzFKVWVIUm9TRnBVU210RVNHYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-04"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2tOV1gwWkNkWEpxWlVOUGIyMXROa2hFVlRKSFRXYxAB",
+   "local": "forti",
+   "rating": 1,
+   "text": "",
+   "date": "2026-11-03"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2xKUWJFNHRWVXBaYVRCcGVrSk1hRmN0U21aM1MxRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-02"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21aemIxVk5WR2d6V0ZocUxXODVlbGhZU3psMlVFRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-11-02"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2sxRldrNTZabkJVWldWYU4wRXpkWEZPVERnM1ZuYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Muy rico! Mi hijo y yo disfrutamos mucho!... Volveremos!",
+   "date": "2026-11-02"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT25veFRsZFdOVlUzTkhwSkxYVlNNSEpSV2tKdVRsRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Muy buena atencion y rica la.comida",
+   "date": "2026-11-01"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT20xbmIxOUJkMUpJTFZZNFFXOXlkRWhwWkVGd1IwRRAB",
+   "local": "darder",
+   "rating": 4,
+   "text": "Muy bueno",
+   "date": "2026-11-01"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21wNFptbDJURFJwUVZZemFUQnJPR05UVEhSd05rRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-31"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xCak5WaEZRMWRXUVY5alUyWlVZM2hIV1dsUVlsRRAB",
+   "local": "darder",
+   "rating": 1,
+   "text": "A mí hijo le han cobrado 8,50 por un café y una empanada,mientras yo me estaba cortando el pelo enfrente...un robo ,no sé si se han equivocado pero no e ido a reclamar porque no le han dado el ticket,ya le hemos dado varias oportunidades y el servicio siempre a sido pésimo,no volveremos por alli",
+   "date": "2026-10-31"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT25CUWMyYzBUWEl6Y1hadVpFVk5RbmxMYmtwUFlXYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-30"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2xvNWRURnZMVmx6TVdWU2QyNVZXVFJuU2paSFRYYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-29"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2pWalRXdzJjVzlwYkdjeWRrSnNUR1ZTV0ZnNU1uYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Comida deliciosa, recomiendo al 100% si quieres comer comida típica colombiana, atención maravillosa, sin duda volveré",
+   "date": "2026-10-29"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2pGNk5IaHZVekZ2VjJzNVpuUlRZeTExY3pKUFQzYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Comida deliciosa, muy sabrosa y gran cantidad.<br>Volveremos seguro!",
+   "date": "2026-10-29"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21Gb05WTnpUV1JQV0ZsQ2VGa3pWMjVpVUhoUVdHYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Sitio  tranquilo , con muy buen trato , comida típica colombiana, muy bueno todo lo que probamos , volveremos",
+   "date": "2026-10-29"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2xGelRTMTBOMDlDYm1GeWJVWlBlV2h4V1drMWExRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Excelente servicio, deliciosa comida, la hamburguesa terroriaficamente deliciosa",
+   "date": "2026-10-28"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2poaE1YRmpVVGR6U1RoRlZYWnFXRmRUUm5adVlYYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "El servicio excelente, la hamburguesa de la temporada de Halloween terrorífica mente deliciosa.",
+   "date": "2026-10-28"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21od1IwaFlMWFY1YUhBNVZYa3lWa2x6TkdkUmVXYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Excelente ambiente, la comida divina",
+   "date": "2026-10-27"
+  },
+  {
+   "id": "darder:ChZDSUhNMG9nS0VJQ0FnSUM3cWJEN0RnEAE",
+   "local": "darder",
+   "rating": 5,
+   "text": "Sorprendido, un trato muy agradable, bonito ambiente, rápidos en hacer la comida, y el local súper bonito, baños muy limpios...",
+   "date": "2026-10-27"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2xoRVRqRXpRVzFCUlhSRVEybGZXVFJuY1ZrMVIxRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "¡Excelente servicio! La atención de sus trabajadores es genial. Estoy de vuelta siempre.",
+   "date": "2026-10-25"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tsME0xWm5iV3BJZEVwckxWOVpPREJYUzE5aGVsRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Los chicos son de muy buen ambiente, muy buena actitud!!",
+   "date": "2026-10-25"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tORVRYTk9iMk4yY20wM1gwcHNUVXR3YW5kM09XYxAB",
+   "local": "inca",
+   "rating": 1,
+   "text": "La comida súper deliciosa 😋",
+   "date": "2026-10-25"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2t4VFIxUkdZMWhXTWpWaFZuWmpXREZ0WWtWUFRFRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Excelente servicio",
+   "date": "2026-10-25"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2pCWlRYTkdOakJxZWxCS2IyWnhRa0p3U0dkcVRIYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Excelente lugar, comida deliciosa y una atención espectacular, lo recomiendo totalmente",
+   "date": "2026-10-25"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25sTlVtdDNjSFZoTnpKRldHUXdTR3BLTjNWMlprRRAB",
+   "local": "inca",
+   "rating": 4,
+   "text": "Un excelente lugar, con un ambiente muy acogedor, la comida deliciosa y la atención definitivamente de más de 5 estrellas, completamente recomendado ⭐⭐⭐⭐⭐",
+   "date": "2026-10-25"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tGUWNsUnFNME4yVG1OUFZGQTJiR3A1Vm5oTVZYYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Muy buen restaurante.",
+   "date": "2026-10-24"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2pRdFQwdFhOemhXVWpWZlFXRnNTV1J4VlhKSFQyYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-24"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25OM1lqVndObkZZYjA4eFdsb3hSbWt0VEZoMVNYYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-24"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21jeGNuUkZOa3MyYTJSNVpYSmhTVzlIVVMxbE9HYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "muy bueno",
+   "date": "2026-10-24"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21wQmRUTTRTREpWUTBoQ2QxQjJhRTV6ZDBsRE5sRRAB",
+   "local": "forti",
+   "rating": 3,
+   "text": "Decent Colombian empanadas pasties and coffee",
+   "date": "2026-10-24"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2t4R2JUYzFNbWRVVjFkaFpEZFBSMEZNVERoSFoyYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Muy buena comida, trabajadores muy amable y sonrientes y un ambiente comodo y alegre. Mi esposo y yo fuimos unas cuantas veces y desde luego volveremos mas, por los batidos que tienen son muy buenos y la comida espectacular 👌",
+   "date": "2026-10-23"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tnNVQwNVRYM1Z6U2xScWRGSlpaMU50WVc1TFZXYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Muy buena atención, el personal muy amable, la comida muy rica y muchas cositas de que antojarse en la vitrina",
+   "date": "2026-10-22"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tjMFpqUmtNMmxoZDA4MFJrSnhXVVpFYTJ4Tk5XYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "excelente servicio",
+   "date": "2026-10-22"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tJek5sZFNlbVYzWTNwbGJYVjZOblZFZWswM1QyYxAB",
+   "local": "inca",
+   "rating": 4,
+   "text": "",
+   "date": "2026-10-22"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tGbVduTkZaV3Q2WDFGWWJtdzRhRmRsTkRGRVpuYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Muy rico y buen servicio",
+   "date": "2026-10-22"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2sxcWVXWklSMkUyWWxaaGVVTnBjbkpzUVVacmNIYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "La comida es muy rica el ambiente es super agradable muy buena atención el establecimiento es muy limpio se siente estar en el colombia",
+   "date": "2026-10-22"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25jMlh6VkxNRVZXU0V4S2EyVlhVQzAyT1ZnMmVHYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "La verdad un lugar muy agradable unos chicos bastante atentos,la comida 10/10, lo recomiendo y claro que volvería  muy bueno todo.",
+   "date": "2026-10-22"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25WZlJWSlVaMmh2VG10RlkwaGpVMTkyZVdwRmRtYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Da gusta saber que cerca de los pueblos de esta zona hay uno que tiene un buen colombiano 🫶🏽.",
+   "date": "2026-10-22"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2xkemFrc3hNSFkzYkVwaU9YRk1XbXhYV0ZaMVNXYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Excelente servicio y la comida de lo mejor está en mi top 3 graciassss",
+   "date": "2026-10-21"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2s1SE5qbGpUbGcwTVZCUmFGOWpUekJDTVZBek1VRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Buena atención, comida excelente 👌",
+   "date": "2026-10-21"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2poRVgydzJlazQwYUZaalFYWXhUWFpPTm5wMU1tYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-21"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25OQ1VGVnFkWFJ3VG5sWWN6RjNVekpUUkhGcVdIYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-21"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25JdFVrOWpOMEpPTVROM1ZqaGpjbWxmYzFGWkxYYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-21"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21SUmVrcEthblpGZDJWRlgxcGtWVTF0T1RReFRYYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "super bien comida  buenísima",
+   "date": "2026-10-21"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21GS1NrMU1VbFp0WTJSR01FOXpXWFl4YUVadlpGRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Muy buen servicio",
+   "date": "2026-10-21"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT210a1ZIQTBTa2xDTm1kQmVHTk9Xa015T1dwWmVGRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-21"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT205d1IzTnRZbVJqVWpCeGNHbDVUWEpxWlZwTWRWRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "He ido al local tres veces, el servicio estupendo.<br>Suelo pedir mucho por Glovo y agradezco la especial atención cuando pido platos para compartir que añadan cubiertos dobles.<br>Soy española y nunca había probado este tipo de comida, que tengo que decir, está buenísima.<br>Enhorabuena a cocina y sala 🫶🏻",
+   "date": "2026-10-21"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2pKVGFFZDVNRFZGTUZWNFpuWjFTR2M1WkZOeWEwRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "La atención espectacular y la comida abundante y muy rica. Monica la mejor 🔥⚡️",
+   "date": "2026-10-21"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2s1RFgwUnJNbDlhT1V0eVoyMWljRVozVDJVd1ZuYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Muy bueno todo y excelente servicio y lo recomiendo",
+   "date": "2026-10-20"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21GS1pYQlRhMjlpTUUxUmN6SlNiVGhoU3pWSE5uYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Comida muy buena, la mejor!!! Excelente atencion de Luisa y Raquel",
+   "date": "2026-10-20"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2xwMVlrZFJMVEpvZFhwTWNETnVlRGRZUzFCRVJIYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "todo muy bueno",
+   "date": "2026-10-19"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tONldYTmFlVmRaWTI1T1dFMU1XaTFuZUhOM1ZtYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-19"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tKTk9XSXliM2RtU2xWdlZubEtVVGhMTTFsamQyYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "todo muy bueno",
+   "date": "2026-10-19"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2pKNU1HbzNUM0ZtTlRCNlpUUk9jMWR0Vmt0T09YYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Tanto en inca ,como en palma un 10,está vez estuve en inca y amabilidad,servicio,gastronomía espectacular .<br>Empanadas sabrosas ,grandes y bien rellenas<br>Arepa de choclo buenísima",
+   "date": "2026-10-19"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2kxb2VUbHFlVlY0YVZoSlEySXljVXhyYXpaZlpGRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Todo muy bueno",
+   "date": "2026-10-19"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25oNlJXazFjblo1UW5ob2NFNHpNMXBtTjBjM1EzYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Excelente trato!!!",
+   "date": "2026-10-19"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25kUGVXTnFVVFJhT0ZoMWMxZEpObWhGTjJ0NVRrRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Excelente todo ❤️",
+   "date": "2026-10-19"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25ZNVlYcGFRM042ZG5wb1pUY3RkMDU0TlZObGFtYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-19"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25KbVF6SXdZV2xuZUU1bVpteE5WVUZrYjJ4TUxXYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Excelente la comida y la atención increíble ❤️❤️❤️❤️❤️",
+   "date": "2026-10-19"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xaNVZYbDJkMU5VTlVsRmJVUXdWbXRIWW5CblRHYxAB",
+   "local": "darder",
+   "rating": 3,
+   "text": "",
+   "date": "2026-10-19"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tOVFNGSTViMFV5TW10bVdYaG1jV2ROTjFaTE5uYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Muy buena atención Monica",
+   "date": "2026-10-19"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT25JNE1XbERlbko1Y2tWMVRUSndNa1ZaTTB4aGVYYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Exelente servicio por parte de monica y raquel, un chocolate delicioso y con la tormenta que estaba cayendo mejor dicho! Excelente combinación",
+   "date": "2026-10-19"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT214SVpVaFNOMXBRYTFGcmFVRTBTSFJzYkVwS1puYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Mucha comida buen sabor super excelente la atención de , la señorita Sonia y Luisa",
+   "date": "2026-10-19"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tSRE0yMTRVa3Q0U25kdE1XcHRkbHBhYUhsclowRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Todo muy bien",
+   "date": "2026-10-18"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2sxcmVqUk9jMFZZYjJKRkxYUTVUa3gwZEVwb1IxRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Buen servicio Juan David avispado y  atento",
+   "date": "2026-10-18"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2pCM1dtMXZWRFpDVTBGTlpTMHhOMlZyV1U1bU1tYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Muy buena la comida 🫘",
+   "date": "2026-10-18"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21acVpTMDVTazVHVlZsU2RXdEpXRzl1TmpGM2VIYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Una exelente etencion y las costillas deliciosas y grabdes.",
+   "date": "2026-10-18"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2pkQ1JFOXRNRlZ1UkZORVlVbENOMnhtU2xKelZFRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "La comida estaba buenísima, el servicio un 10/10, por supuesto que volveré. Recomiendo un 100%. El ambiente es limpio, seguro y muy familiar. He comido una arrepa con queso y zumo de maracuyá ( con leche), estaba delicioso. Por supuesto que este lugar representa Colombia y a todo los colombianos.",
+   "date": "2026-10-17"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT200elVsUmhjM0JVTkZSc2JFeGhSM05TYUdOUFZFRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-14"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2poWlNFOTNiRTFTZEU1M1VFOXpiRjgwUWxWT2MwRRAB",
+   "local": "darder",
+   "rating": 1,
+   "text": "Hemos llamado a preguntar si habian almuerzos y nos han ofrecido los menús del lunes festivos de hoy.<br>Hemos llegado a las 16:00, pedimos comida para llevar.<br>1. Se demoró 40 minutos para un almuerzo y cosas de panadería.<br>2. Llegamos a cada a comer, y no estaba el menú que pedimos, pedimos sancocho y parrillada y han dado sancocho con 🪳 cucaracha y sonrebarriga sin el plátano.<br>3. La ensalada y arroz super poco, la carne si normal, no nos dieron el plátano<br>4 quisiera enviar la foto de la cucaracha que salió en la sopa, parece que tienen plaga.<br>Servicio mal, comida mal, ahora con cucarachas y 22€ el menú, se pasan del mal servicio.",
+   "date": "2026-10-12"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21oUVQyWTFlbWsxUkdST1kxSlJSM0JyVjJkdVMwRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Un ambiente cálido y acogedor,la comida muy buena 👌 recomendada 👌",
+   "date": "2026-10-12"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21nNE9IZFhXRmN4TFMxcFVtcFZNV1YyUmxCcGVWRRAB",
+   "local": "darder",
+   "rating": 2,
+   "text": "Normalmente siempre como muy bien en Doña Blanca.<br>La última vez que comí aquí<br>Me sirvieron unas salchipapas quemadas y<br>tamaño pequeño han reducido el tamaño o ese día no eran tan generosos.<br>Secas sin demasiada salsa cuando antes era bastante más abundante<br>Hemos salido de no poder terminar el plato entre dos personas a quedarnos con algo hambre.",
+   "date": "2026-10-12"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xwdlJGVnNiamx4YTJwQ1EyZHpkak4yVVdWSk1uYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Un viaje directamente a Colombia!!! Super bueno y satisfactorio",
+   "date": "2026-10-11"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xwQlRHdGhOREJJYkd4TE5sOUZRVWM0TWtScE4zYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Super delicioso todo",
+   "date": "2026-10-11"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xGcVlrTmtZbGRUY0VKVWVGZE9jbFk1ZFhsR05FRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Excelente",
+   "date": "2026-10-11"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2twbk5FMWxZekppYUhocWFYZzNWa3BvWkVOM1VrRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Súper!!! La atención de Mónica",
+   "date": "2026-10-11"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tOd09XMVZYMDlLTURsU1F6UkNhMG93WTNwRWFIYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Me gustó mucho la atención la comida muy deliciosa y el servicio muy rápido... Han mejorado muchooo y nuestra mesera de hoy   fue Mónica muy gentil y sobre todo al personal de cocina 10/10",
+   "date": "2026-10-11"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT25wRWNVUkhibXRWV0VoUFgyMWpSbHBHYmxWRGFsRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-11"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21kUVJsaG9WMlU0ZERsM2RXVnFhRmhYUXpOamJHYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-11"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21kR1MxVnlUMjUxV0VZeGN6aERiVmcyV25odWEzYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-11"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21WSUxVNUdTVTVCUkdNd1RIRnRORWd4VTBsWVVHYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-11"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21RMGFIQmxVRUZFZUZnMVVrSm5PRGxpVGtwWlprRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Todo muy rico!!!<br>Delicioso y la atención de Moni, para volver",
+   "date": "2026-10-11"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21KU1JsRkNjMGxDVkUxNmNtcFhSMkZzTUVOWGIxRRAB",
+   "local": "darder",
+   "rating": 1,
+   "text": "",
+   "date": "2026-10-11"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2sxRlFuZGlkRkJPUnpSZmFWUlRaVzFhYzJab05tYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Increíble picada",
+   "date": "2026-10-10"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2s5Uk5sSldXR3hPYUc1MGJEWndZa2RNUjFCMVZsRRAB",
+   "local": "darder",
+   "rating": 1,
+   "text": "Hemos llegado 9:30 hemos pedido para comer queríamos seguir comiendo y lo han dicho que la cocina ha cerrado y muy mala atención",
+   "date": "2026-10-07"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2t4UmRHdzRSa1p3YldselJGaFRkR2QwTkZJelVuYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Buenos pandebono y buñuelos",
+   "date": "2026-10-05"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25reWNHWnRhMDFmZDFkd1drOHRhVzVMT0ZWSmJsRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Desayunamos delicioso, el camarero que nos, Diego, fue muy amable y atento con nosotros",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xZMlJXMVpNWFpPU1ZodVJVODFPVmhGVkhGRFNWRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "comida muy rica y una atención excelente, sin duda vale la pena",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xSRVpqbFdjeTFVVWtWNmVuQlFZVFV4UjFwclZHYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Raquel y Mónica un amor súper buena atención y la comida riquísima 🥰🥰🥰🥰",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tWb1NIRXdOMFI1TkdwVFkwSkxZMWRSVVc5bVlrRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2s0d2RXWkdOalpVV1VSSlZVTmxRV0oxY3pZeE1sRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Excelente atención ,sabor colombiano de 10,<br>Excelente cocinera y camareras<br>Sonia y Liliana",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2kxMlExWTBhMWhVTld0RlNpMXdORTVJUWxSaWFIYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-10-04"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25abmNuTm9lR2gwTlhCU1pWOXFNRlpmVDJsS09IYxAB",
+   "local": "forti",
+   "rating": 1,
+   "text": "Llegamos a las 12, pedimos 3 menús, nos atienden 2 chicas en diferentes ocasiones y en ambos servicios nefastos, no sonrien ni te miran a la cara, caundo te sirven parece sin ganas y en una ocasión nos dejaron las cosas tirando. Trabajamos cara al público y nunca a pesar de lo que pase se atiende de ese modo ni ese ánimo,  porque una cosa es tener un mal día y luego simplemente que no te guste tu trabajo.<br>Todo el personal con caras de poca simpatía, y la comida tarda de 25 a 40min.<br><br>La comida está bien pero el servicio te hace poco que desear, en fin.",
+   "date": "2026-10-02"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2pWWVdWbE1aMGxZVmpkT2FYVk1PRlJQYjBOTWFXYxAB",
+   "local": "forti",
+   "rating": 4,
+   "text": "",
+   "date": "2026-09-27"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2pKdVpEVjRhMHd5VVVKbGN6QlZaVWN3UjFSWmJXYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "La comida si sabe a la tierra colombiana, cantidades grandes y muy buen trato y precio!",
+   "date": "2026-09-26"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2twU1QxbFFXWGRJZG5Gc01pMVNUV1oxVXpoSk4wRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Lo adoramos, la mejor cafetería 🕺🕺🕺🕺",
+   "date": "2026-09-24"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2tkSE5FMWFOMGgxTkRoWlFreDZRWFo2TmpST1oyYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Planísimo muy buen sitio me encanta",
+   "date": "2026-09-24"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2tGNlpsaHJaelZ3T1doUWJIRXlPRFYxYTFCd1kyYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Todo perfecto! Muy buen servicio.",
+   "date": "2026-09-24"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25VNWQzbHNaMDFXY1ROaVVreFBjMHRKWTFZMmRGRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Muy bueno",
+   "date": "2026-09-24"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21aM1lreEdhVkZVZUdVdFRVaE1ZVlkwWkdadFNtYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Los camareros muy atentos",
+   "date": "2026-09-24"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21WaVJVRTJVR05VWkVFeU9UQllNek5yWlRoQ1JsRRAB",
+   "local": "forti",
+   "rating": 4,
+   "text": "Los camareros muy atentos",
+   "date": "2026-09-24"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21Kd1NWcE5XRko2YUhSME16QlBUME4zWjBoaU0xRRAB",
+   "local": "forti",
+   "rating": 1,
+   "text": "No hay comida para diabéticos nivel 1",
+   "date": "2026-09-24"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT200eGVFOHpNRGxFZG5BMVJVWk9UbmxVV0VOdFRrRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Los camareros muy amables y atentos y la comida muy buena",
+   "date": "2026-09-24"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2toVE9YQjBObU5WVkRndGRWb3pTRFpxWVVWTU5YYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Buen servicio buen trato y la comida deliciosa",
+   "date": "2026-09-19"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25VM1FucEVMVFUyVkU5NmJGY3hWVzF5ZVVGdVJXYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Esta panadería está cerca de mi trabajo y cada mañana paso por allí a por mi café con leche para llevar. De vez en cuando también me quedo a desayunar y, por supuesto, cae una napolitana de chocolate 😋 Está todo riquísimo y Lola es un 10! Para mis compañeros de trabajo y para mí, se ha convertido en nuestro pequeño ritual para empezar el día con energía y afrontar la jornada de trabajo con más ganas ❤️",
+   "date": "2026-09-16"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21NeGFrMUlkblJMUVc5MFJYbEVSRzVVTkMxblFrRRAB",
+   "local": "forti",
+   "rating": 3,
+   "text": "Delusa dal salato. La parte dolce buona.<br>La tostada media e arrivata intera, senza un coltello per poterla dividere in due parti, bruciacchiata e mentre la mangiavo mi si è rotta e caduta nel piatto mezza sbriciolata.. Meno male che la parte della pasticceria era buona altrimenti il giudizio sarebbe stato peggiore",
+   "date": "2026-09-16"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2w5aGNVUXhaVnBKTVhGWlRqazBTa0V6VG1kME1IYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Excelente atención de la trabajadora Paula, muy amable, servicial, carismática y atenta.",
+   "date": "2026-09-15"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2paRldFazRWVTlxYmtveWRHeE5ZbUZUUjJaaVIyYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Un lugar súper genial para toda ocasión ya sea un café o un rico almuerzo ,la atención muy buena 2 Años tomando el café en el mejor sitio de Palma ♥️♥️",
+   "date": "2026-09-15"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2pCNFRtWTRkaTFoWW5seVpUQmZaMjUwT0Voc1JHYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "",
+   "date": "2026-09-15"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25GdFduQm1ZMlJFV0RCUFRVdDZjMlpPZUdoNE5YYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Excelente atención de paula, muy formal, muy eficiente, muy bueno el batido de guanábana, excelente la cuca y los deditos de queso.",
+   "date": "2026-09-15"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2kxdWRFWm9kMjA1T1cxdmNIWTJaM05mTTJZME4zYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Un sitio perfecto.  La encargada un 10 ❤️",
+   "date": "2026-09-14"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21wWVdreEhUMWsyUmpkclRsOHpUVWhuV25obVIyYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "",
+   "date": "2026-09-14"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21kWE1saHNUblZhZEdWWU5Xb3lWakF6ZVRZeFpsRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Muy buena comida y atención",
+   "date": "2026-09-14"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21ac1RUTjRRME50U1hJNGQwaEdTSGx5V2xSdFVWRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "",
+   "date": "2026-09-14"
+  },
+  {
+   "id": "forti:ChZDSUhNMG9nS0VJQ0FnSUN4a3FmTVZREAE",
+   "local": "forti",
+   "rating": 5,
+   "text": "Siempre el mejor desayuno con Lola y Valeria",
+   "date": "2026-09-14"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xKRVoxQkVZa1JMWTB0blZsRXlVMEpDWDBadGRGRRAB",
+   "local": "forti",
+   "rating": 1,
+   "text": "He estado esperando por un pedido aquí. Ya han pasado al menos 20 minutos, solo por un pedido. Cada vez que pido aquí, se tardan muchísimo. Por favor, intenten mejorarlo. Gracias.”😡🙏🙏",
+   "date": "2026-09-11"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2t3emRHRlNVbFJVVldKRmFua3hTRjlZYjJodVRYYxAB",
+   "local": "forti",
+   "rating": 1,
+   "text": "Un lugar para nada recomendable por muchas razones, el domingo estuve allá y en primer lugar mucho tiempo de espera para que me tomaran la orden y mucho más para que salieran 3 desayunos, más de 45 min esperando, pues la única chica (de listo blanco) que había en salón no daba abasto para todas las mesas, había todo un caos, la señora de cabello rojo gritándose con las de la cocina, todo estaba sucio.",
+   "date": "2026-09-09"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xCRVRXVm5jMUJFVjNnMlEzTjBZblpuYUhSbFprRRAB",
+   "local": "forti",
+   "rating": 3,
+   "text": "Buenas comida , precio un poco elevado. Atención aceptable",
+   "date": "2026-09-07"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xaMldWTjFjVzF6UkZSaFgwRlFaelpaYUhRdGFYYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Fui a desayunar y la verdad me encantó, muy rico todo",
+   "date": "2026-08-17"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2trM2JXTlVVR0ZXYjBoeVV6VnFUMlphTjBKWk4wRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Muy buena la empanada y la aguapanela la recomiendo✌🏻.",
+   "date": "2026-08-17"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21abE5UUkpYM2RpV0U1bFJ6TkVSamhYWDBONk0yYxAB",
+   "local": "forti",
+   "rating": 4,
+   "text": "Buena opción de comida colombiana",
+   "date": "2026-08-16"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21Ka2JGWnpWV05sVDFJelJUVnJNemxGV0Y5R05GRRAB",
+   "local": "forti",
+   "rating": 1,
+   "text": "Pecimo servicio",
+   "date": "2026-08-15"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21kNGVYZEtObGxaZVdoeVNqWlJSV2R5WVd4aGVGRRAB",
+   "local": "forti",
+   "rating": 4,
+   "text": "Todo esta bien cuando llegue,,,  el problema es : Cuando v a llegar<br>🐢🐢🐢",
+   "date": "2026-08-14"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2tWNFMwWkJMVnB5VDNCbU1IUm9OVWxCVVhad2NFRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "VERGONSOZO!! 25 minutos para que te sirvan 2 pandebonos, 2 buñuelos y 2 ponymaltas? Mesas sin recoger, la barra llena de platos y tazas sucias .  una de las camareras  despues de pedirle EDUCADAMENTE si tardaba mucho mas me dijo que tuviera paciencia o que fuese al bar de al lado😱😱 (eran las 11 de la mañana así que no era hora pico) y para rematar 16€? CARISIMO",
+   "date": "2026-08-05"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2kxcmRFMWlhbXhJWVhCV1QwbzBlSFZOTmxnM1YzYxAB",
+   "local": "forti",
+   "rating": 4,
+   "text": "Está todo muy bueno pero la verdad falta personal, veo solo a una chica para atender a todos de la cafetería y no da abasto pero muy simpática",
+   "date": "2026-07-27"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2pGTWFsUlFWMjgzZEc1eGFtZGxObVZhWHpoaU9WRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Todo muy bueno y la atención excelente, soy cliente fijo",
+   "date": "2026-07-18"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25kaVRtdzFjMEV5Y21kNFkzWmtaMVJoV210c1dYYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Muy buena la atención a los clientes y deliciosa la comida",
+   "date": "2026-07-18"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2tOcWFYbG5VemhLWW1wNWMyVnlWR1I0YW1seE1IYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Valeria nos atendió muy amablemente",
+   "date": "2026-07-14"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25Bd1EyTTFNM2haYTNCNmRFNW5SblpUVm01RU9VRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Parece que estas en colombia, buen ambiente, servicio y comida todo lo que necesitan para estar bien, también todo esta, muy bien de preci",
+   "date": "2026-07-14"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21sWVZIWkxlbmRKYkZoUlNUSktaVzVDVTJ4bVoxRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Atención por Valeria: gran atención explicación de los productos, busna presencia y salida amablemente",
+   "date": "2026-07-14"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21OWlIyNU1TRzVNWVZWbGRGZ3hVRXR6ZFZwRFFuYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "El turno de la tarde del dia de hoy muy especial. Y un servicio espectacular en especial la chica Genesis! Su atencion maravillosa!",
+   "date": "2026-07-07"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2tNNGJqSlJVM1kxT0MxM01HcEdNUzA1WjFCU1NFRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "durch Zufall kamen wir an der kleinen Lokalität vorbei und waren vollumfänglich zufrieden. Eine große Auswahl an Spezialitäten und super freundliche Mitarbeiter",
+   "date": "2026-07-04"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xseGRsWlVjVXB5YTFsck5YQnVlV0ZFZEZwUVJrRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Excelente servicio de juan",
+   "date": "2026-07-03"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2w5Qk1TMDVNRXRNV2s5c2RtUTJOMkp1ZG5odVEwRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Musica variada<br>Comida buena",
+   "date": "2026-07-03"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2taTWJVMXNjRzlEZEdsc1VFRkVURzlvY1hwbFYxRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Hace poco descubrí esta cafetería monisimo!<br>La comida excelente y el café con leche 👌, buen ambiente y lo más importante el trato de los meseros/as es muy agradable, hace que quieras volver la próxima.<br>Gracias a Juan por el buen servicio y trato.",
+   "date": "2026-07-03"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2pSQlIyOXRUbkkyV1hkVWIxaFFlVXBpUkRKNlNVRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Muy rico todo, las empanadas de carne exquisitas. Trato muy amable y el ambiente relajante.",
+   "date": "2026-07-03"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25JNE5sVmxXRWN4ZG5RNVlYSnVUbmh2V1RGSGVIYxAB",
+   "local": "forti",
+   "rating": 4,
+   "text": "",
+   "date": "2026-07-03"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xaSVpVTjBjR05ZVVhKRU16QnpZWEEyY0U1U1dXYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Excelente servicio,la comida muy rica...<br>La atención muy buena, camarer@s muy atentos.",
+   "date": "2026-07-01"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xKNGNqWktOVlZYYmxwTFVIZFdha2xrTkdkVU4zYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "5 De 5, Muy Buenos En Todo!",
+   "date": "2026-07-01"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2tKT2JVRklWVWxqYTFWeFJFNWpMV2d5T1RKalZHYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "DELICIOSO! He ido con mi bebé a cenar y genial.  Platos con grandes cantidades a buen precio, además una atención cercana y cariñosa, Paula y Adrián son geniales. Volveré!",
+   "date": "2026-07-01"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21acGNuUjFSV3RaTW1kclVDMWxWa2t6V0hGTmEzYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Super la atención , muy rica la comida , los recomiendo",
+   "date": "2026-07-01"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2s5WGVVOXhkVTlZYjAwME1VSmZZbnBhYlMxcGFHYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "",
+   "date": "2026-06-30"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2psMWEweDNSemhPVUZGQ01WRnhTemhHVG1ka2NtYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Tot molt bò, el café excel.lent",
+   "date": "2026-06-30"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT205a1YxUllUR0ZYU1hOWWFFVk5iRGRwYlZsWmJuYxAB",
+   "local": "forti",
+   "rating": 4,
+   "text": "Un lugar tranquilo, comida muy rica y personal muy atento.recomendado 💯",
+   "date": "2026-06-30"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2tGQlVHcE1XbWhwYURCaFJtTjNXSFZ1TVZZeVNGRRAB",
+   "local": "forti",
+   "rating": 3,
+   "text": "Estuve desayunando sobre las 9:30 29/06/2026<br>El lugar está muy bien para desayunar pero quiero recalcar que no me parece que la persona encargada de la barra ( una chica con tatuajes) sea una MALEDUCADA, PREPOTENTE E IRRESPETUOSA.<br><br>Hablando mal a su compañero de una forma que no es la correcta cuando trabajas de cara al público .<br><br>Si se tiene que decir algo a los compañeros lo más correcto es decirlo sin que las personas de la cafetería se de cuenta .<br><br>Y si quiere que las comandas salgan más rápido pues que pare un momento de hacer café y salga a llevarlos .<br><br>Pensaba quedarme más tiempo después de desayunar pero no aguanté más la faltaba de respeto hacia el chico y me pedí la cuenta.<br><br>También este comentario se lo comenté al chico porque no me parecía bien como lo trataba esta persona.<br><br>Y recalqué que no deje propina porque no me daba la gana que después lo compartan con una persona así.<br><br>Ojalá que este tipo de actitudes no se repitan más a menudo porque yo como cliente no soporto estar en un lugar donde se traten mal a los compañeros .",
+   "date": "2026-06-29"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2prNE9FZGlSVWxIWlhNNU1FWjVYMFJmVTNsR2JsRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Buena comida y buena atención.",
+   "date": "2026-06-25"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2s4MlRuRTFaVTlvYW1OR2JERkdkVTUzTm1ZdGFtYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Increíble los bocatas, la atención y el ambiente.",
+   "date": "2026-06-24"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xwdVprbG9YMWR1V0VwcVNHRk9Yek4yTkMxcVQzYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Servicio encantador y todo muy rico",
+   "date": "2026-06-23"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2tsUGNWTmFUR0pUV1VkM2FYbDJXVVZHUzBkTk5WRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Increíble me gusta mucho las almojábanas",
+   "date": "2026-06-23"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25kUldIbEdNbVpDY3pReVVWVk9YM2N6WnpKWk0xRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "He venido a comer aquí hace mucho tiempo y siempre he recibido una excelente atención, sobre todo del turno de la tarde. me he ido satisfecho todas las veces, génesis es una chica muy carismática. Gracias !",
+   "date": "2026-06-23"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21oME1ua3dVRGRRZGxaalV6TmhZbFowTkdSUlZrRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Buenosimo",
+   "date": "2026-06-22"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2tjM1p6TTVTakEzTUhremFXVnZPV3BMZVUweGVYYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Café brutalmente rico, los desayunos exquisitos y, además, super amables para atender. Volveré siempre que venga a Palma 🤗",
+   "date": "2026-06-19"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xSbWFrbFBSemhTUzFWUGIyb3RUblF3VldNMWVrRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Es la primera vez que iba con mi amigo Tacun,él es habitual y la verdad me quedé sorprendida todo está buenísimo los platos son generosos y el personal de diez,súper amables.",
+   "date": "2026-06-18"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2w5UFdFWnZaWHBtV25SYVZ6TlFiM0JZY2pCQlNXYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Me ha encantado la comida y la atención de las chicas , volvería sin duda",
+   "date": "2026-06-18"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2tSNmRURnlaaTFOVGt0dVdrZDZUVkl0U3pCeVlXYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Buen servicio y buen ambiente. ¡Me encanta!",
+   "date": "2026-06-18"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2sxWGNubHFka016VFhGQ2Qyb3RZVUV3TW1oTGRsRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Molt bo bonisim turno de la mañana",
+   "date": "2026-06-18"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21jd1VXc3RWRGhzTFdoRVEzSXdUVkZyVmkwMmJIYxAB",
+   "local": "forti",
+   "rating": 4,
+   "text": "Buena experiencia!<br>La chica del turno de la mañana me atendió muy bien: amable, rápida y muy simpática.",
+   "date": "2026-06-18"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2t0dU9VaGpNMnBEVEZoRGMzVnVPVkpTVVZodGJuYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "",
+   "date": "2026-06-17"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25oUFFVeDRaRWRDV2s5VFUxWlFPRGc1YVVaRVkwRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Excelente servicio y una deliciosa comida",
+   "date": "2026-06-17"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xOZlh6UktjMHBDTldOaGRFTmFWV2hQT0hORFJuYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Todo muy delicioso y en especial las empanadas de lechona y el trato de 10",
+   "date": "2026-06-15"
+  }
+ ]
+}
