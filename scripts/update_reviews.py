@@ -166,43 +166,57 @@ def fetch_apify(local, cfg):
             "Sin eso se omite para no gastar crédito en una búsqueda ambigua."
         )
     known = local.get("_known", 0)
-    limit = cfg.get("reviews_limit_update", 30) if known else cfg.get("reviews_limit", 300)
-    body = {
-        "maxReviews": int(limit),
+    known_ids = local.get("_known_ids", set())
+    limit = int(cfg.get("reviews_limit_update", 30) if known else cfg.get("reviews_limit", 300))
+    max_limit = int(cfg.get("reviews_limit_max", 500))
+    base = {
         "reviewsSort": "newest",
         "language": "es",
         "reviewsOrigin": "google",
         "personalData": False,
     }
     if place_id:
-        body["placeIds"] = [place_id]
+        base["placeIds"] = [place_id]
     else:
-        body["startUrls"] = [{"url": start}]
-    res = http(
-        "POST",
-        "https://api.apify.com/v2/acts/compass~google-maps-reviews-scraper/run-sync-get-dataset-items",
-        {"Authorization": f"Bearer {token}"},
-        body,
-        timeout=330,
-    )
-    out, shown = [], False
-    for it in flatten(res):
-        if not shown and (it.get("title") or it.get("address")):
-            print(f"   lugar encontrado: {it.get('title')} | {it.get('address')} | placeId={it.get('placeId')}")
-            shown = True
-        text = (it.get("text") or "").strip()
-        rid = it.get("reviewId")
-        stars = to_rating(it.get("stars"))
-        if not rid and not text and stars is None:
-            continue  # fila del lugar sin reseña
-        ident = rid or hashlib.sha1(f"{it.get('publishedAtDate')}|{text}".encode("utf-8")).hexdigest()[:20]
-        out.append({
-            "id": f"{local['id']}:{ident}",
-            "local": local["id"],
-            "rating": stars,
-            "text": text,
-            "date": (it.get("publishedAtDate") or iso_date(datetime.datetime.now(datetime.timezone.utc)))[:10],
-        })
+        base["startUrls"] = [{"url": start}]
+
+    def run(n):
+        res = http(
+            "POST",
+            "https://api.apify.com/v2/acts/compass~google-maps-reviews-scraper/run-sync-get-dataset-items",
+            {"Authorization": f"Bearer {token}"},
+            dict(base, maxReviews=n),
+            timeout=330,
+        )
+        out, shown = [], False
+        for it in flatten(res):
+            if not shown and (it.get("title") or it.get("address")):
+                print(f"   lugar encontrado: {it.get('title')} | {it.get('address')} | placeId={it.get('placeId')}")
+                shown = True
+            text = (it.get("text") or "").strip()
+            rid = it.get("reviewId")
+            stars = to_rating(it.get("stars"))
+            if not rid and not text and stars is None:
+                continue  # fila del lugar sin reseña
+            ident = rid or hashlib.sha1(f"{it.get('publishedAtDate')}|{text}".encode("utf-8")).hexdigest()[:20]
+            out.append({
+                "id": f"{local['id']}:{ident}",
+                "local": local["id"],
+                "rating": stars,
+                "text": text,
+                "date": (it.get("publishedAtDate") or iso_date(datetime.datetime.now(datetime.timezone.utc)))[:10],
+            })
+        return out
+
+    out = run(limit)
+    # Protección contra huecos: si ya teníamos reseñas y ninguna de las descargadas es conocida,
+    # puede haber reseñas nuevas más allá del límite. Se pide más hasta enlazar con las que ya había.
+    while known_ids and len(out) >= limit and limit < max_limit and not any(r["id"] in known_ids for r in out):
+        limit = min(limit * 3, max_limit)
+        print(f"   ninguna reseña descargada coincide con las ya guardadas; se piden {limit} para no dejar huecos")
+        out = run(limit)
+    if known_ids and not any(r["id"] in known_ids for r in out) and len(out) >= limit:
+        print("   AVISO: puede faltar algún tramo de reseñas (se alcanzó reviews_limit_max)")
     return out
 
 
@@ -268,8 +282,8 @@ def load_existing():
     if OUT.exists():
         try:
             return json.loads(OUT.read_text(encoding="utf-8")).get("reviews", [])
-        except (json.JSONDecodeError, OSError):
-            print("aviso: reviews.json existente ilegible; se empieza de cero")
+        except (json.JSONDecodeError, OSError) as e:
+            sys.exit(f"ERROR: {OUT.name} existe pero no se puede leer ({e}). No se toca nada para no perder el historial.")
     return []
 
 
@@ -284,7 +298,8 @@ def main():
     failures = 0
     for local in cfg["locals"]:
         print(f"· {local['name']}")
-        local["_known"] = sum(1 for r in reviews.values() if r.get("local") == local["id"])
+        local["_known_ids"] = {i for i, r in reviews.items() if r.get("local") == local["id"]}
+        local["_known"] = len(local["_known_ids"])
         try:
             fetched = provider(local, cfg)
         except Exception as e:
