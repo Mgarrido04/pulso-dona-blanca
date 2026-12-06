@@ -3,28 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Reseñas Delicias Doña Blanca</title>
+<title>Pulso Doña Blanca</title>
+<script>try{var t=localStorage.getItem("pulso-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-/* Layout: cabecera, veredicto grande (la respuesta de un vistazo), filtro por local,
-   comparativa + temas en dos columnas (una en móvil), evolución y lista de reseñas. */
+/* Layout: cabecera con botón de tema, selector de local, pestañas fijas (Resumen, Temas,
+   Evolución, Reseñas) y una vista por pestaña. Claro por defecto; oscuro si el sistema o el botón lo piden. */
 :root{
   color-scheme:light;
   --bg:#f4f6f9; --surface:#ffffff; --ink:#15191f; --ink2:#586271; --line:#e1e5eb; --axis:#c3cad3;
   --pos:#1f6fd1; --neu:#b4bcc6; --neg:#cc3335; --on-seg:#ffffff; --on-neu:#1d232b;
   --accent:#16233a; --on-accent:#ffffff; --star:#e3a008; --star-off:#d9dee5; --focus:#1f6fd1;
-  --good-bg:#e6f0fc; --mid-bg:#eceff3; --bad-bg:#fbe9e9;
+  --good-bg:#e6f0fc; --mid-bg:#eceff3; --bad-bg:#fbe9e9; --shadow:rgba(10,20,35,.18);
   --font-body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --font-head:"Space Grotesk",Inter,system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root{
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
   --bg:#0e1116; --surface:#171b22; --ink:#eef1f5; --ink2:#a0a9b6; --line:#2a313b; --axis:#434c58;
   --pos:#4b93ee; --neu:#586270; --neg:#ee6b6c; --on-seg:#0b1220; --on-neu:#eef1f5;
   --accent:#e7ecf3; --on-accent:#10151b; --star:#f0b429; --star-off:#38404b; --focus:#7db0f3;
-  --good-bg:#16283f; --mid-bg:#232a34; --bad-bg:#3a1c1e}}
+  --good-bg:#16283f; --mid-bg:#232a34; --bad-bg:#3a1c1e; --shadow:rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0e1116; --surface:#171b22; --ink:#eef1f5; --ink2:#a0a9b6; --line:#2a313b; --axis:#434c58;
+  --pos:#4b93ee; --neu:#586270; --neg:#ee6b6c; --on-seg:#0b1220; --on-neu:#eef1f5;
+  --accent:#e7ecf3; --on-accent:#10151b; --star:#f0b429; --star-off:#38404b; --focus:#7db0f3;
+  --good-bg:#16283f; --mid-bg:#232a34; --bad-bg:#3a1c1e; --shadow:rgba(0,0,0,.5)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;
@@ -37,10 +44,13 @@ p{margin:0}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 button{font:inherit;color:inherit}
 
-.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 24px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .sub{color:var(--ink2);margin-top:6px}
-.upd{color:var(--ink2);font-size:.85rem}
+.upd{color:var(--ink2);font-size:.85rem;margin-top:2px}
+.theme{flex:none;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center}
+.theme svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
+/* selector de local */
 .nav{position:relative;width:100%}
 .menu-btn{display:inline-flex;align-items:center;gap:14px;max-width:100%;border:1px solid var(--line);background:var(--surface);padding:10px 18px 10px 16px;border-radius:12px;min-height:48px;cursor:pointer;font-weight:500}
 .menu-btn .label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -50,15 +60,26 @@ button{font:inherit;color:inherit}
 .menu-btn[aria-expanded="true"] .burger i:nth-child(1){top:6px;transform:rotate(45deg)}
 .menu-btn[aria-expanded="true"] .burger i:nth-child(2){opacity:0}
 .menu-btn[aria-expanded="true"] .burger i:nth-child(3){top:6px;transform:rotate(-45deg)}
-.menu{position:absolute;z-index:30;top:calc(100% + 8px);left:0;width:min(400px,100%);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 14px 36px rgba(10,20,35,.18);display:flex;flex-direction:column;gap:2px;max-height:70vh;overflow:auto}
+.menu{position:absolute;z-index:40;top:calc(100% + 8px);left:0;width:min(400px,100%);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 14px 36px var(--shadow);display:flex;flex-direction:column;gap:2px;max-height:70vh;overflow:auto}
 .menu[hidden]{display:none}
 .menu-title{color:var(--ink2);font-size:.85rem;padding:8px 14px 6px}
 .item{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:0;background:none;padding:12px 14px;border-radius:10px;cursor:pointer;min-height:48px;width:100%}
 .item:hover{background:var(--bg)}
 .item[aria-pressed="true"]{background:var(--mid-bg);font-weight:600}
 .item small{color:var(--ink2);font-weight:400;font-size:.85rem;white-space:nowrap}
+
+/* pestañas */
+.tabsnav{position:sticky;top:0;z-index:20;display:flex;background:var(--bg);border-bottom:1px solid var(--line);margin-top:-4px}
+.tabsnav a{flex:1;text-align:center;padding:14px 4px 12px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:.98rem;border-bottom:3px solid transparent;margin-bottom:-1px;min-width:0}
+.tabsnav a[aria-current="page"]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+.tabsnav a:hover{color:var(--ink)}
+
+.view{display:flex;flex-direction:column;gap:20px}
+.view[hidden]{display:none}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:16px}
 .note{color:var(--ink2);font-size:.9rem}
+.cols{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}}
 
 /* veredicto */
 .hero{display:grid;grid-template-columns:1fr;gap:24px}
@@ -80,9 +101,6 @@ button{font:inherit;color:inherit}
 .avg small,.mini small{color:var(--ink2);font-size:.85rem}
 .stars{--p:0%;font-size:1.25rem;letter-spacing:2px;line-height:1.2;background:linear-gradient(90deg,var(--star) var(--p),var(--star-off) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .avgrow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
-
-.cols{display:grid;grid-template-columns:1fr;gap:20px}
-@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}}
 
 /* barras */
 .row{display:flex;flex-direction:column;gap:6px}
@@ -118,7 +136,8 @@ button{font:inherit;color:inherit}
 .pill.positiva i{background:var(--pos)}.pill.neutra i{background:var(--neu)}.pill.negativa i{background:var(--neg)}
 .rstars{color:var(--star);letter-spacing:1px}
 .rtext{overflow-wrap:anywhere;max-width:70ch}
-.btn{align-self:flex-start;border:1px solid var(--line);background:var(--surface);padding:11px 18px;border-radius:10px;cursor:pointer;font-weight:500;min-height:44px}
+.btn{align-self:flex-start;border:1px solid var(--line);background:var(--surface);padding:11px 18px;border-radius:10px;cursor:pointer;font-weight:500;min-height:44px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.btn[hidden]{display:none}
 .empty{padding:18px 2px;color:var(--ink2)}
 .foot{color:var(--ink2);font-size:.85rem;max-width:80ch}
 @media(max-width:520px){.card{padding:16px;border-radius:12px}.big span{max-width:none}}
@@ -131,8 +150,9 @@ button{font:inherit;color:inherit}
     <div>
       <h1>Pulso Doña Blanca</h1>
       <p class="sub">Qué opinan los clientes de Delicias Doña Blanca en Google Maps.</p>
+      <p class="upd" id="updated" role="status"></p>
     </div>
-    <p class="upd" id="updated" role="status"></p>
+    <button class="theme" id="themeBtn" type="button" aria-label="Cambiar tema"></button>
   </header>
 
   <nav class="nav" aria-label="Elegir local">
@@ -143,36 +163,57 @@ button{font:inherit;color:inherit}
     <div class="menu" id="menu" hidden></div>
   </nav>
 
-  <section class="card hero" id="hero" aria-live="polite"></section>
+  <nav class="tabsnav" id="tabsnav" aria-label="Secciones">
+    <a href="#resumen" data-go="resumen">Resumen</a>
+    <a href="#temas" data-go="temas">Temas</a>
+    <a href="#evolucion" data-go="evolucion">Evolución</a>
+    <a href="#resenas" data-go="resenas">Reseñas</a>
+  </nav>
 
-  <div class="cols">
-    <section class="card">
-      <h2>Comparativa por local</h2>
-      <div class="rows" id="bylocal"></div>
-      <div class="legend"><span><i style="background:var(--pos)"></i>Positivas</span><span><i style="background:var(--neu)"></i>Neutras</span><span><i style="background:var(--neg)"></i>Negativas</span></div>
-    </section>
+  <main class="view" data-view="resumen">
+    <section class="card hero" id="hero" aria-live="polite"></section>
+    <div class="cols">
+      <section class="card">
+        <h2>Comparativa por local</h2>
+        <div class="rows" id="bylocal"></div>
+        <div class="legend"><span><i style="background:var(--pos)"></i>Positivas</span><span><i style="background:var(--neu)"></i>Neutras</span><span><i style="background:var(--neg)"></i>Negativas</span></div>
+      </section>
+      <section class="card">
+        <h2>Para revisar</h2>
+        <p class="note">Las últimas reseñas negativas, que son las que más conviene leer.</p>
+        <div id="review-first"></div>
+        <a class="btn" id="seeNeg" href="#resenas" hidden>Ver todas las negativas</a>
+      </section>
+    </div>
+  </main>
+
+  <main class="view" data-view="temas" hidden>
     <section class="card">
       <h2>De qué hablan los clientes</h2>
       <p class="note">De las veces que se menciona cada tema, cuántas son para bien y cuántas para mal.</p>
       <div class="rows" id="topics"></div>
     </section>
-  </div>
+  </main>
 
-  <section class="card">
-    <h2>Evolución en el tiempo</h2>
-    <p class="note" id="trendnote"></p>
-    <div class="trend" id="trend"></div>
-    <p class="read" id="trendread"></p>
-  </section>
+  <main class="view" data-view="evolucion" hidden>
+    <section class="card">
+      <h2>Evolución en el tiempo</h2>
+      <p class="note" id="trendnote"></p>
+      <div class="trend" id="trend"></div>
+      <p class="read" id="trendread"></p>
+    </section>
+  </main>
 
-  <section class="card">
-    <div class="rtop">
-      <h2>Reseñas</h2>
-      <div class="tabs" id="tabs" role="group" aria-label="Filtrar reseñas"></div>
-    </div>
-    <div id="recent"></div>
-    <button class="btn" id="more" type="button" hidden>Ver más reseñas</button>
-  </section>
+  <main class="view" data-view="resenas" hidden>
+    <section class="card">
+      <div class="rtop">
+        <h2>Reseñas</h2>
+        <div class="tabs" id="tabs" role="group" aria-label="Filtrar reseñas"></div>
+      </div>
+      <div id="recent"></div>
+      <button class="btn" id="more" type="button" hidden>Ver más reseñas</button>
+    </section>
+  </main>
 
   <p class="foot">El sentimiento es una estimación automática a partir de las estrellas y del texto de cada reseña. Algunas reseñas dudosas pueden estar mal clasificadas, así que conviene leer las negativas.</p>
 </div>
@@ -227,7 +268,7 @@ function analyze(text,rating){
 }
 
 /* ---------- estado y utilidades ---------- */
-let reviews=[];let filter="all";let rfilter="all";let shown=8;let loaded=false;
+let reviews=[];let filter="all";let rfilter="all";let shown=8;let loaded=false;let current="resumen";
 const $=id=>document.getElementById(id);
 const el=(tag,props,...kids)=>{const e=document.createElement(tag);
   if(props)for(const k in props){if(k==="class")e.className=props[k];else if(k==="text")e.textContent=props[k];else if(k.startsWith("on"))e[k]=props[k];else e.setAttribute(k,props[k]);}
@@ -239,20 +280,54 @@ const fmtDate=d=>{const [y,m,dd]=d.split("-");return dd+"/"+m+"/"+y;};
 const filtered=()=>filter==="all"?reviews:reviews.filter(r=>r.local===filter);
 const avgStars=rs=>{const x=rs.filter(r=>r.rating);return x.length?x.reduce((a,r)=>a+r.rating,0)/x.length:null;};
 const dayNum=d=>Math.floor(new Date(d+"T00:00:00Z").getTime()/86400000);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-/* ---------- pintar ---------- */
+/* ---------- tema claro / oscuro ---------- */
+const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+const effTheme=()=>document.documentElement.getAttribute("data-theme")||(mq&&mq.matches?"dark":"light");
+function paintThemeBtn(){
+  const dark=effTheme()==="dark";
+  const b=$("themeBtn");
+  b.innerHTML=dark?SUN:MOON;
+  b.setAttribute("aria-label",dark?"Cambiar a tema claro":"Cambiar a tema oscuro");
+  b.title=dark?"Cambiar a tema claro":"Cambiar a tema oscuro";
+}
+$("themeBtn").onclick=()=>{const next=effTheme()==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next);store.set("pulso-tema",next);paintThemeBtn();};
+if(mq&&mq.addEventListener)mq.addEventListener("change",paintThemeBtn);
+paintThemeBtn();
+
+/* ---------- menú de locales ---------- */
 function closeMenu(){$("menu").hidden=true;$("menuBtn").setAttribute("aria-expanded","false");}
-function renderChips(){
+function renderMenu(){
   $("menuLabel").textContent=filter==="all"?"Todos los locales":(LNAME[filter]||"Todos los locales");
   const box=$("menu");box.textContent="";
   box.append(el("p",{class:"menu-title",text:"Ver los datos de…"}));
   const items=[{id:"all",name:"Todos los locales",n:reviews.length},...LOCALS.map(l=>({id:l.id,name:l.name,n:reviews.filter(r=>r.local===l.id).length}))];
-  items.forEach(it=>box.append(el("button",{class:"item",type:"button","aria-pressed":String(filter===it.id),onclick:()=>{filter=it.id;shown=8;closeMenu();renderAll();$("menuBtn").focus();}},
+  items.forEach(it=>box.append(el("button",{class:"item",type:"button","aria-pressed":String(filter===it.id),onclick:()=>{filter=it.id;shown=8;store.set("pulso-local",it.id);closeMenu();renderAll();$("menuBtn").focus();}},
     el("span",{text:it.name}),el("small",{text:plural(it.n,"reseña","reseñas")}))));
 }
 $("menuBtn").onclick=()=>{const open=$("menu").hidden;$("menu").hidden=!open;$("menuBtn").setAttribute("aria-expanded",String(open));};
 document.addEventListener("click",e=>{if(!$("menu").hidden&&!e.target.closest(".nav"))closeMenu();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("menu").hidden){closeMenu();$("menuBtn").focus();}});
+
+/* ---------- vistas (pestañas) ---------- */
+const VIEWS=["resumen","temas","evolucion","resenas"];
+const TITLES={resumen:"Resumen",temas:"Temas",evolucion:"Evolución",resenas:"Reseñas"};
+function route(initial){
+  let v=location.hash.slice(1);if(!VIEWS.includes(v))v="resumen";
+  current=v;
+  document.querySelectorAll("[data-view]").forEach(s=>{s.hidden=s.dataset.view!==v;});
+  document.querySelectorAll("#tabsnav a").forEach(a=>{if(a.dataset.go===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  document.title=TITLES[v]+" · Pulso Doña Blanca";
+  if(v==="evolucion")renderTrend();
+  if(!initial)window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>route(false));
+$("seeNeg").addEventListener("click",()=>{rfilter="negativa";shown=8;renderTabs();renderRecent();});
+
+/* ---------- pintar ---------- */
 function renderHero(){
   const rs=filtered();const box=$("hero");box.textContent="";
   const n=rs.length;
@@ -261,7 +336,6 @@ function renderHero(){
   const p=pct(pos,n);
   const tone=p>=85?["good","Muy buena opinión"]:p>=70?["good","Buena opinión"]:p>=50?["mid","Opinión mixta"]:["bad","Opinión floja"];
   const avg=avgStars(rs);
-  // comparación con el periodo anterior (60 días), solo si hay reseñas suficientes en ambos
   let delta="";
   const dated=rs.filter(r=>r.date);
   if(dated.length){
@@ -377,24 +451,34 @@ function renderTabs(){
   });
 }
 const stars=n=>n?"★".repeat(n)+"☆".repeat(5-n):"";
+const byDate=(a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0);
+function reviewItem(r){
+  return el("div",{class:"rev"},
+    el("div",{class:"rmeta"},
+      el("span",{class:"pill "+r.label},el("i"),r.label[0].toUpperCase()+r.label.slice(1)),
+      r.rating?el("span",{class:"rstars","aria-label":r.rating+" estrellas",text:stars(r.rating)}):null,
+      el("span",{text:LNAME[r.local]||r.local}),
+      r.date?el("span",{text:fmtDate(r.date)}):null),
+    el("p",{class:"rtext",text:r.text||"(sin comentario)"}));
+}
 function renderRecent(){
   const box=$("recent");box.textContent="";
-  const all=filtered().filter(r=>rfilter==="all"||r.label===rfilter).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0));
+  const all=filtered().filter(r=>rfilter==="all"||r.label===rfilter).sort(byDate);
   const rs=all.slice(0,shown);
   if(!rs.length){box.append(el("div",{class:"empty",text:loaded?"No hay reseñas de este tipo.":"Cargando reseñas…"}));$("more").hidden=true;return;}
-  rs.forEach(r=>{
-    box.append(el("div",{class:"rev"},
-      el("div",{class:"rmeta"},
-        el("span",{class:"pill "+r.label},el("i"),r.label[0].toUpperCase()+r.label.slice(1)),
-        r.rating?el("span",{class:"rstars","aria-label":r.rating+" estrellas",text:stars(r.rating)}):null,
-        el("span",{text:LNAME[r.local]||r.local}),
-        r.date?el("span",{text:fmtDate(r.date)}):null),
-      el("p",{class:"rtext",text:r.text||"(sin comentario)"})));
-  });
-  const more=$("more");more.hidden=all.length<=shown;
+  rs.forEach(r=>box.append(reviewItem(r)));
+  $("more").hidden=all.length<=shown;
 }
-function renderAll(){renderChips();renderHero();renderByLocal();renderTopics();renderTrend();renderTabs();renderRecent();}
+function renderFirst(){
+  const box=$("review-first");box.textContent="";
+  const neg=filtered().filter(r=>r.label==="negativa").sort(byDate);
+  if(!neg.length){box.append(el("p",{class:"empty",text:loaded?"No hay reseñas negativas. Buena señal.":"Cargando reseñas…"}));$("seeNeg").hidden=true;return;}
+  neg.slice(0,3).forEach(r=>box.append(reviewItem(r)));
+  $("seeNeg").hidden=false;
+  $("seeNeg").textContent="Ver todas las negativas ("+neg.length+")";
+}
 $("more").onclick=()=>{shown+=8;renderRecent();};
+function renderAll(){renderMenu();renderHero();renderByLocal();renderFirst();renderTopics();renderTabs();renderRecent();if(current==="evolucion")renderTrend();}
 
 /* ---------- carga automática ---------- */
 async function load(){
@@ -411,11 +495,13 @@ async function load(){
   }
   loaded=true;renderAll();
 }
+const savedLocal=store.get("pulso-local");if(savedLocal)filter=savedLocal;
+route(true);
 renderAll();
 load();
 setInterval(load,30*60*1000);
 let rz;
-window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(renderTrend,150);});
+window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(current==="evolucion")renderTrend();},150);});
 </script>
 </body>
 </html>
