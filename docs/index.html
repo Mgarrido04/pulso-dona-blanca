@@ -151,6 +151,10 @@ button{font:inherit;color:inherit}
 .empty{padding:18px 2px;color:var(--ink2)}
 .foot{color:var(--ink2);font-size:.85rem;max-width:80ch}
 @media(max-width:520px){.card{padding:16px;border-radius:12px}.big span{max-width:none}}
+.anim .trendline{stroke-dasharray:1;animation:draw 1.2s cubic-bezier(.4,0,.2,1) both}
+.anim .dot{transform-box:fill-box;transform-origin:center;animation:pop .35s ease-out both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -349,7 +353,7 @@ function route(initial){
   document.querySelectorAll("[data-view]").forEach(s=>{s.hidden=s.dataset.view!==v;});
   document.querySelectorAll("#tabsnav a").forEach(a=>{if(a.dataset.go===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   document.title=TITLES[v]+" · Pulso Doña Blanca";
-  if(v==="evolucion")renderTrend();
+  if(v==="evolucion")renderTrend(true);
   if(!initial)window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",()=>route(false));
@@ -432,7 +436,7 @@ function bucketKey(d,monthly){
   return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
 }
 const bucketLabel=k=>{if(k.length===7){const [yy,mm]=k.split("-");return MES[+mm-1]+" "+yy.slice(2);}const [,mm,dd]=k.split("-");return dd+"/"+mm;};
-function renderTrend(){
+function renderTrend(animate){
   const box=$("trend");box.textContent="";$("trendread").textContent="";
   const note=$("trendnote");
   const rs=filtered().filter(r=>r.date);
@@ -460,11 +464,12 @@ function renderTrend(){
   });
   let lastX=-1e9;
   keys.forEach((k,i)=>{if(x(i)-lastX>=64&&(i===0||x(i)+20<=W)){add("text",{x:Math.min(W-m.r-14,Math.max(m.l,x(i))),y:H-8,"text-anchor":"middle"},bucketLabel(k));lastX=x(i);}});
-  add("polyline",{points:vals.map((v,i)=>x(i)+","+y(v)).join(" "),fill:"none",stroke:"var(--pos)","stroke-width":2.5,"stroke-linejoin":"round","stroke-linecap":"round"});
+  if(animate)s.classList.add("anim");
+  add("polyline",{class:"trendline",pathLength:1,points:vals.map((v,i)=>x(i)+","+y(v)).join(" "),fill:"none",stroke:"var(--pos)","stroke-width":2.5,"stroke-linejoin":"round","stroke-linecap":"round"});
   const read=$("trendread");
   const say=i=>{read.textContent=bucketLabel(keys[i])+": "+vals[i]+"% positivas ("+plural(groups[keys[i]].length,"reseña","reseñas")+")";};
   vals.forEach((v,i)=>{
-    add("circle",{cx:x(i),cy:y(v),r:4.5,fill:"var(--pos)",stroke:"var(--surface)","stroke-width":2});
+    add("circle",{class:"dot",style:"animation-delay:"+(0.15+0.9*i/Math.max(1,vals.length-1)).toFixed(2)+"s",cx:x(i),cy:y(v),r:4.5,fill:"var(--pos)",stroke:"var(--surface)","stroke-width":2});
     const hit=add("circle",{cx:x(i),cy:y(v),r:18,fill:"transparent",style:"cursor:pointer"});
     hit.addEventListener("pointerenter",()=>say(i));hit.addEventListener("click",()=>say(i));
   });
@@ -515,7 +520,7 @@ function renderFirst(){
 $("more").onclick=()=>{shown+=8;renderRecent();};
 $("sortSel").addEventListener("change",e=>{sortDir=e.target.value;shown=8;renderRecent();});
 $("starSel").addEventListener("change",e=>{sfilter=e.target.value;shown=8;renderAll();});
-function renderAll(){renderMenu();renderHero();renderByLocal();renderFirst();renderTopics();renderTabs();renderRecent();if(current==="evolucion")renderTrend();}
+function renderAll(){renderMenu();renderHero();renderByLocal();renderFirst();renderTopics();renderTabs();renderRecent();if(current==="evolucion")renderTrend(true);}
 
 /* ---------- orden y nombres de los locales ----------
    Para cambiar el orden o un nombre, edita esta lista. "buscar" son palabras que
