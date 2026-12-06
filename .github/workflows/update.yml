@@ -2,7 +2,9 @@ name: Actualizar reseñas
 
 on:
   schedule:
-    - cron: "17 5 * * *"      # una vez al día (cuida el crédito gratuito)
+    # Todos los domingos a las 07:00 UTC (08:00 en Palma en invierno, 09:00 en verano).
+    # GitHub no permite "cada dos semanas", así que el primer paso salta las semanas impares.
+    - cron: "0 7 * * 0"
   workflow_dispatch:          # también se puede lanzar a mano desde la pestaña Actions
 
 permissions:
@@ -16,13 +18,27 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
+      - name: Comprobar si toca esta semana
+        id: turno
+        run: |
+          semana=$(( $(date -u +%s) / 604800 ))
+          if [ "${{ github.event_name }}" = "schedule" ] && [ $(( semana % 2 )) -ne 0 ]; then
+            echo "Semana de descanso: no toca descargar."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.turno.outputs.run == 'true'
 
       - uses: actions/setup-python@v5
+        if: steps.turno.outputs.run == 'true'
         with:
           python-version: "3.12"
 
       - name: Descargar y clasificar reseñas
+        if: steps.turno.outputs.run == 'true'
         run: python scripts/update_reviews.py
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
@@ -31,7 +47,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
       - name: Guardar cambios
-        if: always()
+        if: always() && steps.turno.outputs.run == 'true'
         run: |
           git config user.name "bot-resenas"
           git config user.email "bot-resenas@users.noreply.github.com"
