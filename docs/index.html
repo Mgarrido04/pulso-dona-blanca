@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pulso Doña Blanca</title>
+<title>Reseñas Delicias Doña Blanca</title>
 <script>try{var t=localStorage.getItem("pulso-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   color-scheme:light;
   --bg:#f4f6f9; --surface:#ffffff; --ink:#15191f; --ink2:#586271; --line:#e1e5eb; --axis:#c3cad3;
   --pos:#1f6fd1; --neu:#b4bcc6; --neg:#cc3335; --on-seg:#ffffff; --on-neu:#1d232b;
-  --accent:#16233a; --on-accent:#ffffff; --star:#e3a008; --star-off:#d9dee5; --focus:#1f6fd1;
+  --accent:#14120f; --on-accent:#ffffff; --brand:#f2b705; --star:#e3a008; --star-off:#d9dee5; --focus:#1f6fd1;
   --good-bg:#e6f0fc; --mid-bg:#eceff3; --bad-bg:#fbe9e9; --shadow:rgba(10,20,35,.18);
   --font-body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --font-head:"Space Grotesk",Inter,system-ui,sans-serif;
@@ -24,13 +24,13 @@
   color-scheme:dark;
   --bg:#0e1116; --surface:#171b22; --ink:#eef1f5; --ink2:#a0a9b6; --line:#2a313b; --axis:#434c58;
   --pos:#4b93ee; --neu:#586270; --neg:#ee6b6c; --on-seg:#0b1220; --on-neu:#eef1f5;
-  --accent:#e7ecf3; --on-accent:#10151b; --star:#f0b429; --star-off:#38404b; --focus:#7db0f3;
+  --accent:#f2b705; --on-accent:#14120f; --brand:#f2b705; --star:#f0b429; --star-off:#38404b; --focus:#7db0f3;
   --good-bg:#16283f; --mid-bg:#232a34; --bad-bg:#3a1c1e; --shadow:rgba(0,0,0,.5)}}
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#0e1116; --surface:#171b22; --ink:#eef1f5; --ink2:#a0a9b6; --line:#2a313b; --axis:#434c58;
   --pos:#4b93ee; --neu:#586270; --neg:#ee6b6c; --on-seg:#0b1220; --on-neu:#eef1f5;
-  --accent:#e7ecf3; --on-accent:#10151b; --star:#f0b429; --star-off:#38404b; --focus:#7db0f3;
+  --accent:#f2b705; --on-accent:#14120f; --brand:#f2b705; --star:#f0b429; --star-off:#38404b; --focus:#7db0f3;
   --good-bg:#16283f; --mid-bg:#232a34; --bad-bg:#3a1c1e; --shadow:rgba(0,0,0,.5)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -45,6 +45,9 @@ p{margin:0}
 button{font:inherit;color:inherit}
 
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.logo{width:64px;height:64px;border-radius:50%;flex:none;display:block}
+@media(max-width:520px){.logo{width:52px;height:52px}.brand{align-items:flex-start}}
 .sub{color:var(--ink2);margin-top:6px}
 .upd{color:var(--ink2);font-size:.85rem;margin-top:2px}
 .theme{flex:none;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center}
@@ -71,7 +74,7 @@ button{font:inherit;color:inherit}
 /* pestañas */
 .tabsnav{position:sticky;top:0;z-index:20;display:flex;background:var(--bg);border-bottom:1px solid var(--line);margin-top:-4px}
 .tabsnav a{flex:1;text-align:center;padding:14px 4px 12px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:.98rem;border-bottom:3px solid transparent;margin-bottom:-1px;min-width:0}
-.tabsnav a[aria-current="page"]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+.tabsnav a[aria-current="page"]{color:var(--ink);font-weight:600;border-bottom-color:var(--brand)}
 .tabsnav a:hover{color:var(--ink)}
 
 .view{display:flex;flex-direction:column;gap:20px}
@@ -147,10 +150,13 @@ button{font:inherit;color:inherit}
 <body>
 <div class="wrap">
   <header class="top">
-    <div>
-      <h1>Reseñas Delicias Doña Blanca</h1>
-      <p class="sub">Qué opinan los clientes de Delicias Doña Blanca en Google Maps.</p>
-      <p class="upd" id="updated" role="status"></p>
+    <div class="brand">
+      <img class="logo" src="logo.png" width="64" height="64" alt="Logo de Delicias Doña Blanca" onerror="this.remove()">
+      <div>
+        <h1>Reseñas Delicias Doña Blanca</h1>
+        <p class="sub">Qué opinan los clientes de Delicias Doña Blanca en Google Maps.</p>
+        <p class="upd" id="updated" role="status"></p>
+      </div>
     </div>
     <button class="theme" id="themeBtn" type="button" aria-label="Cambiar tema"></button>
   </header>
