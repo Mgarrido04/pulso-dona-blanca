@@ -6,19 +6,31 @@
     {
       "id": "manacor",
       "name": "Manacor 51A",
-      "url": "PEGA_AQUI_EL_ENLACE_DE_GOOGLE_MAPS_DE_MANACOR_51A",
+      "url": "https://www.google.com/maps/place/Do%C3%B1a+Blanca+-+Manancor/@39.571693,2.5094708,12z/data=!4m10!1m2!2m1!1sDelicias+Do%C3%B1a+Blanca+Manacor!3m6!1s0x129793ada532c95b:0x2c4f49159fffe5bc!8m2!3d39.571693!4d2.6619061!15sCh1EZWxpY2lhcyBEb8OxYSBCbGFuY2EgTWFuYWNvclofIh1kZWxpY2lhcyBkb8OxYSBibGFuY2EgbWFuYWNvcpIBCnJlc3RhdXJhbnSaAURDaTlEUVVsUlFVTnZaRU5vZEhsalJqbHZUMnQ0YkdKcmEzaFlla1ozVDFkNE1tTXlXWGRsVjA1UVlWWktWVmxzUlJBQuABAPoBBAgAEEk!16s%2Fg%2F11c7s6pd3z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
       "place_id": ""
     },
     {
       "id": "darder",
       "name": "Josep Darder 9",
-      "url": "PEGA_AQUI_EL_ENLACE_DE_GOOGLE_MAPS_DE_JOSEP_DARDER_9",
+      "url": "https://www.google.com/maps/place/Do%C3%B1a+Blanca/@39.5783495,2.6621736,17z/data=!3m1!4b1!4m6!3m5!1s0x12979356434924c3:0x2944ee188e10cfea!8m2!3d39.5783454!4d2.6647485!16s%2Fg%2F11w2n7xr33?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
       "place_id": ""
     },
     {
       "id": "balmes",
       "name": "Jaume Balmes 33",
-      "url": "PEGA_AQUI_EL_ENLACE_DE_GOOGLE_MAPS_DE_JAUME_BALMES_33",
+      "url": "https://www.google.com/maps/place/Do%C3%B1a+blanca/@39.5796228,2.6585077,18.85z/data=!4m10!1m2!2m1!1sDelicias+Do%C3%B1a+Blanca+Balmes!3m6!1s0x1297930025701ed3:0x511daa97dd6738cf!8m2!3d39.5797921!4d2.6591558!15sChxEZWxpY2lhcyBEb8OxYSBCbGFuY2EgQmFsbWVzWh4iHGRlbGljaWFzIGRvw7FhIGJsYW5jYSBiYWxtZXOSAQtjb2ZmZWVfc2hvcJoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQycEtWRmRxVW1wVFJGcDZVakJPVW1KNlJYZGxWVTVHVkhwR2RWTnJSUkFC4AEA-gEECAAQRg!16s%2Fg%2F11y_vvn3rc?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "place_id": ""
+    },
+    {
+      "id": "inca",
+      "name": "Avinguda del Bisbe Llompart 164",
+      "url": "https://www.google.com/maps/place/Delicias+Do%C3%B1a+Blanca+-+INCA/@39.7182682,2.7538549,12z/data=!4m10!1m2!2m1!1sDelicias+Do%C3%B1a+Blanca+Manacor!3m6!1s0x1297c5c81dbf298b:0x4a7cb906dbf8a6c0!8m2!3d39.7182682!4d2.9062902!15sCh1EZWxpY2lhcyBEb8OxYSBCbGFuY2EgTWFuYWNvclofIh1kZWxpY2lhcyBkb8OxYSBibGFuY2EgbWFuYWNvcpIBCnJlc3RhdXJhbnSaAURDaTlEUVVsUlFVTnZaRU5vZEhsalJqbHZUMnMxUkU1VmFHMVZhM0JFVGpKb1RtVnVTbmRoVlhBMlVtNVdWbGRWUlJBQuABAPoBBAgAEEo!16s%2Fg%2F11kc212j7f?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "place_id": ""
+    },
+    {
+      "id": "forti",
+      "name": "Francesc Marti i Mora 3c",
+      "url": "https://www.google.com/maps/place/Pan%C3%ADsimo/@39.5790508,2.6371742,17z/data=!3m1!4b1!4m6!3m5!1s0x129793c2dc3c14e3:0xd4ec9b3fb69ab05!8m2!3d39.5790467!4d2.6397491!16s%2Fg%2F11h0g_7shv?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
       "place_id": ""
     }
   ]
