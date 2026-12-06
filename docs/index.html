@@ -486,13 +486,34 @@ function renderFirst(){
 $("more").onclick=()=>{shown+=8;renderRecent();};
 function renderAll(){renderMenu();renderHero();renderByLocal();renderFirst();renderTopics();renderTabs();renderRecent();if(current==="evolucion")renderTrend();}
 
+/* ---------- orden y nombres de los locales ----------
+   Para cambiar el orden o un nombre, edita esta lista. "buscar" son palabras que
+   aparecen en el id o en el nombre del local en config.json. */
+const ORDEN=[
+  {nombre:"Manacor",buscar:["manacor"]},
+  {nombre:"Balmes",buscar:["balmes"]},
+  {nombre:"Inca",buscar:["inca","llompart","bisbe"]},
+  {nombre:"Medico",buscar:["medico","médico","darder"]},
+  {nombre:"Forti",buscar:["forti","marti","martí","mora"]}
+];
+function ordenar(locs){
+  const norm=t=>String(t||"").toLowerCase();
+  const usados=new Set(),out=[];
+  ORDEN.forEach(o=>{
+    const l=locs.find(x=>!usados.has(x.id)&&o.buscar.some(k=>norm(x.id+" "+x.name).includes(k)));
+    if(l){usados.add(l.id);out.push(Object.assign({},l,{name:o.nombre}));}
+  });
+  locs.forEach(l=>{if(!usados.has(l.id))out.push(l);});
+  return out;
+}
+
 /* ---------- carga automática ---------- */
 async function load(){
   try{
     const res=await fetch("data/reviews.json?t="+Date.now(),{cache:"no-store"});
     if(!res.ok)throw new Error(res.status);
     const j=await res.json();
-    LOCALS=j.locals||[];LNAME=Object.fromEntries(LOCALS.map(l=>[l.id,l.name]));
+    LOCALS=ordenar(j.locals||[]);LNAME=Object.fromEntries(LOCALS.map(l=>[l.id,l.name]));
     if(filter!=="all"&&!LNAME[filter])filter="all";
     reviews=(j.reviews||[]).map(r=>r.label?r:Object.assign({},r,analyze(r.text||"",r.rating)));
     $("updated").textContent=j.updated?"Datos del "+new Date(j.updated).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"}):"";
