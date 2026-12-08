@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T00:10:19+00:00",
+ "updated": "2026-12-08T19:20:33+00:00",
  "locals": [
   {
    "id": "manacor",
@@ -23,6 +23,174 @@
   }
  ],
  "reviews": [
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2xaU1NsQmtXV2RtT1V3NU1sUjZSMUl3Ym1SMlQwRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-08"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tKWmNHMXpUVXQxTXpWcWEyRnlSMnczVjJkVmRFRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Muy buena atención de Joan, la comida muy rica.",
+   "date": "2026-12-08"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2sxcVNUZHhTbGh1V2pCQlJsSnhYM2hCUzJSc2JIYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Muy excelente",
+   "date": "2026-12-08"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2s1ZmRYcE1hbDlNVFZkSk5reE5NRmhZYnkxc0xVRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-08"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2pWUlN6QnlXREI2ZDJWblpGZEJibTR4WkdaUmJYYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Muy bien la comida y muy buena atención 👌",
+   "date": "2026-12-08"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21rNE0wODJNVWxZZVRaeWFYUTVhalJZUXpKQ1EwRRAB",
+   "local": "inca",
+   "rating": 3,
+   "text": "Es comida frita y refrita. Sobre todo la carne.",
+   "date": "2026-12-08"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2tWQmFIZEVOWGx0VldGUWF6Sm5iSEJLYVVWWU5tYxAB",
+   "local": "forti",
+   "rating": 1,
+   "text": "La comida de este sitio está muy rica pero la tensión de las dos camareras deja muchísimo que desear .se pasan el rato de cachondeo entre ellas y no tienen ninguna amabilidad con los clientes. la forma en la que te atienden es bastante incómoda; son antipáticas, bordes y bastante desagradables. La verdad es que por muy buena que esté la comida no me han quedado ganas de volver",
+   "date": "2026-12-08"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xkVVVHRkphbEp3WWt4eVRHeGlOakZHWlMxYVYxRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy buen servicio de la costeña , muy contentos nos vamos del lugar gracias",
+   "date": "2026-12-07"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT20xbWIxQktTRnBmTVc0M2RqZEpVbkowYTFSR2FsRRAB",
+   "local": "manacor",
+   "rating": 2,
+   "text": "Desde que cambiaron de lugar y no sé si de dueño, la atención que recibes es malísima. Los empleados te hablan como si les hubieras hecho algo, sin ganas de atenderte y súper groseros, llamas a preguntar algo y no te dejan ni acabar la frase y te cuelgan el teléfono sin decirte nada. La comida a mi parecer no tiene nada que ver a como era antes, y encima es más caro. Solia ir mucho, pero entre la mala atencion  y la calidad ya ni voy. Es una pena por que era de mis restaurantes favoritos.",
+   "date": "2026-12-07"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tWRlluaGFVMmxSU2xsQlQwNWpPRkEzUjBKeGQzYxAB",
+   "local": "balmes",
+   "rating": 1,
+   "text": "No volveré a este lugar nos comimos un menú que además que se demoraron y caro nos puso a vomitar, instalaciones nuevas pero de nada les sirve. Y para completar se nos había quedado una bolsa limpiaron la mesa y sabían que era nuestra y no nos dijeron nada. Y esto habla mucho de este local 🤮🤢🤮",
+   "date": "2026-12-07"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2pKYWQzVkhha3hsVTJSb09YZHVjREZvYXpkYVRrRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Valeria nos atendió super bien, excelente atención. Muy rico todo",
+   "date": "2026-12-07"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xndFVrdFVlRWRGVWxsQlMyVm9RMFIxTFVaWlRXYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Soy un cliente habitual y la atención es muy buena. Lo recomiendo.",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2swM1duRnRaSFZyTFdKV2NscEhlbVUxY2w5S2FXYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25OUU1FZEZPR00yYUVsZlkyaHlTMUpRWlZSbE1HYxAB",
+   "local": "manacor",
+   "rating": 1,
+   "text": "Una picada de 25€ y que nos llegue esto indignante, costilla y solo se ve el hueso, han desmejorado totalmente la comida que sirven y no es la primera vez que pasa esto.<br>No solo han desmejorado en tamaño, también en calidad y sabor.",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2pBMmEyWkVWVWhHVUc0eGFHdG9ORTlSWm1oZmVWRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Atención excelente, comida riquísima. Sin dudas volveremos ❤️",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25Zd2RVTnBWVUUwVlZsTE5XeGxOamhXVTFZelJFRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "La comida muy rica pero la verdad lo mejor fue la atención de briana muy profesional   Y Amable Gracias por todo",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25KQldqbDBiMmx1YUZKcE4ycHBTVVJyUTFsS2VuYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Excelente comida y atención. Briana muy amable y con excelente servicio.",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21SeWVUWkJNMUUyUnpScU9FUnpUM1p6WlRkTFkzYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Todo muy rápido🚀🚀 y bueno👌👌👌👌👌",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tWbVEyZDNPVXczYzFRNVRHOTBPRzlIZDIxdFpVRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Soy cliente de este restaurante y en todo el tiempo que llevo comiendo aquí siempre me llevo una buena y mala experiencia.en este momento a sido mala por un tiempo mejoran pero vuelven a lo mismo comida fría simple y el tiempo de espera se pone peor optaré por no volver definitivamente.",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21OR1NteERXbFJGU0hkdVMwbFFXWGREU0dNMFUyYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT20xblpUaHdTM1YyWTBsM1ptY3RXWFEyYUVGWFUzYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Me han atendido super bien Evelyn y Sonia y la comida estuvo deliciosa, sin duda volvería",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2s5TlNYVldaM1V5UkVadVoweHpVV1ZxY0VOVVNIYxAB",
+   "local": "balmes",
+   "rating": 1,
+   "text": "Mala experiencia un servicio horrible la comida nada que ver",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2pjd1NGVldZbU5NVkdReWQyVnNiR2hvTm1kdk5XYxAB",
+   "local": "balmes",
+   "rating": 1,
+   "text": "Terrible la comida como a bajado de calidad todo se entiende q todo está costoso pero muy mal de cantidad y calidad",
+   "date": "2026-12-06"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25GTlFtaExjbFJVWlZaWVpqZGhhMUY2YjJGeFlsRRAB",
+   "local": "balmes",
+   "rating": 1,
+   "text": "Pésimo está terrible ahora la comida una porción extremadamente pequeña parece para niños una picada para dos personas y parecía para un niño de 5 años terrible qué lástima como han bajado el nivel de todo ,no vale la pena venir aquí",
+   "date": "2026-12-06"
+  },
   {
    "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2twV1h6TkZlRXMxZEV0UE9FVjVSbk5OVFc5WFpuYxAB",
    "local": "manacor",
