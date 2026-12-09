@@ -1,0 +1,39 @@
+name: Informe trimestral
+
+on:
+  schedule:
+    # El día 1 de enero, abril, julio y octubre a las 08:00 UTC (09:00 en Palma en invierno, 10:00 en verano).
+    - cron: "0 8 1 1,4,7,10 *"
+  workflow_dispatch:
+    inputs:
+      trimestre:
+        description: "Trimestre a analizar, por ejemplo 2026-T4 (vacío = el último completo)"
+        required: false
+        default: ""
+      solo_ver:
+        description: "Escribe 1 para NO enviar el correo y solo comprobar que funciona"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  informe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generar y enviar el informe
+        run: python scripts/informe_trimestral.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          TRIMESTRE: ${{ github.event.inputs.trimestre }}
+          SOLO_VER: ${{ github.event.inputs.solo_ver }}
