@@ -158,13 +158,14 @@ def agregar(reviews, locales):
                 k = clave_nombre(nombre)
                 if not k:
                     continue
-                d = res[loc].setdefault(k, {"nombres": collections.Counter(), "pos": 0, "neg": 0, "neu": 0, "estrellas": [], "ejemplos": []})
+                d = res[loc].setdefault(k, {"nombres": collections.Counter(), "pos": 0, "neg": 0, "neu": 0, "estrellas": [], "ejemplos": [], "resenas": []})
                 d["nombres"][nombre.title()] += 1
                 d["pos" if v > 0 else "neg" if v < 0 else "neu"] += 1
                 if r.get("rating"):
                     d["estrellas"].append(r["rating"])
                 if frase:
                     d["ejemplos"].append((v, frase))
+                d["resenas"].append({"fecha": r.get("date", ""), "rating": r.get("rating"), "v": v, "texto": r["text"].strip()})
     return res
 
 
@@ -177,6 +178,35 @@ def ejemplo(d):
         if v == objetivo:
             return f
     return d["ejemplos"][0][1]
+
+
+MAX_RESENAS = 12
+
+
+def resenas_html(d, nombre):
+    e = html.escape
+    items = sorted(d["resenas"], key=lambda x: x["fecha"], reverse=True)
+    out = []
+    for r in items[:MAX_RESENAS]:
+        texto = r["texto"]
+        if len(texto) > 400:
+            texto = texto[:400].rsplit(" ", 1)[0] + "…"
+        texto = e(texto)
+        for var in {nombre, *(w for w in nombre.split())}:
+            texto = re.sub(re.escape(e(var)), lambda m: f"<b>{m.group(0)}</b>", texto, flags=re.I)
+        color = "#1a6fd1" if r["v"] > 0 else "#c8323c" if r["v"] < 0 else "#b8bcc4"
+        estrellas = ("★" * r["rating"] + "☆" * (5 - r["rating"])) if r.get("rating") else ""
+        fecha = "/".join(reversed(r["fecha"].split("-"))) if r["fecha"] else ""
+        out.append(
+            f"<tr><td width='4' bgcolor='{color}' style='background:{color}'></td>"
+            "<td style='padding:6px 10px;font-size:13px;color:#333;line-height:1.45'>"
+            f"<div style='font-size:12px;color:#8a8577'>{e(fecha)}"
+            + (f" · <span style='color:#d99a00'>{estrellas}</span>" if estrellas else "") + "</div>"
+            f"{texto}</td></tr><tr><td colspan='2' height='6' style='font-size:0;line-height:0'>&nbsp;</td></tr>")
+    extra = len(items) - MAX_RESENAS
+    mas = f"<div style='font-size:12px;color:#8a8577'>… y {extra} más</div>" if extra > 0 else ""
+    return ("<table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='margin-top:10px'>"
+            + "".join(out) + "</table>" + mas)
 
 
 def barra(pos, neu, neg):
@@ -221,7 +251,9 @@ def construir(res, titulo, ini, fin, total, orden_locales, logo_src="cid:logo"):
             palabra = "mención" if n == 1 else "menciones"
             filas_txt.append(
                 f"  - {nombre}: {n} {palabra} ({d['pos']} buenas, {d['neg']} malas, {d['neu']} neutras)"
-                + (f", nota media {media_txt}" if media else "") + (f' · «{frase}»' if frase else ""))
+                + (f", nota media {media_txt}" if media else ""))
+            for rv in sorted(d["resenas"], key=lambda x: x["fecha"], reverse=True)[:MAX_RESENAS]:
+                filas_txt.append(f"      · {rv['fecha']} {rv.get('rating') or ''}★: {rv['texto'][:300]}")
             detalle = f"<span style='color:#1a6fd1'>{d['pos']} buenas</span> · <span style='color:#c8323c'>{d['neg']} malas</span>"
             if d["neu"]:
                 detalle += f" · <span style='color:#6b665a'>{d['neu']} neutras</span>"
@@ -233,7 +265,7 @@ def construir(res, titulo, ini, fin, total, orden_locales, logo_src="cid:logo"):
                 + (f" · <span style='color:#d99a00'>★</span> {media_txt}" if media else "") + "</td></tr></table>"
                 f"<div style='margin:8px 0 6px'>{barra(d['pos'], d['neu'], d['neg'])}</div>"
                 f"<div style='font-size:13px'>{detalle}</div>"
-                + (f"<div style='font-size:13px;color:#555;font-style:italic;margin-top:6px'>«{e(frase)}»</div>" if frase else "")
+                + resenas_html(d, nombre)
                 + "</td></tr>")
         bloques.append(
             "<tr><td style='padding:22px 24px 4px'>"
