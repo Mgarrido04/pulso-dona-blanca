@@ -136,6 +136,13 @@ button{font:inherit;color:inherit}
 .nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .starbox{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--ink2)}
 .starbox select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.nav[hidden],.lock[hidden],#infoBox[hidden]{display:none}
+.lock{display:flex;flex-direction:column;gap:12px;max-width:360px;margin-top:14px}
+.lock label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--ink2)}
+.lock input[type=password]{font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.lock .check{flex-direction:row;align-items:center;gap:8px;font-size:.9rem}
+.lockerr{color:var(--neg);font-size:.9rem}
+@media(max-width:430px){.tabsnav a{font-size:.88rem;padding-left:0;padding-right:0}}
 .rcount{font-size:.88rem;color:var(--ink2);margin:6px 0 2px}
 .tab[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .rev{display:flex;flex-direction:column;gap:8px;padding:16px 0;border-top:1px solid var(--line)}
@@ -190,6 +197,7 @@ button{font:inherit;color:inherit}
     <a href="#temas" data-go="temas">Temas</a>
     <a href="#evolucion" data-go="evolucion">Evolución</a>
     <a href="#resenas" data-go="resenas">Reseñas</a>
+    <a href="#informes" data-go="informes">Informes</a>
   </nav>
 
   <main class="view" data-view="resumen">
@@ -243,6 +251,28 @@ button{font:inherit;color:inherit}
       <p class="rcount" id="rcount" aria-live="polite"></p>
       <div id="recent"></div>
       <button class="btn" id="more" type="button" hidden>Ver más reseñas</button>
+    </section>
+  </main>
+
+  <main class="view" data-view="informes" hidden>
+    <section class="card" id="informes">
+      <h2>Informes del equipo</h2>
+      <p class="note" id="infoNote">Cada trimestre se resume qué personas del equipo nombran los clientes en sus reseñas. Este apartado está protegido con contraseña.</p>
+      <form class="lock" id="lockForm" hidden>
+        <label>Contraseña
+          <input type="password" id="lockPass" autocomplete="current-password" required>
+        </label>
+        <label class="check"><input type="checkbox" id="lockRemember" checked> Recordar en este dispositivo</label>
+        <button class="btn" type="submit">Ver informes</button>
+        <p class="lockerr" id="lockErr" role="alert" hidden></p>
+      </form>
+      <div id="infoBox" hidden>
+        <div class="filters">
+          <label>Trimestre <select id="infoSel"></select></label>
+        </div>
+        <iframe id="infoFrame" title="Informe trimestral" sandbox="allow-same-origin" style="width:100%;border:0;margin-top:12px;border-radius:12px;min-height:300px"></iframe>
+        <button class="btn" id="infoLock" type="button" style="margin-top:12px">Bloquear</button>
+      </div>
     </section>
   </main>
 
@@ -346,17 +376,73 @@ document.addEventListener("click",e=>{if(!$("menu").hidden&&!e.target.closest(".
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("menu").hidden){closeMenu();$("menuBtn").focus();}});
 
 /* ---------- vistas (pestañas) ---------- */
-const VIEWS=["resumen","temas","evolucion","resenas"];
-const TITLES={resumen:"Resumen",temas:"Temas",evolucion:"Evolución",resenas:"Reseñas"};
+const VIEWS=["resumen","temas","evolucion","resenas","informes"];
+const TITLES={resumen:"Resumen",temas:"Temas",evolucion:"Evolución",resenas:"Reseñas",informes:"Informes"};
 function route(initial){
   let v=location.hash.slice(1);if(!VIEWS.includes(v))v="resumen";
   current=v;
   document.querySelectorAll("[data-view]").forEach(s=>{s.hidden=s.dataset.view!==v;});
   document.querySelectorAll("#tabsnav a").forEach(a=>{if(a.dataset.go===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   document.title=TITLES[v]+" · Pulso Doña Blanca";
+  document.querySelector(".nav").hidden=(v==="informes");
+  if(v==="informes")initInformes();
   if(v==="evolucion")renderTrend(true);
   if(!initial)window.scrollTo(0,0);
 }
+/* ---------- informes cifrados ---------- */
+let INFORMES=null,infoKey=null;
+const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function descifrar(inf,pass){
+  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(inf.salt),iterations:inf.iter,hash:"SHA-256"},km,{name:"AES-CBC",length:256},false,["decrypt"]);
+  const buf=await crypto.subtle.decrypt({name:"AES-CBC",iv:b64(inf.iv)},key,b64(inf.datos));
+  const txt=new TextDecoder().decode(buf);
+  if(!txt.startsWith("PULSO1\n"))throw new Error("clave");
+  return txt.slice(7);
+}
+async function initInformes(){
+  if(INFORMES===null){
+    try{const r=await fetch("data/informes.json?t="+Date.now(),{cache:"no-store"});INFORMES=r.ok?((await r.json()).informes||[]):[];}
+    catch(e){INFORMES=[];}
+  }
+  if(!INFORMES.length){$("infoNote").textContent="Todavía no hay informes. El primero se publica al terminar el trimestre.";$("lockForm").hidden=true;$("infoBox").hidden=true;return;}
+  if(infoKey){mostrarInformes();return;}
+  const saved=store.get("pulso-clave");
+  $("lockForm").hidden=false;$("infoBox").hidden=true;
+  if(saved){const ok=await intentar(saved,false);if(ok)return;}
+}
+async function intentar(pass,showErr){
+  try{
+    const html=await descifrar(INFORMES[0],pass);
+    infoKey=pass;INFORMES[0]._html=html;mostrarInformes();return true;
+  }catch(e){
+    if(showErr){$("lockErr").textContent="Contraseña incorrecta.";$("lockErr").hidden=false;}
+    else store.set("pulso-clave","");
+    return false;
+  }
+}
+async function mostrarInformes(){
+  $("lockForm").hidden=true;$("infoBox").hidden=false;
+  const sel=$("infoSel");sel.textContent="";
+  INFORMES.forEach((i,n)=>sel.append(el("option",{value:String(n),text:i.titulo+" ("+i.periodo+")"})));
+  await verInforme(0);
+}
+async function verInforme(n){
+  const inf=INFORMES[n];const f=$("infoFrame");
+  try{if(!inf._html)inf._html=await descifrar(inf,infoKey);}
+  catch(e){f.srcdoc="<p style='font-family:sans-serif'>No se pudo abrir este informe. Puede que se cifrara con otra contraseña.</p>";return;}
+  f.onload=()=>{try{f.style.height=f.contentDocument.documentElement.scrollHeight+"px";}catch(e){}};
+  f.srcdoc=inf._html;
+}
+$("lockForm").addEventListener("submit",async e=>{
+  e.preventDefault();$("lockErr").hidden=true;
+  const p=$("lockPass").value;
+  if(await intentar(p,true)){if($("lockRemember").checked)store.set("pulso-clave",p);$("lockPass").value="";}
+});
+$("infoSel").addEventListener("change",e=>verInforme(Number(e.target.value)));
+$("infoLock").addEventListener("click",()=>{infoKey=null;INFORMES.forEach(i=>delete i._html);store.set("pulso-clave","");$("infoFrame").srcdoc="";$("infoBox").hidden=true;$("lockForm").hidden=false;});
+window.addEventListener("resize",()=>{const f=$("infoFrame");if(!$("infoBox").hidden){try{f.style.height=f.contentDocument.documentElement.scrollHeight+"px";}catch(e){}}});
+
 window.addEventListener("hashchange",()=>route(false));
 $("seeNeg").addEventListener("click",()=>{rfilter="negativa";shown=8;renderTabs();renderRecent();});
 
