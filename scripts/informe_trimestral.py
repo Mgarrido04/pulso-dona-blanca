@@ -179,64 +179,104 @@ def ejemplo(d):
     return d["ejemplos"][0][1]
 
 
-def construir(res, titulo, ini, fin, total, orden_locales):
+def barra(pos, neu, neg):
+    n = pos + neu + neg
+    if not n:
+        return ""
+    celdas = []
+    for cant, color in ((pos, "#1a6fd1"), (neu, "#b8bcc4"), (neg, "#c8323c")):
+        if cant:
+            celdas.append(f"<td width='{cant * 100 // n}%' height='8' bgcolor='{color}' style='font-size:0;line-height:0'>&nbsp;</td>")
+    return ("<table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='border-radius:4px;overflow:hidden'>"
+            "<tr>" + "".join(celdas) + "</tr></table>")
+
+
+def construir(res, titulo, ini, fin, total, orden_locales, logo_src="cid:logo"):
     e = html.escape
-    filas_txt, partes = [], []
-    hay = False
+    periodo = f"{ini.strftime('%d/%m/%Y')} – {fin.strftime('%d/%m/%Y')}"
+    todos = [(loc, d) for loc, ps in res.items() for d in ps.values()]
+    menciones = sum(d["pos"] + d["neg"] + d["neu"] for _, d in todos)
+    personas = len({clave_nombre(d["nombres"].most_common(1)[0][0]) for _, d in todos})
+    top = max(todos, key=lambda t: t[1]["pos"] + t[1]["neg"] + t[1]["neu"], default=None)
+
+    def kpi(num, texto):
+        return ("<td width='33%' align='center' style='padding:14px 6px'>"
+                f"<div style='font-size:26px;font-weight:bold;color:#14120f'>{num}</div>"
+                f"<div style='font-size:12px;color:#6b665a'>{e(texto)}</div></td>")
+
+    bloques, filas_txt = [], []
     for loc in orden_locales + sorted(set(res) - set(orden_locales)):
-        personas = res.get(loc)
-        if not personas:
+        ps = res.get(loc)
+        if not ps:
             continue
-        hay = True
-        lista = sorted(personas.values(), key=lambda d: -(d["pos"] + d["neg"] + d["neu"]))
-        filas = []
+        lista = sorted(ps.values(), key=lambda d: -(d["pos"] + d["neg"] + d["neu"]))
         filas_txt.append(f"\n{loc}")
+        tarjetas = []
         for d in lista:
             n = d["pos"] + d["neg"] + d["neu"]
             nombre = d["nombres"].most_common(1)[0][0]
             media = (sum(d["estrellas"]) / len(d["estrellas"])) if d["estrellas"] else None
+            media_txt = f"{media:.1f}".replace(".", ",") if media else ""
             frase = ejemplo(d)
+            palabra = "mención" if n == 1 else "menciones"
             filas_txt.append(
-                f"  - {nombre}: {n} {'mención' if n == 1 else 'menciones'} ({d['pos']} buenas, {d['neg']} malas, {d['neu']} neutras)"
-                + (f", nota media {media:.1f}".replace(".", ",") if media else "")
-                + (f' · «{frase}»' if frase else "")
-            )
-            filas.append(
-                "<tr>"
-                f"<td style='padding:8px;border-bottom:1px solid #e6e2d8'><b>{e(nombre)}</b></td>"
-                f"<td style='padding:8px;border-bottom:1px solid #e6e2d8;text-align:center'>{n}</td>"
-                f"<td style='padding:8px;border-bottom:1px solid #e6e2d8;text-align:center;color:#1a6fd1'>{d['pos']}</td>"
-                f"<td style='padding:8px;border-bottom:1px solid #e6e2d8;text-align:center;color:#c8323c'>{d['neg']}</td>"
-                f"<td style='padding:8px;border-bottom:1px solid #e6e2d8;text-align:center'>{(f'{media:.1f}'.replace('.', ',')) if media else '–'}</td>"
-                f"<td style='padding:8px;border-bottom:1px solid #e6e2d8;color:#555'>{('«' + e(frase) + '»') if frase else ''}</td>"
-                "</tr>"
-            )
-        partes.append(
-            f"<h3 style='margin:22px 0 6px'>{e(loc)}</h3>"
-            "<table style='border-collapse:collapse;width:100%;font-size:14px'>"
-            "<tr style='background:#f6f3ea;text-align:left'><th style='padding:8px'>Persona</th>"
-            "<th style='padding:8px'>Menciones</th><th style='padding:8px'>Buenas</th><th style='padding:8px'>Malas</th>"
-            "<th style='padding:8px'>Nota media</th><th style='padding:8px'>Ejemplo</th></tr>"
-            + "".join(filas) + "</table>"
-        )
-    periodo = f"{ini.strftime('%d/%m/%Y')} – {fin.strftime('%d/%m/%Y')}"
-    intro = f"Reseñas de Google Maps del periodo {periodo}: {total} analizadas."
-    if not hay:
-        cuerpo_html = "<p>En este trimestre ninguna reseña nombra a una persona del equipo.</p>"
+                f"  - {nombre}: {n} {palabra} ({d['pos']} buenas, {d['neg']} malas, {d['neu']} neutras)"
+                + (f", nota media {media_txt}" if media else "") + (f' · «{frase}»' if frase else ""))
+            detalle = f"<span style='color:#1a6fd1'>{d['pos']} buenas</span> · <span style='color:#c8323c'>{d['neg']} malas</span>"
+            if d["neu"]:
+                detalle += f" · <span style='color:#6b665a'>{d['neu']} neutras</span>"
+            tarjetas.append(
+                "<tr><td style='padding:12px 0;border-top:1px solid #ece8dc'>"
+                "<table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr>"
+                f"<td style='font-size:16px;font-weight:bold;color:#14120f'>{e(nombre)}</td>"
+                f"<td align='right' style='font-size:13px;color:#6b665a'>{n} {palabra}"
+                + (f" · <span style='color:#d99a00'>★</span> {media_txt}" if media else "") + "</td></tr></table>"
+                f"<div style='margin:8px 0 6px'>{barra(d['pos'], d['neu'], d['neg'])}</div>"
+                f"<div style='font-size:13px'>{detalle}</div>"
+                + (f"<div style='font-size:13px;color:#555;font-style:italic;margin-top:6px'>«{e(frase)}»</div>" if frase else "")
+                + "</td></tr>")
+        bloques.append(
+            "<tr><td style='padding:22px 24px 4px'>"
+            f"<div style='border-left:4px solid #f2b705;padding-left:10px;font-size:18px;font-weight:bold;color:#14120f'>{e(loc)}</div>"
+            "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='margin-top:8px'>"
+            + "".join(tarjetas) + "</table></td></tr>")
+
+    if not bloques:
+        cuerpo = ("<tr><td style='padding:24px;color:#14120f'>En este trimestre ninguna reseña nombra a una persona del equipo.</td></tr>")
         cuerpo_txt = "En este trimestre ninguna reseña nombra a una persona del equipo."
     else:
-        cuerpo_html = "".join(partes)
+        cuerpo = "".join(bloques)
         cuerpo_txt = "\n".join(filas_txt)
-    nota = ("Solo aparecen las personas que los clientes nombran en sus reseñas, así que los números son "
-            "una muestra pequeña y no una medición completa. Claude puede equivocarse con apodos o nombres "
-            "mal escritos: conviene revisarlo antes de sacar conclusiones sobre nadie.")
+    destacado = ""
+    if top:
+        d = top[1]
+        n = d["pos"] + d["neg"] + d["neu"]
+        destacado = ("<tr><td style='padding:0 24px'><div style='background:#fff7d6;border-radius:10px;padding:12px 14px;"
+                     "font-size:14px;color:#14120f'>Más mencionada: "
+                     f"<b>{e(d['nombres'].most_common(1)[0][0])}</b> ({e(top[0])}), con {n} {'mención' if n == 1 else 'menciones'}.</div></td></tr>")
+    nota = ("Solo aparecen las personas que los clientes nombran en sus reseñas, así que los números son una muestra "
+            "pequeña y no una medición completa. Claude puede equivocarse con apodos o nombres mal escritos: "
+            "conviene revisarlo antes de sacar conclusiones sobre nadie.")
     html_doc = (
-        "<div style='font-family:Arial,Helvetica,sans-serif;max-width:720px;margin:auto;color:#14120f'>"
-        f"<h2 style='margin-bottom:4px'>Informe trimestral · {e(titulo)}</h2>"
-        f"<p style='color:#555;margin-top:0'>{e(intro)}</p>{cuerpo_html}"
-        f"<p style='color:#777;font-size:12px;margin-top:24px'>{e(nota)}</p></div>"
+        "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' bgcolor='#f4f1e8' "
+        "style='background:#f4f1e8;font-family:Arial,Helvetica,sans-serif'><tr><td align='center' style='padding:16px 8px'>"
+        "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' bgcolor='#ffffff' "
+        "style='max-width:640px;background:#ffffff;border-radius:14px;overflow:hidden'>"
+        "<tr><td bgcolor='#14120f' style='background:#14120f;padding:18px 24px'>"
+        "<table role='presentation' cellpadding='0' cellspacing='0'><tr>"
+        f"<td style='padding-right:14px'><img src='{logo_src}' width='52' height='52' alt='' style='display:block;border-radius:26px'></td>"
+        "<td><div style='font-size:20px;font-weight:bold;color:#ffffff'>Informe trimestral</div>"
+        f"<div style='font-size:13px;color:#f2b705;margin-top:2px'>{e(titulo)} · {e(periodo)}</div></td>"
+        "</tr></table></td></tr>"
+        "<tr><td style='padding:8px 18px 4px'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr>"
+        + kpi(total, "reseñas analizadas") + kpi(personas, "personas nombradas") + kpi(menciones, "menciones")
+        + "</tr></table></td></tr>"
+        + destacado + cuerpo +
+        f"<tr><td style='padding:22px 24px 24px;font-size:12px;color:#8a8577'>{e(nota)}</td></tr>"
+        "</table></td></tr></table>"
     )
-    txt = f"Informe trimestral · {titulo}\n{intro}\n{cuerpo_txt}\n\n{nota}\n"
+    txt = (f"Informe trimestral · {titulo}\nReseñas de Google Maps del periodo {periodo}: {total} analizadas.\n"
+           f"{cuerpo_txt}\n\n{nota}\n")
     return html_doc, txt
 
 
@@ -250,6 +290,9 @@ def enviar(asunto, html_doc, txt):
     msg["Subject"], msg["From"], msg["To"] = asunto, user, ", ".join(to)
     msg.set_content(txt)
     msg.add_alternative(html_doc, subtype="html")
+    logo = ROOT / "docs" / "logo.png"
+    if logo.exists():
+        msg.get_payload()[1].add_related(logo.read_bytes(), "image", "png", cid="<logo>")
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) as s:
         s.login(user, pw)
         s.send_message(msg)
@@ -271,7 +314,7 @@ def main():
     res = agregar(rs, locales)
     html_doc, txt = construir(res, titulo, ini, fin, len(rs), orden)
     if os.environ.get("SOLO_VER") == "1":
-        Path("informe.html").write_text(html_doc, encoding="utf-8")
+        Path("informe.html").write_text(html_doc.replace("cid:logo", "logo.png"), encoding="utf-8")
         print(txt)
         print("Guardado informe.html (no se ha enviado nada)")
         return
