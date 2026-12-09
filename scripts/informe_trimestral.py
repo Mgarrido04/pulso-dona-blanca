@@ -12,7 +12,10 @@ Variables de entorno:
   TRIMESTRE           opcional, p. ej. 2026-T4. Por defecto, el último trimestre completo
   SOLO_VER            opcional; si vale 1 no envía nada y guarda informe.html en la carpeta actual
 """
+import base64
 import collections
+import hashlib
+import subprocess
 import datetime
 import html
 import json
@@ -28,6 +31,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs" / "data" / "reviews.json"
+INFORMES = ROOT / "docs" / "data" / "informes.json"
+ITERACIONES = 600_000
+MARCA = "PULSO1\n"
 MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5")
 
 # Mismos nombres y orden que la página
@@ -330,6 +336,42 @@ def enviar(asunto, html_doc, txt):
         s.send_message(msg)
 
 
+def cifrar(texto, password):
+    """AES-256-CBC con clave derivada por PBKDF2-SHA256; se descifra en el navegador con WebCrypto."""
+    salt, iv = os.urandom(16), os.urandom(16)
+    clave = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, ITERACIONES, 32)
+    r = subprocess.run(
+        ["openssl", "enc", "-aes-256-cbc", "-K", clave.hex(), "-iv", iv.hex()],
+        input=(MARCA + texto).encode("utf-8"), capture_output=True, check=True,
+    )
+    b64 = lambda b: base64.b64encode(b).decode("ascii")
+    return {"iter": ITERACIONES, "salt": b64(salt), "iv": b64(iv), "datos": b64(r.stdout)}
+
+
+def guardar_cifrado(id_, titulo, periodo, html_doc):
+    password = os.environ.get("INFORME_PASS", "")
+    if not password:
+        print("aviso: falta INFORME_PASS; el informe no se guarda en la página")
+        return
+    lista = []
+    if INFORMES.exists():
+        try:
+            lista = json.loads(INFORMES.read_text(encoding="utf-8")).get("informes", [])
+        except ValueError:
+            sys.exit("ERROR: informes.json no se puede leer; no se toca para no perder el historial")
+    lista = [i for i in lista if i.get("id") != id_]
+    entrada = {"id": id_, "titulo": titulo, "periodo": periodo,
+               "generado": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
+    entrada.update(cifrar(html_doc.replace("cid:logo", "logo.png"), password))
+    lista.append(entrada)
+    lista.sort(key=lambda i: i["id"], reverse=True)
+    INFORMES.parent.mkdir(parents=True, exist_ok=True)
+    tmp = INFORMES.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"informes": lista}, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(INFORMES)
+    print(f"Informe {titulo} guardado cifrado en la página.")
+
+
 def main():
     y, q, ini, fin = rango_trimestre(os.environ.get("TRIMESTRE"))
     titulo = f"T{q} {y}"
@@ -350,6 +392,7 @@ def main():
         print(txt)
         print("Guardado informe.html (no se ha enviado nada)")
         return
+    guardar_cifrado(f"{y}-T{q}", titulo, f"{ini.strftime('%d/%m/%Y')} – {fin.strftime('%d/%m/%Y')}", html_doc)
     enviar(f"Doña Blanca · Informe trimestral {titulo}", html_doc, txt)
     print("Informe enviado.")
 
