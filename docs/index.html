@@ -136,7 +136,26 @@ button{font:inherit;color:inherit}
 .nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .starbox{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--ink2)}
 .starbox select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
-.nav[hidden],.lock[hidden],#infoBox[hidden]{display:none}
+.nav[hidden],.lock[hidden],#infoBox[hidden],#infoFrame[hidden],#secMenu[hidden],#infoFilters[hidden],#infoReport[hidden]{display:none}
+.top{position:relative}
+.actions{display:flex;gap:8px;flex:none}
+#secBtn{display:none}
+#secMenu{left:auto;right:0;top:calc(100% + 4px)}
+@media(max-width:640px){#secBtn{display:grid}.tabsnav{display:none}}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.kpi{background:var(--mid-bg);border-radius:12px;padding:12px 8px;text-align:center}
+.kpi b{display:block;font-size:1.6rem;line-height:1.1}
+.kpi span{font-size:.82rem;color:var(--ink2)}
+.callout{background:var(--mid-bg);border-left:4px solid var(--brand);border-radius:10px;padding:12px 14px;margin:0 0 6px}
+.locname{margin:22px 0 8px;padding-left:10px;border-left:4px solid var(--brand);font-size:1.1rem}
+.pcard{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:8px;cursor:pointer}
+.pcard:hover{border-color:var(--ink2)}
+.prow{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.prow small{color:var(--ink2);font-size:.88rem}
+.pgo{color:var(--ink2);font-size:.88rem}
+.pstar{color:#d99a00}
+.ptitle{margin:14px 0 4px}
+.rtext b{background:var(--mid-bg);border-radius:4px;padding:0 3px}
 .lock{display:flex;flex-direction:column;gap:12px;max-width:360px;margin-top:14px}
 .lock label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--ink2)}
 .lock input[type=password]{font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
@@ -177,7 +196,11 @@ button{font:inherit;color:inherit}
         <p class="upd" id="updated" role="status"></p>
       </div>
     </div>
-    <button class="theme" id="themeBtn" type="button" aria-label="Cambiar tema"></button>
+    <div class="actions">
+      <button class="theme" id="secBtn" type="button" aria-label="Menú de secciones" aria-expanded="false" aria-controls="secMenu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <button class="theme" id="themeBtn" type="button" aria-label="Cambiar tema"></button>
+    </div>
+    <div class="menu" id="secMenu" hidden></div>
   </header>
 
   <nav class="nav" aria-label="Elegir local">
@@ -267,11 +290,12 @@ button{font:inherit;color:inherit}
         <p class="lockerr" id="lockErr" role="alert" hidden></p>
       </form>
       <div id="infoBox" hidden>
-        <div class="filters">
+        <div class="filters" id="infoFilters">
           <label>Trimestre <select id="infoSel"></select></label>
         </div>
-        <iframe id="infoFrame" title="Informe trimestral" sandbox="allow-same-origin" style="width:100%;border:0;margin-top:12px;border-radius:12px;min-height:300px"></iframe>
-        <button class="btn" id="infoLock" type="button" style="margin-top:12px">Bloquear</button>
+        <div id="infoReport"></div>
+        <iframe id="infoFrame" title="Informe trimestral" sandbox="allow-same-origin" hidden style="width:100%;border:0;margin-top:12px;border-radius:12px;min-height:300px"></iframe>
+        <button class="btn" id="infoLock" type="button" style="margin-top:16px">Bloquear</button>
       </div>
     </section>
   </main>
@@ -414,7 +438,7 @@ async function initInformes(){
 async function intentar(pass,showErr){
   try{
     const html=await descifrar(INFORMES[0],pass);
-    infoKey=pass;INFORMES[0]._html=html;mostrarInformes();return true;
+    infoKey=pass;INFORMES[0]._txt=html;mostrarInformes();return true;
   }catch(e){
     if(showErr){$("lockErr").textContent="Contraseña incorrecta.";$("lockErr").hidden=false;}
     else store.set("pulso-clave","");
@@ -427,12 +451,89 @@ async function mostrarInformes(){
   INFORMES.forEach((i,n)=>sel.append(el("option",{value:String(n),text:i.titulo+" ("+i.periodo+")"})));
   await verInforme(0);
 }
+let infoData=null,infoPers=null,infoTono="all",infoOrden="new";
 async function verInforme(n){
-  const inf=INFORMES[n];const f=$("infoFrame");
-  try{if(!inf._html)inf._html=await descifrar(inf,infoKey);}
-  catch(e){f.srcdoc="<p style='font-family:sans-serif'>No se pudo abrir este informe. Puede que se cifrara con otra contraseña.</p>";return;}
-  f.onload=()=>{try{f.style.height=f.contentDocument.documentElement.scrollHeight+"px";}catch(e){}};
-  f.srcdoc=inf._html;
+  const inf=INFORMES[n];const box=$("infoReport"),f=$("infoFrame");
+  try{if(!inf._txt)inf._txt=await descifrar(inf,infoKey);}
+  catch(e){f.hidden=true;box.hidden=false;box.textContent="No se pudo abrir este informe. Puede que se cifrara con otra contraseña.";return;}
+  let data=null;
+  if(inf._txt.trim().startsWith("{")){try{data=JSON.parse(inf._txt);}catch(e){}}
+  if(!data){ /* informes antiguos: HTML */
+    box.hidden=true;f.hidden=false;
+    f.onload=()=>{try{f.style.height=f.contentDocument.documentElement.scrollHeight+"px";}catch(e){}};
+    f.srcdoc=inf._txt;return;
+  }
+  f.hidden=true;box.hidden=false;infoData=data;infoPers=null;pintarInforme();
+}
+const mentions=p=>p.pos+p.neu+p.neg;
+function pintarInforme(){infoPers?pintarPersona():pintarLista();}
+function countsOf(p){return {positiva:p.pos,neutra:p.neu,negativa:p.neg};}
+function pintarLista(){
+  const box=$("infoReport");box.textContent="";$("infoFilters").hidden=false;
+  const d=infoData;
+  const todas=d.locales.flatMap(l=>l.personas.map(p=>({l,p})));
+  const total=todas.reduce((a,x)=>a+mentions(x.p),0);
+  const distintas=new Set(todas.map(x=>x.p.nombre.toLowerCase())).size;
+  box.append(el("div",{class:"kpis"},
+    el("div",{class:"kpi"},el("b",{text:String(d.total)}),el("span",{text:"reseñas analizadas"})),
+    el("div",{class:"kpi"},el("b",{text:String(distintas)}),el("span",{text:"personas nombradas"})),
+    el("div",{class:"kpi"},el("b",{text:String(total)}),el("span",{text:"menciones"}))));
+  if(!todas.length){box.append(el("p",{class:"empty",text:"En este trimestre ninguna reseña nombra a una persona del equipo."}));}
+  else{
+    const top=todas.reduce((a,x)=>mentions(x.p)>mentions(a.p)?x:a);
+    box.append(el("p",{class:"callout"},"Más mencionada: ",el("b",{text:top.p.nombre}),document.createTextNode(" ("+top.l.nombre+"), con "+plural(mentions(top.p),"mención","menciones")+".")));
+  }
+  d.locales.forEach((l,li)=>{
+    box.append(el("h3",{class:"locname",text:l.nombre}));
+    l.personas.forEach((p,pi)=>{
+      const n=mentions(p);
+      box.append(el("button",{class:"pcard",type:"button",onclick:()=>{infoPers={li,pi};infoTono="all";infoOrden="new";pintarInforme();window.scrollTo(0,0);}},
+        el("div",{class:"prow"},el("b",{text:p.nombre}),
+          el("small",{},document.createTextNode(plural(n,"mención","menciones")),p.media?document.createTextNode(" · "):null,p.media?el("span",{class:"pstar",text:"★"}):null,p.media?document.createTextNode(" "+dec(p.media)):null)),
+        stacked(countsOf(p),n,p.nombre+": "+p.pos+" buenas, "+p.neu+" neutras, "+p.neg+" malas"),
+        el("div",{class:"prow"},el("small",{text:p.pos+" buenas · "+p.neg+" malas"+(p.neu?" · "+p.neu+" neutras":"")}),el("span",{class:"pgo",text:"Ver sus reseñas →"}))));
+    });
+  });
+}
+function resaltar(texto,nombre){
+  const palabras=[...new Set([nombre,...nombre.split(/\s+/)])].filter(w=>w.length>1).sort((a,b)=>b.length-a.length);
+  const frag=document.createDocumentFragment();
+  if(!palabras.length){frag.append(texto);return frag;}
+  const re=new RegExp("("+palabras.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","gi");
+  texto.split(re).forEach((t,i)=>{if(!t)return;frag.append(i%2?el("b",{text:t}):document.createTextNode(t));});
+  return frag;
+}
+function pintarPersona(){
+  const box=$("infoReport");box.textContent="";$("infoFilters").hidden=true;
+  const l=infoData.locales[infoPers.li],p=l.personas[infoPers.pi],n=mentions(p);
+  box.append(el("button",{class:"btn",type:"button",onclick:()=>{infoPers=null;pintarInforme();window.scrollTo(0,0);}},"← Volver al informe"));
+  box.append(el("h3",{class:"ptitle",text:p.nombre+" · "+l.nombre}));
+  box.append(el("p",{class:"note",text:plural(n,"mención","menciones")+(p.media?" · nota media "+dec(p.media)+" ★":"")+" · "+p.pos+" buenas, "+p.neg+" malas"+(p.neu?", "+p.neu+" neutras":"")}));
+  box.append(stacked(countsOf(p),n,p.nombre));
+  const ctr=el("div",{class:"filters"});
+  const sT=el("select",{id:"pTono"});[["all","Todas"],["1","Buenas"],["-1","Malas"],["0","Neutras"]].forEach(([v,t])=>sT.append(el("option",{value:v,text:t})));
+  const sO=el("select",{id:"pOrden"});[["new","Más recientes primero"],["old","Más antiguas primero"]].forEach(([v,t])=>sO.append(el("option",{value:v,text:t})));
+  sT.value=infoTono;sO.value=infoOrden;
+  ctr.append(el("label",{},"Tipo de mención",sT),el("label",{},"Ordenar por",sO));
+  box.append(ctr);
+  const lista=el("div",{id:"pLista"});box.append(lista);
+  const pintar=()=>{
+    infoTono=sT.value;infoOrden=sO.value;lista.textContent="";
+    let rs=p.resenas.filter(r=>infoTono==="all"||String(r.v)===infoTono);
+    rs=[...rs].sort((a,b)=>infoOrden==="old"?a.fecha.localeCompare(b.fecha):b.fecha.localeCompare(a.fecha));
+    lista.append(el("p",{class:"rcount",text:plural(rs.length,"reseña","reseñas")}));
+    if(!rs.length){lista.append(el("p",{class:"empty",text:"No hay reseñas de este tipo."}));return;}
+    rs.forEach(r=>{
+      const lab=r.v>0?"positiva":r.v<0?"negativa":"neutra";
+      lista.append(el("div",{class:"rev"},
+        el("div",{class:"rmeta"},
+          el("span",{class:"pill "+lab},el("i"),r.v>0?"Buena":r.v<0?"Mala":"Neutra"),
+          r.rating?el("span",{class:"rstars","aria-label":r.rating+" estrellas",text:stars(r.rating)}):null,
+          r.fecha?el("span",{text:fmtDate(r.fecha)}):null),
+        el("p",{class:"rtext"},resaltar(r.texto,p.nombre))));
+    });
+  };
+  sT.onchange=pintar;sO.onchange=pintar;pintar();
 }
 $("lockForm").addEventListener("submit",async e=>{
   e.preventDefault();$("lockErr").hidden=true;
@@ -440,9 +541,18 @@ $("lockForm").addEventListener("submit",async e=>{
   if(await intentar(p,true)){if($("lockRemember").checked)store.set("pulso-clave",p);$("lockPass").value="";}
 });
 $("infoSel").addEventListener("change",e=>verInforme(Number(e.target.value)));
-$("infoLock").addEventListener("click",()=>{infoKey=null;INFORMES.forEach(i=>delete i._html);store.set("pulso-clave","");$("infoFrame").srcdoc="";$("infoBox").hidden=true;$("lockForm").hidden=false;});
-window.addEventListener("resize",()=>{const f=$("infoFrame");if(!$("infoBox").hidden){try{f.style.height=f.contentDocument.documentElement.scrollHeight+"px";}catch(e){}}});
+$("infoLock").addEventListener("click",()=>{infoKey=null;INFORMES.forEach(i=>delete i._txt);infoData=null;infoPers=null;store.set("pulso-clave","");$("infoFrame").srcdoc="";$("infoReport").textContent="";$("infoBox").hidden=true;$("lockForm").hidden=false;});
+window.addEventListener("resize",()=>{const f=$("infoFrame");if(!$("infoBox").hidden&&!f.hidden){try{f.style.height=f.contentDocument.documentElement.scrollHeight+"px";}catch(e){}}});
 
+function closeSec(){$("secMenu").hidden=true;$("secBtn").setAttribute("aria-expanded","false");}
+function renderSecMenu(){
+  const box=$("secMenu");box.textContent="";
+  box.append(el("p",{class:"menu-title",text:"Ir a…"}));
+  VIEWS.forEach(v=>box.append(el("button",{class:"item",type:"button","aria-pressed":String(current===v),onclick:()=>{closeSec();location.hash=v;}},el("span",{text:TITLES[v]}))));
+}
+$("secBtn").onclick=()=>{const open=$("secMenu").hidden;if(open)renderSecMenu();$("secMenu").hidden=!open;$("secBtn").setAttribute("aria-expanded",String(open));};
+document.addEventListener("click",e=>{if(!$("secMenu").hidden&&!e.target.closest("#secMenu,#secBtn"))closeSec();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("secMenu").hidden){closeSec();$("secBtn").focus();}});
 window.addEventListener("hashchange",()=>route(false));
 $("seeNeg").addEventListener("click",()=>{rfilter="negativa";shown=8;renderTabs();renderRecent();});
 
