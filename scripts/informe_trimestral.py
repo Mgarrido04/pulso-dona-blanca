@@ -336,6 +336,30 @@ def enviar(asunto, html_doc, txt):
         s.send_message(msg)
 
 
+def datos_informe(res, titulo, periodo, total, orden_locales):
+    """Informe en forma de datos (sin límite de reseñas por persona) para la página."""
+    locales = []
+    for loc in orden_locales + sorted(set(res) - set(orden_locales)):
+        ps = res.get(loc)
+        if not ps:
+            continue
+        personas = []
+        for d in ps.values():
+            est = d["estrellas"]
+            personas.append({
+                "nombre": d["nombres"].most_common(1)[0][0],
+                "pos": d["pos"], "neu": d["neu"], "neg": d["neg"],
+                "media": round(sum(est) / len(est), 2) if est else None,
+                "resenas": sorted(
+                    [{"fecha": r["fecha"], "rating": r.get("rating"), "v": r["v"], "texto": r["texto"][:1500]}
+                     for r in d["resenas"]],
+                    key=lambda x: x["fecha"], reverse=True),
+            })
+        personas.sort(key=lambda x: -(x["pos"] + x["neu"] + x["neg"]))
+        locales.append({"nombre": loc, "personas": personas})
+    return {"v": 2, "titulo": titulo, "periodo": periodo, "total": total, "locales": locales}
+
+
 def cifrar(texto, password):
     """AES-256-CBC con clave derivada por PBKDF2-SHA256; se descifra en el navegador con WebCrypto."""
     salt, iv = os.urandom(16), os.urandom(16)
@@ -348,7 +372,7 @@ def cifrar(texto, password):
     return {"iter": ITERACIONES, "salt": b64(salt), "iv": b64(iv), "datos": b64(r.stdout)}
 
 
-def guardar_cifrado(id_, titulo, periodo, html_doc):
+def guardar_cifrado(id_, titulo, periodo, contenido):
     password = os.environ.get("INFORME_PASS", "")
     if not password:
         print("aviso: falta INFORME_PASS; el informe no se guarda en la página")
@@ -362,7 +386,7 @@ def guardar_cifrado(id_, titulo, periodo, html_doc):
     lista = [i for i in lista if i.get("id") != id_]
     entrada = {"id": id_, "titulo": titulo, "periodo": periodo,
                "generado": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
-    entrada.update(cifrar(html_doc.replace("cid:logo", "logo.png"), password))
+    entrada.update(cifrar(contenido, password))
     lista.append(entrada)
     lista.sort(key=lambda i: i["id"], reverse=True)
     INFORMES.parent.mkdir(parents=True, exist_ok=True)
@@ -392,7 +416,9 @@ def main():
         print(txt)
         print("Guardado informe.html (no se ha enviado nada)")
         return
-    guardar_cifrado(f"{y}-T{q}", titulo, f"{ini.strftime('%d/%m/%Y')} – {fin.strftime('%d/%m/%Y')}", html_doc)
+    periodo = f"{ini.strftime('%d/%m/%Y')} – {fin.strftime('%d/%m/%Y')}"
+    contenido = json.dumps(datos_informe(res, titulo, periodo, len(rs), orden), ensure_ascii=False)
+    guardar_cifrado(f"{y}-T{q}", titulo, periodo, contenido)
     enviar(f"Doña Blanca · Informe trimestral {titulo}", html_doc, txt)
     print("Informe enviado.")
 
