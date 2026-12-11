@@ -7,163 +7,208 @@
 <script>try{var t=localStorage.getItem("pulso-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: cabecera con botón de tema, selector de local, pestañas fijas (Resumen, Temas,
-   Evolución, Reseñas) y una vista por pestaña. Claro por defecto; oscuro si el sistema o el botón lo piden. */
+/* Panel de control: barra lateral fija en ordenador, cajón desplegable en móvil.
+   Claro por defecto; oscuro si el sistema o el botón lo piden. Los colores de datos
+   (azul positivo, gris neutro, rojo negativo) no cambian de significado en ningún tema. */
 :root{
   color-scheme:light;
-  --bg:#f4f6f9; --surface:#ffffff; --ink:#15191f; --ink2:#586271; --line:#e1e5eb; --axis:#c3cad3;
-  --pos:#1f6fd1; --neu:#b4bcc6; --neg:#cc3335; --on-seg:#ffffff; --on-neu:#1d232b;
-  --accent:#14120f; --on-accent:#ffffff; --brand:#f2b705; --star:#e3a008; --star-off:#d9dee5; --focus:#1f6fd1;
-  --good-bg:#e6f0fc; --mid-bg:#eceff3; --bad-bg:#fbe9e9; --shadow:rgba(10,20,35,.18);
+  --bg:#f1f3f6; --surface:#ffffff; --ink:#0f1720; --ink2:#5a6573; --line:#e2e6ec; --axis:#c3cad3;
+  --pos:#1f6fd1; --neu:#aab3be; --neg:#cc3335; --on-seg:#ffffff; --on-neu:#1d232b;
+  --accent:#14120f; --on-accent:#ffffff; --brand:#f2b705; --on-brand:#14120f; --star:#e3a008; --star-off:#d9dee5; --focus:#1f6fd1;
+  --good-bg:#e6f0fc; --mid-bg:#eceff3; --bad-bg:#fbe9e9; --shadow:rgba(10,20,35,.18); --card-shadow:0 1px 2px rgba(16,24,40,.05);
+  --side-bg:#14120f; --side-ink:#f1eee6; --side-ink2:#a8a396; --side-line:#2b2823; --side-hover:#211e1a; --side-on:#2a2620;
   --font-body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --font-head:"Space Grotesk",Inter,system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
-  --bg:#0e1116; --surface:#171b22; --ink:#eef1f5; --ink2:#a0a9b6; --line:#2a313b; --axis:#434c58;
+  --bg:#0b0d10; --surface:#14171c; --ink:#eef1f5; --ink2:#9aa4b2; --line:#252a32; --axis:#3d4551;
   --pos:#4b93ee; --neu:#586270; --neg:#ee6b6c; --on-seg:#0b1220; --on-neu:#eef1f5;
-  --accent:#f2b705; --on-accent:#14120f; --brand:#f2b705; --star:#f0b429; --star-off:#38404b; --focus:#7db0f3;
-  --good-bg:#16283f; --mid-bg:#232a34; --bad-bg:#3a1c1e; --shadow:rgba(0,0,0,.5)}}
+  --accent:#f2b705; --on-accent:#14120f; --star:#f0b429; --star-off:#38404b; --focus:#7db0f3;
+  --good-bg:#16283f; --mid-bg:#1d232c; --bad-bg:#3a1c1e; --shadow:rgba(0,0,0,.55); --card-shadow:none;
+  --side-bg:#0f1114; --side-line:#22262d; --side-hover:#181b20; --side-on:#1f2228}}
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0e1116; --surface:#171b22; --ink:#eef1f5; --ink2:#a0a9b6; --line:#2a313b; --axis:#434c58;
+  --bg:#0b0d10; --surface:#14171c; --ink:#eef1f5; --ink2:#9aa4b2; --line:#252a32; --axis:#3d4551;
   --pos:#4b93ee; --neu:#586270; --neg:#ee6b6c; --on-seg:#0b1220; --on-neu:#eef1f5;
-  --accent:#f2b705; --on-accent:#14120f; --brand:#f2b705; --star:#f0b429; --star-off:#38404b; --focus:#7db0f3;
-  --good-bg:#16283f; --mid-bg:#232a34; --bad-bg:#3a1c1e; --shadow:rgba(0,0,0,.5)}
+  --accent:#f2b705; --on-accent:#14120f; --star:#f0b429; --star-off:#38404b; --focus:#7db0f3;
+  --good-bg:#16283f; --mid-bg:#1d232c; --bad-bg:#3a1c1e; --shadow:rgba(0,0,0,.55); --card-shadow:none;
+  --side-bg:#0f1114; --side-line:#22262d; --side-hover:#181b20; --side-on:#1f2228}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;
-  padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
-h1,h2{font-family:var(--font-head);margin:0;text-wrap:balance;letter-spacing:-.01em}
-h1{font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.1}
-h2{font-size:1.15rem;line-height:1.25}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;font-feature-settings:"tnum" 1,"cv11" 1}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.015em;font-weight:650}
+h1{font-size:1.45rem;line-height:1.15}
+h2{font-size:1.05rem;line-height:1.25}
 p{margin:0}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:14px;min-width:0}
-.logo{width:64px;height:64px;border-radius:50%;flex:none;display:block}
-@media(max-width:520px){.logo{width:52px;height:52px}.brand{align-items:flex-start}}
-.sub{color:var(--ink2);margin-top:6px}
-.upd{color:var(--ink2);font-size:.85rem;margin-top:2px}
-.theme{flex:none;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center}
-.theme svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* ---------- estructura ---------- */
+.app{min-height:100vh;min-height:100dvh}
+.main{min-width:0;padding-block:0 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.content{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
 
-/* selector de local */
-.nav{position:relative;width:100%}
-.menu-btn{display:inline-flex;align-items:center;gap:14px;max-width:100%;border:1px solid var(--line);background:var(--surface);padding:10px 18px 10px 16px;border-radius:12px;min-height:48px;cursor:pointer;font-weight:500}
-.menu-btn .label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.burger{width:20px;height:14px;position:relative;flex:none}
-.burger i{position:absolute;left:0;width:100%;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s,top .2s}
+/* barra lateral */
+.side{background:var(--side-bg);color:var(--side-ink);display:flex;flex-direction:column;gap:22px;padding:22px 16px 18px;overflow-y:auto}
+.side-head{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:46px;height:46px;border-radius:50%;flex:none;display:block;background:#000}
+.side-name{font-weight:650;font-size:1.05rem;line-height:1.15;letter-spacing:-.01em}
+.side-sub{font-size:.8rem;color:var(--side-ink2)}
+.side-close{margin-left:auto;display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--side-line);background:transparent;color:var(--side-ink);cursor:pointer;place-items:center}
+.side-title{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--side-ink2);font-weight:600;margin:0 8px 8px}
+#sideNav{display:flex;flex-direction:column;gap:2px}
+.navlink{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:var(--side-ink2);text-decoration:none;font-weight:500;min-height:46px;position:relative}
+.navlink:hover{background:var(--side-hover);color:var(--side-ink)}
+.navlink[aria-current="page"]{background:var(--side-on);color:var(--side-ink);font-weight:600}
+.navlink[aria-current="page"]::before{content:"";position:absolute;left:-16px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--brand)}
+.locals{display:flex;flex-direction:column;gap:2px}
+.locbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;color:var(--side-ink2);padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px}
+.locbtn small{font-size:.8rem;font-variant-numeric:tabular-nums;opacity:.9}
+.locbtn:hover{background:var(--side-hover);color:var(--side-ink)}
+.locbtn[aria-pressed="true"]{background:var(--side-on);color:var(--side-ink);font-weight:600;box-shadow:inset 3px 0 0 var(--brand)}
+.starchips{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px}
+.chip{border:1px solid var(--side-line);background:transparent;color:var(--side-ink2);border-radius:999px;padding:7px 13px;min-height:40px;cursor:pointer;font-size:.9rem;font-variant-numeric:tabular-nums}
+.chip:hover{color:var(--side-ink);border-color:var(--side-ink2)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand);font-weight:600}
+.side-foot{margin-top:auto;display:none;position:sticky;bottom:0;padding-top:12px;background:linear-gradient(0deg,var(--side-bg) 70%,transparent)}
+.apply{width:100%;border:0;border-radius:12px;background:var(--brand);color:var(--on-brand);font-weight:650;padding:14px;min-height:50px;cursor:pointer;font-size:1rem}
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5)}
+
+/* barra superior */
+.sticky{position:sticky;top:0;z-index:30;background:var(--bg);margin:0 -16px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:12px;max-width:1180px;margin:0 auto}
+.titles{min-width:0;flex:1}
+.pagesub{color:var(--ink2);font-size:.88rem;margin-top:2px}
+.pagesub .upd{display:block}
+.iconbtn{flex:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.iconbtn:hover{border-color:var(--ink2)}
+.iconbtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.menu-only{display:none}
+.burger{width:20px;height:14px;position:relative;flex:none;display:block}
+.burger i{position:absolute;left:0;width:100%;height:2px;background:currentColor;border-radius:2px}
 .burger i:nth-child(1){top:0}.burger i:nth-child(2){top:6px}.burger i:nth-child(3){top:12px}
-.menu-btn[aria-expanded="true"] .burger i:nth-child(1){top:6px;transform:rotate(45deg)}
-.menu-btn[aria-expanded="true"] .burger i:nth-child(2){opacity:0}
-.menu-btn[aria-expanded="true"] .burger i:nth-child(3){top:6px;transform:rotate(-45deg)}
-.menu{position:absolute;z-index:40;top:calc(100% + 8px);left:0;width:min(400px,100%);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 14px 36px var(--shadow);display:flex;flex-direction:column;gap:2px;max-height:70vh;overflow:auto}
-.menu[hidden]{display:none}
-.menu-title{color:var(--ink2);font-size:.85rem;padding:8px 14px 6px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:0;background:none;padding:12px 14px;border-radius:10px;cursor:pointer;min-height:48px;width:100%}
-.item:hover{background:var(--bg)}
-.item[aria-pressed="true"]{background:var(--mid-bg);font-weight:600}
-.item small{color:var(--ink2);font-weight:400;font-size:.85rem;white-space:nowrap}
+.filterrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1180px;margin:10px auto 0}
+.fbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px;min-height:46px;cursor:pointer;text-align:left}
+.fbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.88rem;cursor:pointer;min-height:36px}
+.fchip:hover{border-color:var(--ink2)}
 
-/* pestañas */
-.tabsnav{position:sticky;top:0;z-index:20;display:flex;background:var(--bg);border-bottom:1px solid var(--line);margin-top:-4px}
-.tabsnav a{flex:1;text-align:center;padding:14px 4px 12px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:.98rem;border-bottom:3px solid transparent;margin-bottom:-1px;min-width:0}
-.tabsnav a[aria-current="page"]{color:var(--ink);font-weight:600;border-bottom-color:var(--brand)}
-.tabsnav a:hover{color:var(--ink)}
+@media(max-width:899px){
+  .side{position:fixed;z-index:60;inset:0 auto 0 0;width:min(330px,88vw);transform:translateX(-102%);visibility:hidden;transition:transform .25s ease,visibility .25s;padding-top:calc(22px + env(safe-area-inset-top,0px));padding-left:calc(16px + env(safe-area-inset-left,0px));box-shadow:0 0 40px var(--shadow)}
+  body.drawer-open .side{transform:none;visibility:visible}
+  body.drawer-open{overflow:hidden}
+  .side-close{display:grid}.side-foot{display:block}
+  .side{gap:16px}.navlink{min-height:44px;padding:9px 12px}.locbtn{min-height:42px;padding:8px 12px}
+  .menu-only{display:grid}
+  .fbtn.menu-only{display:flex}
+  .chips{display:none}
+  .navlink[aria-current="page"]::before{left:-16px}
+}
+@media(min-width:900px){
+  .app{display:grid;grid-template-columns:272px minmax(0,1fr)}
+  .side{position:sticky;top:0;height:100vh;height:100dvh}
+  .scrim{display:none}
+  .main{padding-left:36px;padding-right:36px}
+  .sticky{position:static;background:none;border:0;margin:0;padding:28px 0 4px}
+  h1{font-size:1.7rem}
+  .filterrow:has(.chips[hidden]){display:none}
+}
 
-.view{display:flex;flex-direction:column;gap:20px}
-.view[hidden]{display:none}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:16px}
+/* ---------- tarjetas ---------- */
+.view{display:flex;flex-direction:column;gap:18px;padding-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:16px;box-shadow:var(--card-shadow)}
+.card>h2+.note{margin-top:-10px}
 .note{color:var(--ink2);font-size:.9rem}
-.cols{display:grid;grid-template-columns:1fr;gap:20px}
-@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:1000px){.cols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.empty{padding:14px 2px;color:var(--ink2)}
 
-/* veredicto */
-.hero{display:grid;grid-template-columns:1fr;gap:24px}
-@media(min-width:760px){.hero{grid-template-columns:1.25fr 1fr;align-items:center;padding:28px}}
-.badge{display:inline-block;font-weight:600;font-size:.9rem;padding:5px 12px;border-radius:999px;align-self:flex-start}
-.badge.good{background:var(--good-bg);color:var(--pos)}
-.badge.mid{background:var(--mid-bg);color:var(--ink)}
-.badge.bad{background:var(--bad-bg);color:var(--neg)}
-.verdict{display:flex;flex-direction:column;gap:10px;min-width:0}
-.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
-.big b{font-family:var(--font-head);font-size:clamp(3.4rem,15vw,5rem);line-height:1;letter-spacing:-.03em}
-.big span{font-size:1.1rem;max-width:14ch;line-height:1.3}
-.delta{color:var(--ink2);font-size:.95rem}
-.side{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.avg{grid-column:1/-1}
-.avg,.mini{background:var(--bg);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.avg b,.mini b{font-family:var(--font-head);font-size:2rem;line-height:1.05}
-.mini b{font-size:1.7rem}
-.avg small,.mini small{color:var(--ink2);font-size:.85rem}
-.stars{--p:0%;font-size:1.25rem;letter-spacing:2px;line-height:1.2;background:linear-gradient(90deg,var(--star) var(--p),var(--star-off) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.avgrow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+/* indicadores */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-width:0;box-shadow:var(--card-shadow)}
+.lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);font-weight:600}
+.val{font-size:2.25rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.sub{font-size:.85rem;color:var(--ink2)}
+.tag{display:inline-block;align-self:flex-start;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;margin-top:4px}
+.tag.good{background:var(--good-bg);color:var(--pos)}
+.tag.mid{background:var(--mid-bg);color:var(--ink)}
+.tag.bad{background:var(--bad-bg);color:var(--neg)}
+.stars{--p:0%;font-size:1.1rem;letter-spacing:2px;line-height:1.2;background:linear-gradient(90deg,var(--star) var(--p),var(--star-off) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.nowrap{white-space:nowrap}
+
+/* lo importante */
+.ins-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ins{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+.ins:first-child{border-top:0;padding-top:2px}
+.ins .dot{width:10px;height:10px;border-radius:50%;margin-top:7px;flex:none;background:var(--neu)}
+.ins.good .dot{background:var(--pos)}.ins.bad .dot{background:var(--neg)}
+.ins b{font-weight:600}
+.ins p{color:var(--ink2);font-size:.92rem}
+.ins .go{margin-left:auto;align-self:center;flex:none}
+@media(min-width:1000px){
+  .ins-list{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+  .ins:nth-child(2){border-top:0;padding-top:2px}
+}
+.ins-more{margin-top:4px}
 
 /* barras */
 .row{display:flex;flex-direction:column;gap:6px}
 .rowhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}
 .rowhead b{font-weight:600}
 .rowhead span{color:var(--ink2);font-size:.88rem;font-variant-numeric:tabular-nums}
-.bar{display:flex;gap:2px;height:22px}
-.seg{border-radius:3px;min-width:3px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;overflow:hidden;font-variant-numeric:tabular-nums}
+.bar2,.bar{display:flex;gap:2px;height:22px}
+.seg{border-radius:4px;min-width:3px;display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:600;overflow:hidden;font-variant-numeric:tabular-nums}
 .seg.pos{background:var(--pos);color:var(--on-seg)}
 .seg.neu{background:var(--neu);color:var(--on-neu)}
 .seg.neg{background:var(--neg);color:var(--on-seg)}
-.track{height:22px;border-radius:3px;background:var(--bg)}
+.track{height:22px;border-radius:4px;background:var(--bg)}
 .rows{display:flex;flex-direction:column;gap:18px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.86rem;color:var(--ink2)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.dist{display:flex;flex-direction:column;gap:4px}
+.drow{display:grid;grid-template-columns:34px minmax(0,1fr) 92px;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:10px;cursor:pointer;min-height:40px}
+.drow:hover{background:var(--bg)}
+.drow[aria-pressed="true"]{background:var(--mid-bg)}
+.drow .k{font-weight:600;font-variant-numeric:tabular-nums}
+.drow .t{height:12px;border-radius:6px;background:var(--bg);overflow:hidden}
+.drow .t i{display:block;height:100%;border-radius:6px;background:var(--star)}
+.drow .n{font-size:.86rem;color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
+
+/* temas */
+.topicgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tcard{background:var(--bg);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tcard h3{font-size:.98rem}
+.tcard .val{font-size:1.9rem}
 
 /* evolución */
 .trend{width:100%;overflow:hidden}
 .trend svg{display:block;width:100%;height:auto}
 .trend text{fill:var(--ink2);font-size:12px;font-family:var(--font-body)}
-.read{min-height:1.6em;font-size:.95rem}
+.read{min-height:1.6em;font-size:.95rem;font-weight:500}
+.anim .trendline{stroke-dasharray:1;animation:draw 1.2s cubic-bezier(.4,0,.2,1) both}
+.anim .area{animation:fade 1.2s ease-out both}
+.anim .dot{transform-box:fill-box;transform-origin:center;animation:pop .35s ease-out both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+/* Muchos móviles Android tienen "quitar animaciones" activado; el trazo de la gráfica es breve y suave, así que se deja siempre */
+@media(prefers-reduced-motion:reduce){*:not(.trendline):not(.dot):not(.area){transition:none!important;animation:none!important}}
 
 /* reseñas */
 .rtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px}
 .tab{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:.9rem;min-height:40px}
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
-.filters label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--ink2);flex:1 1 200px;min-width:0}
-.filters select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
-.nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.starbox{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--ink2)}
-.starbox select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
-.nav[hidden],.lock[hidden],#infoBox[hidden],#infoFrame[hidden],#secMenu[hidden],#infoFilters[hidden],#infoReport[hidden]{display:none}
-.top{position:relative}
-.actions{display:flex;gap:8px;flex:none}
-#secBtn{display:none}
-#secMenu{left:auto;right:0;top:calc(100% + 4px)}
-@media(max-width:640px){#secBtn{display:grid}.tabsnav{display:none}}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
-.kpi{background:var(--mid-bg);border-radius:12px;padding:12px 8px;text-align:center}
-.kpi b{display:block;font-size:1.6rem;line-height:1.1}
-.kpi span{font-size:.82rem;color:var(--ink2)}
-.callout{background:var(--mid-bg);border-left:4px solid var(--brand);border-radius:10px;padding:12px 14px;margin:0 0 6px}
-.locname{margin:22px 0 8px;padding-left:10px;border-left:4px solid var(--brand);font-size:1.1rem}
-.pcard{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:8px;cursor:pointer}
-.pcard:hover{border-color:var(--ink2)}
-.prow{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.prow small{color:var(--ink2);font-size:.88rem}
-.pgo{color:var(--ink2);font-size:.88rem}
-.pstar{color:#d99a00}
-.ptitle{margin:14px 0 4px}
-.rtext b{background:var(--mid-bg);border-radius:4px;padding:0 3px}
-.lock{display:flex;flex-direction:column;gap:12px;max-width:360px;margin-top:14px}
-.lock label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--ink2)}
-.lock input[type=password]{font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
-.lock .check{flex-direction:row;align-items:center;gap:8px;font-size:.9rem}
-.lockerr{color:var(--neg);font-size:.9rem}
-@media(max-width:430px){.tabsnav a{font-size:.88rem;padding-left:0;padding-right:0}}
-.rcount{font-size:.88rem;color:var(--ink2);margin:6px 0 2px}
 .tab[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--ink2);flex:1 1 200px;min-width:0;max-width:320px}
+.filters select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.rcount{font-size:.88rem;color:var(--ink2);margin:6px 0 2px}
 .rev{display:flex;flex-direction:column;gap:8px;padding:16px 0;border-top:1px solid var(--line)}
 .rev:first-child{border-top:0;padding-top:4px}
 .rmeta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:.88rem;color:var(--ink2)}
@@ -171,136 +216,165 @@ button{font:inherit;color:inherit}
 .pill i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .pill.positiva i{background:var(--pos)}.pill.neutra i{background:var(--neu)}.pill.negativa i{background:var(--neg)}
 .rstars{color:var(--star);letter-spacing:1px}
-.rtext{overflow-wrap:anywhere;max-width:70ch}
+.rtext{overflow-wrap:anywhere;max-width:72ch}
+.rtext b{background:var(--mid-bg);border-radius:4px;padding:0 3px}
 .btn{align-self:flex-start;border:1px solid var(--line);background:var(--surface);padding:11px 18px;border-radius:10px;cursor:pointer;font-weight:500;min-height:44px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
-.btn[hidden]{display:none}
-.empty{padding:18px 2px;color:var(--ink2)}
-.foot{color:var(--ink2);font-size:.85rem;max-width:80ch}
-@media(max-width:520px){.card{padding:16px;border-radius:12px}.big span{max-width:none}}
-.anim .trendline{stroke-dasharray:1;animation:draw 1.2s cubic-bezier(.4,0,.2,1) both}
-.anim .dot{transform-box:fill-box;transform-origin:center;animation:pop .35s ease-out both}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
-/* Muchos móviles Android tienen "quitar animaciones" activado; esta línea es breve y suave, así que se deja siempre */
-@media(prefers-reduced-motion:reduce){*:not(.trendline):not(.dot){transition:none!important;animation:none!important}}
+.btn:hover{border-color:var(--ink2)}
+
+/* informes */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.kpi{background:var(--mid-bg);border-radius:12px;padding:12px 8px;text-align:center}
+.kpi b{display:block;font-size:1.6rem;line-height:1.1}
+.kpi span{font-size:.82rem;color:var(--ink2)}
+.callout{background:var(--mid-bg);border-left:4px solid var(--brand);border-radius:10px;padding:12px 14px;margin:0 0 6px}
+.locname{margin:22px 0 8px;padding-left:10px;border-left:4px solid var(--brand);font-size:1.05rem}
+.pcard{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:8px;cursor:pointer}
+.pcard:hover{border-color:var(--ink2)}
+.prow{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.prow small{color:var(--ink2);font-size:.88rem}
+.pgo{color:var(--ink2);font-size:.88rem}
+.pstar{color:#d99a00}
+.ptitle{margin:14px 0 4px}
+.lock{display:flex;flex-direction:column;gap:12px;max-width:360px;margin-top:14px}
+.lock label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--ink2)}
+.lock input[type=password]{font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.lock .check{flex-direction:row;align-items:center;gap:8px;font-size:.9rem}
+.lockerr{color:var(--neg);font-size:.9rem}
+.foot{color:var(--ink2);font-size:.82rem;max-width:80ch;margin-top:6px}
+@media(max-width:520px){.card{padding:16px;border-radius:12px}.val{font-size:1.9rem}.stat{padding:14px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand">
-      <img class="logo" src="logo.png" width="64" height="64" alt="Logo de Delicias Doña Blanca" onerror="this.remove()">
+<div class="app">
+  <aside class="side" id="side" aria-label="Menú de la página">
+    <div class="side-head">
+      <img class="logo" src="logo.png" width="46" height="46" alt="Logo de Delicias Doña Blanca" onerror="this.remove()">
       <div>
-        <h1>Reseñas Delicias Doña Blanca</h1>
-        <p class="sub">Qué opinan los clientes de Delicias Doña Blanca en Google Maps.</p>
-        <p class="upd" id="updated" role="status"></p>
+        <div class="side-name">Reseñas Delicias Doña Blanca</div>
+        <div class="side-sub">Opiniones en Google Maps</div>
       </div>
+      <button class="side-close" id="closeSide" type="button" aria-label="Cerrar menú"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <div class="actions">
-      <button class="theme" id="secBtn" type="button" aria-label="Menú de secciones" aria-expanded="false" aria-controls="secMenu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
-      <button class="theme" id="themeBtn" type="button" aria-label="Cambiar tema"></button>
+    <nav id="sideNav" aria-label="Secciones"></nav>
+    <div id="filtersBox">
+      <p class="side-title">Local</p>
+      <div class="locals" id="sideLocals"></div>
+      <p class="side-title" style="margin-top:20px">Valoración</p>
+      <div class="starchips" id="sideStars" role="group" aria-label="Filtrar por estrellas"></div>
     </div>
-    <div class="menu" id="secMenu" hidden></div>
-  </header>
+    <div class="side-foot"><button class="apply" id="applyBtn" type="button">Ver resultados</button></div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
 
-  <nav class="nav" aria-label="Elegir local">
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">
-      <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="label" id="menuLabel">Todos los locales</span>
-    </button>
-    <label class="starbox">
-      <span class="starlbl">Estrellas</span>
-      <select id="starSel" aria-label="Filtrar por número de estrellas"></select>
-    </label>
-    <div class="menu" id="menu" hidden></div>
-  </nav>
-
-  <nav class="tabsnav" id="tabsnav" aria-label="Secciones">
-    <a href="#resumen" data-go="resumen">Resumen</a>
-    <a href="#temas" data-go="temas">Temas</a>
-    <a href="#evolucion" data-go="evolucion">Evolución</a>
-    <a href="#resenas" data-go="resenas">Reseñas</a>
-    <a href="#informes" data-go="informes">Informes</a>
-  </nav>
-
-  <main class="view" data-view="resumen">
-    <section class="card hero" id="hero" aria-live="polite"></section>
-    <div class="cols">
-      <section class="card">
-        <h2>Comparativa por local</h2>
-        <div class="rows" id="bylocal"></div>
-        <div class="legend"><span><i style="background:var(--pos)"></i>Positivas</span><span><i style="background:var(--neu)"></i>Neutras</span><span><i style="background:var(--neg)"></i>Negativas</span></div>
-      </section>
-      <section class="card">
-        <h2>Para revisar</h2>
-        <p class="note">Las últimas reseñas negativas, que son las que más conviene leer.</p>
-        <div id="review-first"></div>
-        <a class="btn" id="seeNeg" href="#resenas" hidden>Ver todas las negativas</a>
-      </section>
-    </div>
-  </main>
-
-  <main class="view" data-view="temas" hidden>
-    <section class="card">
-      <h2>De qué hablan los clientes</h2>
-      <p class="note">De las veces que se menciona cada tema, cuántas son para bien y cuántas para mal.</p>
-      <div class="rows" id="topics"></div>
-    </section>
-  </main>
-
-  <main class="view" data-view="evolucion" hidden>
-    <section class="card">
-      <h2>Evolución en el tiempo</h2>
-      <p class="note" id="trendnote"></p>
-      <div class="trend" id="trend"></div>
-      <p class="read" id="trendread"></p>
-    </section>
-  </main>
-
-  <main class="view" data-view="resenas" hidden>
-    <section class="card">
-      <div class="rtop">
-        <h2>Reseñas</h2>
-        <div class="tabs" id="tabs" role="group" aria-label="Filtrar reseñas"></div>
-      </div>
-      <div class="filters">
-        <label>Ordenar por
-          <select id="sortSel">
-            <option value="new">Más recientes primero</option>
-            <option value="old">Más antiguas primero</option>
-          </select>
-        </label>
-      </div>
-      <p class="rcount" id="rcount" aria-live="polite"></p>
-      <div id="recent"></div>
-      <button class="btn" id="more" type="button" hidden>Ver más reseñas</button>
-    </section>
-  </main>
-
-  <main class="view" data-view="informes" hidden>
-    <section class="card" id="informes">
-      <h2>Informes del equipo</h2>
-      <p class="note" id="infoNote">Cada trimestre se resume qué personas del equipo nombran los clientes en sus reseñas. Este apartado está protegido con contraseña.</p>
-      <form class="lock" id="lockForm" hidden>
-        <label>Contraseña
-          <input type="password" id="lockPass" autocomplete="current-password" required>
-        </label>
-        <label class="check"><input type="checkbox" id="lockRemember" checked> Recordar en este dispositivo</label>
-        <button class="btn" type="submit">Ver informes</button>
-        <p class="lockerr" id="lockErr" role="alert" hidden></p>
-      </form>
-      <div id="infoBox" hidden>
-        <div class="filters" id="infoFilters">
-          <label>Trimestre <select id="infoSel"></select></label>
+  <div class="main">
+    <div class="sticky">
+      <header class="topbar">
+        <button class="iconbtn menu-only" id="openSide" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="side"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
+        <div class="titles">
+          <h1 id="pageTitle">Resumen</h1>
+          <p class="pagesub"><span id="pageSub"></span> <span class="upd" id="updated" role="status"></span></p>
         </div>
-        <div id="infoReport"></div>
-        <iframe id="infoFrame" title="Informe trimestral" sandbox="allow-same-origin" hidden style="width:100%;border:0;margin-top:12px;border-radius:12px;min-height:300px"></iframe>
-        <button class="btn" id="infoLock" type="button" style="margin-top:16px">Bloquear</button>
+        <button class="iconbtn" id="themeBtn" type="button" aria-label="Cambiar tema"></button>
+      </header>
+      <div class="filterrow" id="filterBar">
+        <button class="fbtn menu-only" id="filterBtn" type="button" aria-controls="side"><span id="filterTxt">Todos los locales</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
+        <div class="chips" id="chips" hidden></div>
       </div>
-    </section>
-  </main>
+    </div>
 
-  <p class="foot">El sentimiento es una estimación automática a partir de las estrellas y del texto de cada reseña. Algunas reseñas dudosas pueden estar mal clasificadas, así que conviene leer las negativas.</p>
+    <div class="content">
+      <main class="view" data-view="resumen">
+        <section class="stats" id="stats" aria-live="polite"></section>
+        <section class="card" id="insCard">
+          <h2>Lo importante</h2>
+          <p class="note" id="insNote"></p>
+          <ul class="ins-list" id="insights"></ul>
+          <button class="btn ins-more" id="insMore" type="button" hidden></button>
+        </section>
+        <div class="cols">
+          <section class="card">
+            <h2>Comparativa por local</h2>
+            <div class="rows" id="bylocal"></div>
+            <div class="legend"><span><i style="background:var(--pos)"></i>Positivas</span><span><i style="background:var(--neu)"></i>Neutras</span><span><i style="background:var(--neg)"></i>Negativas</span></div>
+          </section>
+          <section class="card">
+            <h2>Valoraciones</h2>
+            <p class="note">Toca una fila para ver solo las reseñas con esas estrellas.</p>
+            <div class="dist" id="dist"></div>
+          </section>
+        </div>
+        <section class="card">
+          <h2>Para revisar</h2>
+          <p class="note">Las últimas reseñas negativas, que son las que más conviene leer.</p>
+          <div id="review-first"></div>
+          <a class="btn" id="seeNeg" href="#resenas" hidden>Ver todas las negativas</a>
+        </section>
+      </main>
+
+      <main class="view" data-view="temas" hidden>
+        <section class="card">
+          <h2>De qué hablan los clientes</h2>
+          <p class="note">De las veces que se menciona cada tema, cuántas son para bien y cuántas para mal.</p>
+          <div class="topicgrid" id="topics"></div>
+          <div class="legend"><span><i style="background:var(--pos)"></i>Para bien</span><span><i style="background:var(--neg)"></i>Para mal</span></div>
+        </section>
+      </main>
+
+      <main class="view" data-view="evolucion" hidden>
+        <section class="card">
+          <h2>Evolución en el tiempo</h2>
+          <p class="note" id="trendnote"></p>
+          <p class="read" id="trendread"></p>
+          <div class="trend" id="trend"></div>
+        </section>
+      </main>
+
+      <main class="view" data-view="resenas" hidden>
+        <section class="card">
+          <div class="rtop">
+            <h2>Reseñas</h2>
+            <div class="tabs" id="tabs" role="group" aria-label="Filtrar reseñas"></div>
+          </div>
+          <div class="filters">
+            <label>Ordenar por
+              <select id="sortSel">
+                <option value="new">Más recientes primero</option>
+                <option value="old">Más antiguas primero</option>
+              </select>
+            </label>
+          </div>
+          <p class="rcount" id="rcount" aria-live="polite"></p>
+          <div id="recent"></div>
+          <button class="btn" id="more" type="button" hidden>Ver más reseñas</button>
+        </section>
+      </main>
+
+      <main class="view" data-view="informes" hidden>
+        <section class="card" id="informes">
+          <h2>Informes del equipo</h2>
+          <p class="note" id="infoNote">Cada trimestre se resume qué personas del equipo nombran los clientes en sus reseñas. Este apartado está protegido con contraseña.</p>
+          <form class="lock" id="lockForm" hidden>
+            <label>Contraseña
+              <input type="password" id="lockPass" autocomplete="current-password" required>
+            </label>
+            <label class="check"><input type="checkbox" id="lockRemember" checked> Recordar en este dispositivo</label>
+            <button class="btn" type="submit">Ver informes</button>
+            <p class="lockerr" id="lockErr" role="alert" hidden></p>
+          </form>
+          <div id="infoBox" hidden>
+            <div class="filters" id="infoFilters">
+              <label>Trimestre <select id="infoSel"></select></label>
+            </div>
+            <div id="infoReport"></div>
+            <iframe id="infoFrame" title="Informe trimestral" sandbox="allow-same-origin" hidden style="width:100%;border:0;margin-top:12px;border-radius:12px;min-height:300px"></iframe>
+            <button class="btn" id="infoLock" type="button" style="margin-top:16px">Bloquear</button>
+          </div>
+        </section>
+      </main>
+
+      <p class="foot">El sentimiento es una estimación automática a partir de las estrellas y del texto de cada reseña. Algunas reseñas dudosas pueden estar mal clasificadas, así que conviene leer las negativas.</p>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -385,30 +459,87 @@ $("themeBtn").onclick=()=>{const next=effTheme()==="dark"?"light":"dark";documen
 if(mq&&mq.addEventListener)mq.addEventListener("change",paintThemeBtn);
 paintThemeBtn();
 
-/* ---------- menú de locales ---------- */
-function closeMenu(){$("menu").hidden=true;$("menuBtn").setAttribute("aria-expanded","false");}
-function renderMenu(){
-  $("menuLabel").textContent=filter==="all"?"Todos los locales":(LNAME[filter]||"Todos los locales");
-  const box=$("menu");box.textContent="";
-  box.append(el("p",{class:"menu-title",text:"Ver los datos de…"}));
-  const items=[{id:"all",name:"Todos los locales",n:reviews.filter(sOK).length},...LOCALS.map(l=>({id:l.id,name:l.name,n:reviews.filter(r=>r.local===l.id&&sOK(r)).length}))];
-  items.forEach(it=>box.append(el("button",{class:"item",type:"button","aria-pressed":String(filter===it.id),onclick:()=>{filter=it.id;shown=8;store.set("pulso-local",it.id);closeMenu();renderAll();$("menuBtn").focus();}},
-    el("span",{text:it.name}),el("small",{text:plural(it.n,"reseña","reseñas")}))));
-}
-$("menuBtn").onclick=()=>{const open=$("menu").hidden;$("menu").hidden=!open;$("menuBtn").setAttribute("aria-expanded",String(open));};
-document.addEventListener("click",e=>{if(!$("menu").hidden&&!e.target.closest(".nav"))closeMenu();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("menu").hidden){closeMenu();$("menuBtn").focus();}});
-
-/* ---------- vistas (pestañas) ---------- */
+/* ---------- secciones, barra lateral y cajón (móvil) ---------- */
 const VIEWS=["resumen","temas","evolucion","resenas","informes"];
 const TITLES={resumen:"Resumen",temas:"Temas",evolucion:"Evolución",resenas:"Reseñas",informes:"Informes"};
+const SUBS={
+  resumen:"Cómo va la opinión de los clientes.",
+  temas:"De qué se habla y si es para bien o para mal.",
+  evolucion:"Cómo cambia la opinión con el tiempo.",
+  resenas:"Todas las reseñas, con filtros.",
+  informes:"Informes trimestrales del equipo."
+};
+const ICONS={
+  resumen:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+  temas:'<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/>',
+  evolucion:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  resenas:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  informes:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 14h6M9 17h4"/>'
+};
+const svgI=p=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+const mqWide=window.matchMedia("(min-width:900px)");
+function openDrawer(){
+  if(mqWide.matches)return;
+  document.body.classList.add("drawer-open");$("scrim").hidden=false;
+  $("openSide").setAttribute("aria-expanded","true");
+  const f=$("side").querySelector(".navlink[aria-current],.navlink");if(f)f.focus();
+}
+function closeDrawer(back){
+  if(!document.body.classList.contains("drawer-open"))return;
+  document.body.classList.remove("drawer-open");$("scrim").hidden=true;
+  $("openSide").setAttribute("aria-expanded","false");
+  if(back)$("openSide").focus();
+}
+$("openSide").onclick=openDrawer;
+$("filterBtn").onclick=openDrawer;
+$("closeSide").onclick=()=>closeDrawer(true);
+$("scrim").onclick=()=>closeDrawer(true);
+$("applyBtn").onclick=()=>{closeDrawer(true);window.scrollTo(0,0);};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer(true);});
+if(mqWide.addEventListener)mqWide.addEventListener("change",()=>closeDrawer(false));
+
+function renderSide(){
+  const act=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.k:null;
+  const nav=$("sideNav");nav.textContent="";
+  VIEWS.forEach(v=>{
+    const a=el("a",{class:"navlink",href:"#"+v,"data-k":"v-"+v});
+    a.innerHTML=svgI(ICONS[v]);a.append(el("span",{text:TITLES[v]}));
+    if(current===v)a.setAttribute("aria-current","page");
+    nav.append(a);
+  });
+  const L=$("sideLocals");L.textContent="";
+  const items=[{id:"all",name:"Todos los locales",n:reviews.filter(sOK).length},...LOCALS.map(l=>({id:l.id,name:l.name,n:reviews.filter(r=>r.local===l.id&&sOK(r)).length}))];
+  items.forEach(it=>L.append(el("button",{class:"locbtn",type:"button","aria-pressed":String(filter===it.id),"data-k":"l-"+it.id,
+    onclick:()=>{filter=it.id;shown=8;store.set("pulso-local",it.id);renderAll();}},
+    el("span",{text:it.name}),el("small",{text:String(it.n)}))));
+  const S=$("sideStars");S.textContent="";
+  [["all","Todas"],["5","5 ★"],["4","4 ★"],["3","3 ★"],["2","2 ★"],["1","1 ★"]].forEach(([v,t])=>S.append(el("button",{class:"chip",type:"button","aria-pressed":String(sfilter===v),"data-k":"s-"+v,
+    "aria-label":v==="all"?"Todas las valoraciones":v+(v==="1"?" estrella":" estrellas"),text:t,
+    onclick:()=>{sfilter=v;shown=8;renderAll();}})));
+  $("applyBtn").textContent="Ver "+plural(filtered().length,"reseña","reseñas");
+  if(act){const t=document.querySelector('[data-k="'+act+'"]');if(t)t.focus();}
+}
+function renderFilterBar(){
+  const lname=filter==="all"?"Todos los locales":(LNAME[filter]||"Todos los locales");
+  const stxt=sfilter==="all"?"Todas las valoraciones":sfilter+(sfilter==="1"?" estrella":" estrellas");
+  $("filterTxt").textContent=lname+" · ★ "+(sfilter==="all"?"Todas":sfilter);
+  const c=$("chips");c.textContent="";
+  const mk=(t,fn)=>c.append(el("button",{class:"fchip",type:"button","aria-label":"Quitar filtro: "+t,onclick:fn},t+" ×"));
+  if(filter!=="all")mk(LNAME[filter]||filter,()=>{filter="all";store.set("pulso-local","all");renderAll();});
+  if(sfilter!=="all")mk(stxt,()=>{sfilter="all";renderAll();});
+  c.hidden=!c.childNodes.length;
+}
+
 function route(initial){
   let v=location.hash.slice(1);if(!VIEWS.includes(v))v="resumen";
   current=v;
   document.querySelectorAll("[data-view]").forEach(s=>{s.hidden=s.dataset.view!==v;});
-  document.querySelectorAll("#tabsnav a").forEach(a=>{if(a.dataset.go===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   document.title=TITLES[v]+" · Pulso Doña Blanca";
-  document.querySelector(".nav").hidden=(v==="informes");
+  $("pageTitle").textContent=TITLES[v];$("pageSub").textContent=SUBS[v];
+  const noFilters=(v==="informes");
+  $("filtersBox").hidden=noFilters;$("filterBar").hidden=noFilters;
+  closeDrawer(false);
+  renderSide();
   if(v==="informes")initInformes();
   if(v==="evolucion")renderTrend(true);
   if(!initial)window.scrollTo(0,0);
@@ -544,48 +675,116 @@ $("infoSel").addEventListener("change",e=>verInforme(Number(e.target.value)));
 $("infoLock").addEventListener("click",()=>{infoKey=null;INFORMES.forEach(i=>delete i._txt);infoData=null;infoPers=null;store.set("pulso-clave","");$("infoFrame").srcdoc="";$("infoReport").textContent="";$("infoBox").hidden=true;$("lockForm").hidden=false;});
 window.addEventListener("resize",()=>{const f=$("infoFrame");if(!$("infoBox").hidden&&!f.hidden){try{f.style.height=f.contentDocument.documentElement.scrollHeight+"px";}catch(e){}}});
 
-function closeSec(){$("secMenu").hidden=true;$("secBtn").setAttribute("aria-expanded","false");}
-function renderSecMenu(){
-  const box=$("secMenu");box.textContent="";
-  box.append(el("p",{class:"menu-title",text:"Ir a…"}));
-  VIEWS.forEach(v=>box.append(el("button",{class:"item",type:"button","aria-pressed":String(current===v),onclick:()=>{closeSec();location.hash=v;}},el("span",{text:TITLES[v]}))));
-}
-$("secBtn").onclick=()=>{const open=$("secMenu").hidden;if(open)renderSecMenu();$("secMenu").hidden=!open;$("secBtn").setAttribute("aria-expanded",String(open));};
-document.addEventListener("click",e=>{if(!$("secMenu").hidden&&!e.target.closest("#secMenu,#secBtn"))closeSec();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("secMenu").hidden){closeSec();$("secBtn").focus();}});
 window.addEventListener("hashchange",()=>route(false));
 $("seeNeg").addEventListener("click",()=>{rfilter="negativa";shown=8;renderTabs();renderRecent();});
 
-/* ---------- pintar ---------- */
-function renderHero(){
-  const rs=filtered();const box=$("hero");box.textContent="";
+/* ---------- indicadores y resumen ---------- */
+const lastDay=()=>{const d=reviews.filter(r=>r.date);return d.length?Math.max(...d.map(r=>dayNum(r.date))):null;};
+const inWin=(r,last,a,b)=>r.date&&dayNum(r.date)>last-a&&dayNum(r.date)<=last-b;
+const dayText=n=>new Date(n*86400000).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+function renderKpis(){
+  const rs=filtered();const box=$("stats");box.textContent="";
   const n=rs.length;
-  if(!n){box.append(el("p",{class:"empty",text:loaded?"Todavía no hay reseñas descargadas. Aparecerán aquí tras la primera actualización automática.":"Cargando reseñas…"}));return;}
+  if(!n){box.append(el("div",{class:"card",style:"grid-column:1/-1"},el("p",{class:"empty",text:loaded?"No hay reseñas con estos filtros. Prueba con otro local o con otra valoración.":"Cargando reseñas…"})));return;}
   const pos=rs.filter(r=>r.label==="positiva").length,neg=rs.filter(r=>r.label==="negativa").length;
   const p=pct(pos,n);
   const tone=p>=85?["good","Muy buena opinión"]:p>=70?["good","Buena opinión"]:p>=50?["mid","Opinión mixta"]:["bad","Opinión floja"];
   const avg=avgStars(rs);
+  const last=lastDay();
   let delta="";
-  const dated=rs.filter(r=>r.date);
-  if(dated.length){
-    const last=Math.max(...dated.map(r=>dayNum(r.date)));
-    const A=dated.filter(r=>dayNum(r.date)>last-60),B=dated.filter(r=>dayNum(r.date)<=last-60&&dayNum(r.date)>last-120);
+  if(last!==null){
+    const dated=rs.filter(r=>r.date);
+    const A=dated.filter(r=>inWin(r,last,60,0)),B=dated.filter(r=>inWin(r,last,120,60));
     if(A.length>=10&&B.length>=10){
       const d=pct(A.filter(r=>r.label==="positiva").length,A.length)-pct(B.filter(r=>r.label==="positiva").length,B.length);
-      delta=Math.abs(d)<2?"Sin cambios relevantes frente a los 60 días anteriores.":(d>0?"Mejora ":"Empeora ")+Math.abs(d)+" puntos frente a los 60 días anteriores.";
+      delta=Math.abs(d)<2?"Sin cambios frente a los 60 días anteriores":(d>0?"▲ ":"▼ ")+Math.abs(d)+" puntos frente a los 60 días anteriores";
     }
   }
-  const verdict=el("div",{class:"verdict"},
-    el("span",{class:"badge "+tone[0],text:tone[1]}),
-    el("div",{class:"big"},el("b",{text:p+"%"}),el("span",{text:"de las reseñas son positivas"})),
-    delta?el("p",{class:"delta",text:delta}):null);
-  const side=el("div",{class:"side"},
-    el("div",{class:"avg"},
-      el("div",{class:"avgrow"},el("b",{text:avg?dec(avg):"–"}),avg?el("span",{class:"stars",style:"--p:"+(avg/5*100).toFixed(0)+"%","aria-hidden":"true",text:"★★★★★"}):null),
-      el("small",{text:"nota media sobre 5"})),
-    el("div",{class:"mini"},el("b",{text:String(n)}),el("small",{text:n===1?"reseña analizada":"reseñas analizadas"})),
-    el("div",{class:"mini"},el("b",{text:pct(neg,n)+"%"}),el("small",{text:"negativas ("+neg+")"})));
-  box.append(verdict,side);
+  const recent=last===null?0:rs.filter(r=>inWin(r,last,30,0)).length;
+  const recentNeg=last===null?0:rs.filter(r=>r.label==="negativa"&&inWin(r,last,30,0)).length;
+  const card=(label,val,subs,extra)=>el("div",{class:"stat"},el("span",{class:"lbl",text:label}),el("span",{class:"val",text:val}),extra||null,subs.map(s=>s?el("span",{class:"sub",text:s}):null));
+  box.append(
+    card("Opinión positiva",p+"%",[delta],el("span",{class:"tag "+tone[0],text:tone[1]})),
+    card("Nota media",avg?dec(avg):"–",["sobre 5 estrellas"],avg?el("span",{class:"stars",style:"--p:"+(avg/5*100).toFixed(0)+"%","aria-hidden":"true",text:"★★★★★"}):null),
+    card("Reseñas",String(n),[recent?"+"+recent+" en los últimos 30 días":"Ninguna en los últimos 30 días"]),
+    card("Negativas",pct(neg,n)+"%",[neg+(neg===1?" reseña":" reseñas"),recentNeg?recentNeg+" en los últimos 30 días":"Ninguna en los últimos 30 días"]));
+}
+function topicStats(rs){
+  const agg=TOPICS.map(t=>({t,p:0,n:0}));
+  rs.forEach(r=>(r.topics||[]).forEach(x=>{const a=agg.find(q=>q.t.id===x.t);if(a){if(x.s>0)a.p++;else if(x.s<0)a.n++;}}));
+  return agg;
+}
+let insAll=false;
+$("insMore").onclick=()=>{insAll=!insAll;renderInsights();};
+if(mqWide.addEventListener)mqWide.addEventListener("change",()=>renderInsights());
+function renderInsights(){
+  const card=$("insCard"),box=$("insights");box.textContent="";
+  const rs=filtered();const last=lastDay();
+  if(!rs.length||last===null){card.hidden=true;return;}
+  card.hidden=false;
+  $("insNote").textContent="Resumen automático de los últimos 30 días (hasta el "+dayText(last)+").";
+  const out=[];
+  const A=rs.filter(r=>inWin(r,last,30,0)),B=rs.filter(r=>inWin(r,last,60,30));
+  out.push({k:5,tone:"neu",t:plural(A.length,"reseña nueva","reseñas nuevas")+" en los últimos 30 días",d:B.length?"En los 30 días anteriores hubo "+B.length+".":"No hay un periodo anterior con el que comparar."});
+  if(A.length>=5){
+    const pA=pct(A.filter(r=>r.label==="positiva").length,A.length);
+    let tone="neu",d="Sin periodo anterior suficiente para comparar.";
+    if(B.length>=5){
+      const diff=pA-pct(B.filter(r=>r.label==="positiva").length,B.length);
+      tone=diff>=3?"good":diff<=-3?"bad":"neu";
+      d=Math.abs(diff)<3?"Se mantiene igual que en los 30 días anteriores.":(diff>0?"Sube ":"Baja ")+Math.abs(diff)+" puntos respecto a los 30 días anteriores.";
+    }
+    out.push({k:1,tone,t:"El "+pA+"% de las reseñas recientes son positivas",d});
+    const aA=avgStars(A),aAll=avgStars(rs);
+    if(aA&&aAll){const diff=aA-aAll;out.push({k:3,tone:diff>=0.1?"good":diff<=-0.1?"bad":"neu",t:"Nota media reciente: "+dec(aA)+" ★",d:"Frente a "+dec(aAll)+" ★ de todo el histórico."});}
+  }
+  const negA=A.filter(r=>r.label==="negativa");
+  out.push(negA.length
+    ?{k:2,tone:"bad",t:plural(negA.length,"reseña negativa","reseñas negativas")+" en los últimos 30 días",d:"Conviene leerlas para ver si se repite algo.",go:true}
+    :{k:2,tone:"good",t:"Ninguna reseña negativa en los últimos 30 días",d:"Buena señal."});
+  const ts=topicStats(rs).filter(a=>a.p+a.n>=5);
+  if(ts.length){
+    const best=[...ts].sort((a,b)=>b.p/(b.p+b.n)-a.p/(a.p+a.n)||(b.p+b.n)-(a.p+a.n))[0];
+    out.push({k:6,tone:"good",t:"Lo mejor valorado: "+best.t.name,d:pct(best.p,best.p+best.n)+"% de las menciones son buenas ("+(best.p+best.n)+" menciones)."});
+    const worst=[...ts].sort((a,b)=>b.n/(b.p+b.n)-a.n/(a.p+a.n))[0];
+    if(worst.n/(worst.p+worst.n)>=0.15&&worst!==best)out.push({k:7,tone:"bad",t:"Lo que más se critica: "+worst.t.name,d:pct(worst.n,worst.p+worst.n)+"% de las menciones son malas ("+(worst.p+worst.n)+" menciones)."});
+  }
+  if(filter==="all"){
+    const byLoc=LOCALS.map(l=>{const x=rs.filter(r=>r.local===l.id);return {l,n:x.length,p:pct(x.filter(r=>r.label==="positiva").length,x.length)};}).filter(x=>x.n>=10);
+    if(byLoc.length>=2){
+      byLoc.sort((a,b)=>b.p-a.p);
+      const b=byLoc[0],w=byLoc[byLoc.length-1];
+      if(b.p-w.p>=5){
+        out.push({k:8,tone:"good",t:"Mejor valorado: "+b.l.name,d:b.p+"% de reseñas positivas ("+b.n+" reseñas)."});
+        out.push({k:4,tone:"bad",t:"A vigilar: "+w.l.name,d:w.p+"% de reseñas positivas ("+w.n+" reseñas)."});
+      }
+    }
+  }
+  out.sort((a,b)=>a.k-b.k);
+  const MAXM=4;
+  const recortar=!mqWide.matches&&!insAll&&out.length>MAXM;
+  const more=$("insMore");
+  more.hidden=mqWide.matches||out.length<=MAXM;
+  more.textContent=insAll?"Ver menos":"Ver los "+out.length+" puntos";
+  (recortar?out.slice(0,MAXM):out).forEach(o=>{
+    const li=el("li",{class:"ins "+o.tone},el("span",{class:"dot","aria-hidden":"true"}),el("div",{},el("b",{text:o.t}),el("p",{text:o.d})));
+    if(o.go)li.append(el("a",{class:"btn go",href:"#resenas",onclick:()=>{rfilter="negativa";sortDir="new";shown=8;renderTabs();renderRecent();}},"Verlas"));
+    box.append(li);
+  });
+}
+function renderDist(){
+  const box=$("dist");box.textContent="";
+  const rs=inLocal().filter(r=>r.rating);
+  if(!rs.length){box.append(el("p",{class:"empty",text:"Sin datos todavía."}));return;}
+  const max=Math.max(...[1,2,3,4,5].map(n=>rs.filter(r=>r.rating===n).length),1);
+  [5,4,3,2,1].forEach(n=>{
+    const c=rs.filter(r=>r.rating===n).length;
+    box.append(el("button",{class:"drow",type:"button","aria-pressed":String(sfilter===String(n)),"aria-label":n+(n===1?" estrella: ":" estrellas: ")+plural(c,"reseña","reseñas"),
+      onclick:()=>{sfilter=sfilter===String(n)?"all":String(n);shown=8;renderAll();}},
+      el("span",{class:"k",text:n+" ★"}),
+      el("span",{class:"t"},el("i",{style:"width:"+(c*100/max).toFixed(1)+"%"})),
+      el("span",{class:"n",text:c+" · "+pct(c,rs.length)+"%"})));
+  });
 }
 function stacked(c,n,label){
   const bar=el("div",{class:"bar",role:"img","aria-label":label});
@@ -614,16 +813,19 @@ function renderTopics(){
   const box=$("topics");box.textContent="";
   const rs=filtered();
   if(!rs.length){box.append(el("p",{class:"empty",text:"Sin datos todavía."}));return;}
-  const agg=TOPICS.map(t=>({t,p:0,n:0}));
-  rs.forEach(r=>(r.topics||[]).forEach(x=>{const a=agg.find(q=>q.t.id===x.t);if(a){if(x.s>0)a.p++;else if(x.s<0)a.n++;}}));
+  const agg=topicStats(rs);
   agg.sort((a,b)=>(b.p+b.n)-(a.p+a.n));
   agg.forEach(a=>{
     const tot=a.p+a.n;
     const bar=tot?el("div",{class:"bar",role:"img","aria-label":a.t.name+": "+a.p+" positivas, "+a.n+" negativas"}):el("div",{class:"track"});
     if(a.p)bar.append(el("div",{class:"seg pos",style:"flex:"+a.p+" 1 0",text:pct(a.p,tot)>=14?pct(a.p,tot)+"%":""}));
     if(a.n)bar.append(el("div",{class:"seg neg",style:"flex:"+a.n+" 1 0",text:pct(a.n,tot)>=14?pct(a.n,tot)+"%":""}));
-    box.append(el("div",{class:"row"},
-      el("div",{class:"rowhead"},el("b",{text:a.t.name}),el("span",{text:tot?a.p+" buenas · "+a.n+" malas":"Sin menciones"})),bar));
+    box.append(el("div",{class:"tcard"},
+      el("h3",{text:a.t.name}),
+      el("span",{class:"val",text:tot?pct(a.p,tot)+"%":"–"}),
+      el("span",{class:"sub",text:tot?"de las menciones son buenas":"Sin menciones"}),
+      bar,
+      el("span",{class:"sub",text:tot?a.p+" buenas · "+a.n+" malas":""})));
   });
 }
 const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
@@ -647,7 +849,7 @@ function renderTrend(animate){
   note.textContent="Porcentaje de reseñas positivas de cada "+(monthly?"mes":"semana")+". Solo se muestran periodos con al menos 5 reseñas.";
   const vals=keys.map(k=>pct(groups[k].filter(r=>r.label==="positiva").length,groups[k].length));
   const lo=Math.max(0,Math.floor((Math.min(...vals)-10)/10)*10),hi=100;
-  const W=Math.max(300,box.clientWidth||600),H=230,m={l:44,r:16,t:14,b:32};
+  const W=Math.max(300,box.clientWidth||600),H=W>700?320:230,m={l:44,r:28,t:14,b:32};
   const iw=W-m.l-m.r,ih=H-m.t-m.b;
   const x=i=>m.l+i*iw/(keys.length-1);
   const y=v=>m.t+(1-(v-lo)/(hi-lo))*ih;
@@ -662,6 +864,7 @@ function renderTrend(animate){
   let lastX=-1e9;
   keys.forEach((k,i)=>{if(x(i)-lastX>=64&&(i===0||x(i)+20<=W)){add("text",{x:Math.min(W-m.r-14,Math.max(m.l,x(i))),y:H-8,"text-anchor":"middle"},bucketLabel(k));lastX=x(i);}});
   if(animate)s.classList.add("anim");
+  add("polygon",{class:"area",points:x(0)+","+(m.t+ih)+" "+vals.map((v,i)=>x(i)+","+y(v)).join(" ")+" "+x(vals.length-1)+","+(m.t+ih),fill:"var(--pos)","fill-opacity":.1});
   add("polyline",{class:"trendline",pathLength:1,points:vals.map((v,i)=>x(i)+","+y(v)).join(" "),fill:"none",stroke:"var(--pos)","stroke-width":2.5,"stroke-linejoin":"round","stroke-linecap":"round"});
   const read=$("trendread");
   const say=i=>{read.textContent=bucketLabel(keys[i])+": "+vals[i]+"% positivas ("+plural(groups[keys[i]].length,"reseña","reseñas")+")";};
@@ -680,10 +883,7 @@ function renderTabs(){
   [["all","Todas"],["negativa","Negativas"],["positiva","Positivas"]].forEach(([id,name])=>{
     box.append(el("button",{class:"tab",type:"button","aria-pressed":String(rfilter===id),text:name+" ("+cnt[id]+")",onclick:()=>{rfilter=id;shown=8;renderTabs();renderRecent();}}));
   });
-  const sel=$("starSel"),all=inLocal();sel.textContent="";
-  sel.append(el("option",{value:"all",text:"Todas ("+all.length+")"}));
-  [5,4,3,2,1].forEach(n=>sel.append(el("option",{value:String(n),text:n+(n===1?" estrella":" estrellas")+" ("+all.filter(r=>r.rating===n).length+")"})));
-  sel.value=sfilter;$("sortSel").value=sortDir;
+  $("sortSel").value=sortDir;
 }
 const stars=n=>n?"★".repeat(n)+"☆".repeat(5-n):"";
 const byDate=(a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0);
@@ -716,8 +916,7 @@ function renderFirst(){
 }
 $("more").onclick=()=>{shown+=8;renderRecent();};
 $("sortSel").addEventListener("change",e=>{sortDir=e.target.value;shown=8;renderRecent();});
-$("starSel").addEventListener("change",e=>{sfilter=e.target.value;shown=8;renderAll();});
-function renderAll(){renderMenu();renderHero();renderByLocal();renderFirst();renderTopics();renderTabs();renderRecent();if(current==="evolucion")renderTrend(true);}
+function renderAll(){renderSide();renderFilterBar();renderKpis();renderInsights();renderByLocal();renderDist();renderFirst();renderTopics();renderTabs();renderRecent();if(current==="evolucion")renderTrend(true);}
 
 /* ---------- orden y nombres de los locales ----------
    Para cambiar el orden o un nombre, edita esta lista. "buscar" son palabras que
