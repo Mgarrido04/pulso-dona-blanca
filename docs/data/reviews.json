@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T00:11:50+00:00",
+ "updated": "2026-12-12T22:56:27+00:00",
  "locals": [
   {
    "id": "manacor",
@@ -23,6 +23,385 @@
   }
  ],
  "reviews": [
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2psdlIwOVFXV2RQV0VocU5FTkRWbTVzVVV4U00zYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Excelente servicio y muy agradable la niña valeria volveremos y muy rico",
+   "date": "2026-12-12",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2paWGEzRm1ZM2xuTTI4elNTMHdkRXRqTWxOQlgyYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Los mejores las chicas muy amables el mejor sitio colombiano de toda la isla la comida espectacular",
+   "date": "2026-12-12",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pZd2QxWjJPWE5QVG1GbllWcExMV2xwUW5OdVNHYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Súper la atención en el servicio, la comida buenísima, todo 100%",
+   "date": "2026-12-12",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pOSVVsUnpTM2xOUXpWUVYzbzVWbkpUVVdKM2JsRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Valeria me atiende muy bien muy rico todo",
+   "date": "2026-12-12",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25RdGJUQmpUbTVJVGprMVkyNWtRekZUUTFOSlNGRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "La atencion de valeria muy buena",
+   "date": "2026-12-12",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25Gc01YRk9WVkI1UzJoWFgyaEtjbHBwTTNwemNtYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Excelente atención de la señorita valeria volvere",
+   "date": "2026-12-12",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT21SQlNVOU9Ua0pITkRad1NtdHNRMlJWWmtGc1pGRRAB",
+   "local": "manacor",
+   "rating": 4,
+   "text": "La verdad me he quedado muy sorprendida está vez que he ido a comer allí ya que tenía muy mala experiencia la última visita fue al local de antes y tanto la comida como la atención fue pésima, pero le he dado una última oportunidad ya que se habían ido a un nuevo local y he visto que ha cambiado todo tanto la comida como el personal está vez si ha sido una buena experiencia.",
+   "date": "2026-12-12",
+   "score": 0.6,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xKaVdERm5SSEpaZVd4cE9IVTBjRVJTUTJnNFRGRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Muy buen servicio y buena la atención de la cajera Viviana",
+   "date": "2026-12-12",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2pkQk5qaGtObWRZVjBZeWJHbFZMVlV0VUZodFEzYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "The food and coffee was excellent. The empanadas are to die for!",
+   "date": "2026-12-12",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25CRFlXaGtNa2xJT0dOMFRFeDJkV0pEWHpsMU9FRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-12",
+   "score": 0.6,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xsVVgxVmpPRUpwYzI5MU9FcGlRbVpCTFRoSk1VRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Muy buena atención, excelente servicio, muy limpio el lugar y buena gastronomía 10 de 10",
+   "date": "2026-12-12",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "ambiente",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tFNU9FTjZPVlV0ZDFKRFFsOVRPRlZUV21RM1ZGRRAB",
+   "local": "darder",
+   "rating": 1,
+   "text": "Muy rico todo pero la tilapia estaba freída un aceite súper sucio , lo único que no me gustó de resto todo muy bueno !",
+   "date": "2026-12-12",
+   "score": -0.1,
+   "label": "neutra",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 0
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2s1TlJXeFplbEZyTVRoRloycHVUV3hQTUhaV2NVRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Una comida deliciosa y un restaurante muy acogedor se siente como en casa!! El trato de las chicas es excelente.. luisa, Raquel y Lesly",
+   "date": "2026-12-12",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "ambiente",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT25CUVFtUlZlbVpCTlVKNWVtSmZaak15VVc5dFQyYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "La atención de lesly es brutal una máquina",
+   "date": "2026-12-12",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT25CRU5WcEtURVJFV1RGQ1FrWTRZUzFKV1ZJdFVXYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Excelente servicio las chicas camareras fueron muy formales , la comida deliciosa, super recomendable, volveré pronto !!",
+   "date": "2026-12-12",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT21KWGJtbEVNV2xZUWxWT1l6aGhhRVZ5ZUhGVVEyYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "un colombiano perfecto para hacer café buenísimo y bollería auténtica, las chicas muy simpáticas .",
+   "date": "2026-12-12",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2xSUFJ6WjVSbUY1TjNkeldGVnlTRUpGUVhFeWMyYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Hoy tomamos un rico desayuno colombiano riquisimo. un bocadillo  de lomo de cerdo  con pan crujiente  ,cafe con leche 😋una linda atencion  de Estefania 😊",
+   "date": "2026-12-12",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2tkVlFsUndPWGN0YlVwYUxYazBiWEpyZDFGdlZVRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Estaba deliciosa la comida, excelente servicio de todo el equipo, en especial Say y Santiago que fueron los que atendieron nuestra mesa. Muchas gracias",
+   "date": "2026-12-12",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2pGNmJGTkNaR1ZITjBzMlVtTklRbFo0WlhadlQwRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "comida, atención,personal exelente atención en todo nos pusieron la canción de cumpleaños nos encantó muchísimo nos sentimos en casa👌😍100%",
+   "date": "2026-12-12",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "ambiente",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2kwNE1EazNZa1U0VkRRMU9VSlpRbFpCZVVWRGFFRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "La comida y la atención de Santi y sai , las personas de caja nos atendieron muy bien y",
+   "date": "2026-12-12",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
   {
    "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xBNVpsQktiRU5vWDNGSGVVaFZNemxIVldwVmNtYxAB",
    "local": "manacor",
