@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T23:49:56+00:00",
+ "updated": "2026-12-12T00:11:50+00:00",
  "locals": [
   {
    "id": "manacor",
@@ -23,6 +23,322 @@
   }
  ],
  "reviews": [
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xBNVpsQktiRU5vWDNGSGVVaFZNemxIVldwVmNtYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Excelente servicio muchas gracias, muy rico todo",
+   "date": "2026-12-11",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pCT2JsOWpkMDlpVFhkdU9YQXRUMnBhYlV4aGNrRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Buena atención, muy amable",
+   "date": "2026-12-11",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25sYWVtd3dlRzlyYTB0SmRrVlZTMjlqVURJNFJuYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy buena la comida la atención excelente los camareros atentos y serviciales .",
+   "date": "2026-12-11",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25kTFVWaHhVVVJXTURSR09GTnpVbEZ4VWxOU01YYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "todo muy rapido , gente amable y la comida deliciosa, volveremos!!",
+   "date": "2026-12-11",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "espera",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT21jeFlsbDFlbEZIVVRCNVQxZFdaVUYyT1hoT1ZrRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-11",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT21GNmJEbEhjSE5uU1dJMVQzbE9XRzlWTlVZemJXYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-11",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2t0MFNYRTBMVGN4Ylc1RlpYZ3piRk5zUlZsdVRrRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "La atención de Viviana y julio a sido excelente<br>Volveré de nuevo<br>La comida 10/10",
+   "date": "2026-12-11",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2pZNWNVeE5kSHB2U0RWYU5FVTFiMmRCTlRSVE1tYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Excelente 👌",
+   "date": "2026-12-11",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2kxRlRUZE5WVlphWHpReFV6SkxTeTF6TjFKSlMwRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "⭐️⭐️⭐️⭐️⭐️ ¡Una experiencia de diez!<br><br>Buenos días. Mi valoración es de cinco estrellas, y si pudiera darles diez, también se los daría.<br><br>Panísimo es un lugar maravilloso, donde no solo disfrutas de una comida deliciosa, sino que también te sientes como en casa, ¡como si estuvieras en Colombia! 🇨🇴❤️<br><br>Quiero destacar especialmente la atención de Julio, el camarero, que es muy amable y atento, y también felicitar a todas las chicas de cocina por el excelente trabajo que hacen. Todo estaba buenísimo, la comida de diez, el servicio de diez y el ambiente espectacular.<br><br>Da gusto encontrar lugares así, donde te atienden con cariño y te hacen sentir tan bien.<br><br>¡Muchísimas felicidades a todo el equipo! Sin duda, volveremos. ❤️🇨🇴",
+   "date": "2026-12-11",
+   "score": 1.0,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "ambiente",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT21FekxWaFZialZKTjJSM2IweEplbG80YVhKR1NuYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Muy rica la comida, pero mucho mejor la atención y amabilidad de Briana✨️",
+   "date": "2026-12-11",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tWRmRFZFhORWxVTVZob1RsWTJZVGQwZEhFeU4wRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Riquisiiimo todo y de postre natilla ufff  el sabor q te devuelve a casa 🇨🇴 RECOMENDADISIMO 🫶🏼",
+   "date": "2026-12-11",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT20xVVQyTTRkblUyVFZOWWRESkVNSEJFUVVGdE0wRRAB",
+   "local": "darder",
+   "rating": 4,
+   "text": "",
+   "date": "2026-12-11",
+   "score": 0.6,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2t4WUxUUkdlSFptVlVzelYxQkxTM05MTWxocmRWRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Valeria muy buena camarera y muy atenta el servicio súper",
+   "date": "2026-12-11",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2pVelUzWXlWV1pwTVRsc2FFMVJVRlJVV1VSQmQwRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "comida excelente! y la atención  por parte de valeria 10 de 10!!",
+   "date": "2026-12-11",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25nNFZGQklORWxDZWs1UmVYQmtTVWRQVlhwelVFRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Muy buena atención la comida espectacular y la chica Valeria que nos atendió en todo momento muy atenta y amable todo el servicio súper y el lugar muy cómodo lo recomendaría 100 por 100",
+   "date": "2026-12-11",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "ambiente",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25WUFpFVmhaVEpRYVZSU2NXbFZiVWx6VEdNMFIwRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Excelente servicio, nos atendió Valeria  y es súper atenta.<br>100% recomendado.",
+   "date": "2026-12-11",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT21sU2JVWktSa3B0TFdVeWJEaE1TVVJSWWw5SmExRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Me a encantado el servicio y la tensión de la señorita valetería 10/10 muy acertada su sugerencia de los menús",
+   "date": "2026-12-11",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT20xRk9WVTVTbnBDUWxSWVJEaDJUaTFVVVMwMmNWRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Me gustó la comida la atención de valeria el postre el establecimiento. Seguro que volvemos",
+   "date": "2026-12-11",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
   {
    "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25WRFRFTndNVkpQVEd0SFNYUlhjSFZ5UkRoS1VIYxAB",
    "local": "manacor",
