@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T02:49:21+00:00",
+ "updated": "2026-12-16T17:49:58+00:00",
  "locals": [
   {
    "id": "manacor",
@@ -23,6 +23,17 @@
   }
  ],
  "reviews": [
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2xsQ1pqbG1hRTlQY21Kb1ZqRkNNMFZ3WHpSVVNYYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-16",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
   {
    "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2treUxWSnJaRFpqV0RGbVMweHNlblpCZURkaFExRRAB",
    "local": "manacor",
