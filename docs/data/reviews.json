@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T22:56:27+00:00",
+ "updated": "2026-12-16T02:49:21+00:00",
  "locals": [
   {
    "id": "manacor",
@@ -23,6 +23,208 @@
   }
  ],
  "reviews": [
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2treUxWSnJaRFpqV0RGbVMweHNlblpCZURkaFExRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Valeria es un encanto",
+   "date": "2026-12-15",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tKb1FuWXdkeTF2U0dnNFJrTlRkRlI0ZWtKRU9IYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Katerine valeria  y yamile chicas muy amables, y la comida muy buena, volveré,gracias por su excelente atención.",
+   "date": "2026-12-15",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2pBd1JuRkNPVkpNTlZoeVdFbHVPSEU0VkhaeFluYxAB",
+   "local": "balmes",
+   "rating": 4,
+   "text": "",
+   "date": "2026-12-15",
+   "score": 0.6,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25WNWFqbGlaMmgwV25ZeFoxaHJTMU5xZDNJMVdYYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Siempre que he ido el servicio ha sido muy atento, rápido y cordial. Todo lo que tienen allí está buenísimo!<br>Es un placer de la vida ir a primera hora y comerte un buñuelo recién hecho :D",
+   "date": "2026-12-14",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "espera",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2kxVGRrZFRja1IzTTNwQ1VFcDFhVGhVYUZwWFNHYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "He ido a almorzar y me a encantado el tamal<br>Me ha hecho recordar a la comida casera de mi abuela. Lo recomiendo al 100",
+   "date": "2026-12-14",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tjeVdtMDVaMFEzWnprME5GbG9XVWN3ZVdoSU9FRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Hoy fue un día muy delicioso disfruté de un tamal exquisito, con ese sabor casero que tanto me encanta. ¡Qué delicia! No pierdan esa sazón tan especial y sigan preparando esas maravillas. Sin duda, volveré a repetir. ¡Totalmente recomendados! 😋👏🏻❤️",
+   "date": "2026-12-13",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pkVlJIaGhaRzVRUVhrNGRVMHhiMWt4WW5kQlVVRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Hoy tuve el gusto de comer un tamal delicioso, con un sabor espectacular. ¡Se nota el amor y la dedicación con que los preparan! Sigan cocinando así de rico, que da gusto volver a comprarles. ¡Muchas felicitaciones y bendiciones! 😋❤️",
+   "date": "2026-12-13",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25veE5rWlBabmxvTWtGeVJtNVpZVk5RYXpsSmNGRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-13",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25Cb1FtNVVjSGR5WDI1TmN6VkpTMk5SYTJOVWRVRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Hola tenía que dejar este comentario por que el tiempo que llevo aquí en este país nunca me había comido algo tan delicioso que me hiciera transportar a la tierita de verdad. Me encantan sus tamales! Están absolutamente deliciosos, con un sabor espectacular. Se nota el amor y la dedicación con que los preparan. Por favor, no cambien nunca la receta y sigan haciéndolos así de ricos. ¡100 % recomendados! 😍🫔❤️ gracias 😇 feliz navidad 🎄",
+   "date": "2026-12-13",
+   "score": 0.97,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2pZeFRGWnVjSGhyYUdSUlEyOTBhbUZZTUZaQldWRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Excelente servicio",
+   "date": "2026-12-13",
+   "score": 0.85,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2pOaFZUa3dMV2cwV0ROallqYzRPVXQ1YW1GRWNsRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Que espectáculo de lugar, su atención, el ambiente de la Tierra. La comida te lleva en un abrir y cerrar de ojos a nuestra bella Colombia.<br><br>Muy agradecidos con la atención de Daniel, formal y muy caballero.<br><br>No dudaré en volver por mis buñuelos en Navidad.",
+   "date": "2026-12-13",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "ambiente",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25KTGRXRXdhMDVTVmpkdWVXdFlUMWRzYkRWTldtYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Excelente servicio y atención por parte de los camareros, Santi y Said super atentos en todo momento y recomendando muchos productos!! Sin duda volveremos!!",
+   "date": "2026-12-13",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
   {
    "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2psdlIwOVFXV2RQV0VocU5FTkRWbTVzVVV4U00zYxAB",
    "local": "manacor",
