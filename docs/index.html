@@ -29,13 +29,13 @@
   <!-- RESUMEN -->
   <section class="view" data-view="resumen" aria-labelledby="h-resumen">
     <div class="vhead"><h1 id="h-resumen" tabindex="-1">Resumen</h1></div>
-    <div class="seg" id="locR" aria-label="Local"></div>
+    <div class="seg" id="locR" role="radiogroup" aria-label="Local"></div>
     <section class="card" aria-labelledby="h-ins">
       <header><h2 id="h-ins">Lo importante</h2><span class="note">Últimos 30 días</span></header>
       <ul class="ins" id="insights"></ul>
       <button class="btn" id="insMore" type="button" hidden></button>
     </section>
-    <div class="kpis" id="kpis" aria-label="Indicadores"></div>
+    <div class="kpis" id="kpis" role="group" aria-label="Indicadores"></div>
     <section class="card" aria-labelledby="h-cmp">
       <header><h2 id="h-cmp">Comparativa por local</h2><span class="note">Toca un local para ver solo ese</span></header>
       <table class="cmp">
@@ -60,7 +60,7 @@
   <!-- TEMAS -->
   <section class="view" data-view="temas" aria-labelledby="h-temas" hidden>
     <div class="vhead"><h1 id="h-temas" tabindex="-1">Temas</h1><p>De qué hablan los clientes y si es para bien o para mal. Ordenados por número de menciones.</p></div>
-    <div class="seg" id="locT" aria-label="Local"></div>
+    <div class="seg" id="locT" role="radiogroup" aria-label="Local"></div>
     <section class="card" aria-label="Menciones por tema">
       <div class="axis" aria-hidden="true"><span>← Para mal</span><span>Para bien →</span></div>
       <div class="div" id="topics"></div>
@@ -73,7 +73,7 @@
   <section class="view" data-view="evolucion" aria-labelledby="h-evo" hidden>
     <div class="vhead"><h1 id="h-evo" tabindex="-1">Evolución</h1><p>Tono de las reseñas mes a mes.</p></div>
     <div class="ctls">
-      <div class="seg" id="locE" aria-label="Local"></div>
+      <div class="seg" id="locE" role="radiogroup" aria-label="Local"></div>
       <div class="seg" id="perE" role="group" aria-label="Periodo"></div>
     </div>
     <section class="card" aria-label="Gráfica de evolución">

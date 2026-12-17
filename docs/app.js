@@ -470,6 +470,7 @@ function placePanel() {
   const P = $("fpanel");
   if (mqWide.matches) { $("fside").append(P); if ($("sheet").open) $("sheet").close(); }
   else $("sheetBody").append(P);
+  $("fside").hidden = !mqWide.matches; // en móvil no se anuncia una zona de filtros vacía
 }
 mqWide.addEventListener("change", placePanel);
 $("fbtn").onclick = () => { $("sheet").showModal(); };
