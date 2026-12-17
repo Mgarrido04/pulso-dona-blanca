@@ -23,17 +23,41 @@ TOPICS = ["sabor", "servicio", "precio", "espera", "ambiente", "porciones"]
 
 
 # ---------------------------------------------------------------- utilidades
+RETRY_CODES = {408, 429, 500, 502, 503, 504}
+RETRY_WAITS = [int(s) for s in os.environ.get("HTTP_RETRY_WAITS", "20,60").split(",") if s.strip()]
+
+
 def http(method, url, headers=None, body=None, timeout=60):
+    """Petición JSON con reintentos ante fallos pasajeros (red, 5xx, 429, 408).
+    Los errores definitivos (clave mala, saldo agotado) no se reintentan."""
     data = json.dumps(body).encode("utf-8") if body is not None else None
     hdrs = {"Content-Type": "application/json"}
     hdrs.update(headers or {})
-    req = urllib.request.Request(url, data=data, method=method, headers=hdrs)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return json.loads(r.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        detail = e.read().decode("utf-8", "replace")[:300]
-        raise RuntimeError(f"{method} {url.split('?')[0]} -> HTTP {e.code}: {detail}")
+    where = url.split("?")[0]
+    for attempt in range(len(RETRY_WAITS) + 1):
+        req = urllib.request.Request(url, data=data, method=method, headers=hdrs)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:300]
+            low = detail.lower()
+            if e.code == 402 or (e.code == 403 and ("limit" in low or "usage" in low or "credit" in low)):
+                raise RuntimeError(f"SALDO AGOTADO en {where} (HTTP {e.code}): {detail}")
+            if e.code in (401, 403):
+                raise RuntimeError(f"CLAVE NO VÁLIDA en {where} (HTTP {e.code}): {detail}")
+            if e.code not in RETRY_CODES or attempt == len(RETRY_WAITS):
+                raise RuntimeError(f"{method} {where} -> HTTP {e.code}: {detail}")
+            problem = f"HTTP {e.code}"
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if attempt == len(RETRY_WAITS):
+                raise RuntimeError(f"{method} {where} -> sin respuesta tras {attempt + 1} intentos ({e})")
+            problem = str(e)
+        except json.JSONDecodeError as e:
+            raise RuntimeError(f"{method} {where} -> la respuesta no es JSON ({e}); puede haber cambiado el formato")
+        wait = RETRY_WAITS[attempt]
+        print(f"   reintento {attempt + 1} en {wait} s ({problem})")
+        time.sleep(wait)
 
 
 def need_env(name):
@@ -69,7 +93,29 @@ def parse_outscraper_date(rv):
             return iso_date(datetime.datetime.strptime(raw[:19], fmt))
         except ValueError:
             continue
-    return iso_date(datetime.datetime.now(datetime.timezone.utc))
+    return None
+
+
+def valid_date(value):
+    """'2026-12-16T10:00:00Z' -> '2026-12-16'. None si falta o no es una fecha razonable."""
+    s = str(value or "")[:10]
+    try:
+        d = datetime.date.fromisoformat(s)
+    except ValueError:
+        return None
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    return s if datetime.date(2005, 1, 1) <= d <= today + datetime.timedelta(days=1) else None
+
+
+def check_format(rows, odd, fields):
+    """Si muchas filas llegan sin los campos esperados, el proveedor ha cambiado el formato."""
+    if odd:
+        print(f"   aviso: {odd} de {rows} reseñas sin {fields}; no se guardan")
+    if rows and odd / rows > 0.3:
+        raise RuntimeError(
+            f"POSIBLE CAMBIO DE FORMATO: {odd} de {rows} reseñas llegan sin {fields}. "
+            "No se guarda nada de este local; revisa el script contra la documentación del proveedor."
+        )
 
 
 def to_rating(v):
@@ -101,11 +147,16 @@ def fetch_outscraper(local, cfg):
         time.sleep(10)
         res = http("GET", res["results_location"], {"X-API-KEY": key}, timeout=120)
     payload = res.get("data", []) if isinstance(res, dict) else res
-    out = []
+    out, rows, odd = [], 0, 0
     for place in flatten(payload):
         print(f"   lugar encontrado: {place.get('name')} | {place.get('full_address') or place.get('address')}")
         for rv in place.get("reviews_data") or []:
             text = (rv.get("review_text") or "").strip()
+            rows += 1
+            date = parse_outscraper_date(rv)
+            if not date:
+                odd += 1
+                continue
             ident = rv.get("review_id") or rv.get("review_link") or hashlib.sha1(
                 f"{rv.get('autor_id')}|{rv.get('review_timestamp')}|{text}".encode("utf-8")
             ).hexdigest()[:20]
@@ -114,8 +165,9 @@ def fetch_outscraper(local, cfg):
                 "local": local["id"],
                 "rating": to_rating(rv.get("review_rating")),
                 "text": text,
-                "date": parse_outscraper_date(rv),
+                "date": date,
             })
+    check_format(rows, odd, "fecha")
     return out
 
 
@@ -142,16 +194,22 @@ def fetch_google(local, cfg):
         f"https://places.googleapis.com/v1/places/{urllib.parse.quote(place_id)}?languageCode=es",
         {"X-Goog-Api-Key": key, "X-Goog-FieldMask": "id,displayName,reviews"},
     )
-    out = []
+    out, rows, odd = [], 0, 0
     for rv in res.get("reviews") or []:
+        rows += 1
+        date = valid_date(rv.get("publishTime"))
+        if not date:
+            odd += 1
+            continue
         txt = ((rv.get("originalText") or rv.get("text") or {}).get("text") or "").strip()
         out.append({
             "id": f"{local['id']}:{rv.get('name') or hashlib.sha1((txt + str(rv.get('publishTime'))).encode()).hexdigest()[:20]}",
             "local": local["id"],
             "rating": to_rating(rv.get("rating")),
             "text": txt,
-            "date": (rv.get("publishTime") or iso_date(datetime.datetime.now(datetime.timezone.utc)))[:10],
+            "date": date,
         })
+    check_format(rows, odd, "publishTime")
     return out
 
 
@@ -188,7 +246,7 @@ def fetch_apify(local, cfg):
             dict(base, maxReviews=n),
             timeout=330,
         )
-        out, shown = [], False
+        out, shown, rows, odd = [], False, 0, 0
         for it in flatten(res):
             if not shown and (it.get("title") or it.get("address")):
                 print(f"   lugar encontrado: {it.get('title')} | {it.get('address')} | placeId={it.get('placeId')}")
@@ -198,14 +256,21 @@ def fetch_apify(local, cfg):
             stars = to_rating(it.get("stars"))
             if not rid and not text and stars is None:
                 continue  # fila del lugar sin reseña
-            ident = rid or hashlib.sha1(f"{it.get('publishedAtDate')}|{text}".encode("utf-8")).hexdigest()[:20]
+            rows += 1
+            date = valid_date(it.get("publishedAtDate"))
+            if not rid or not date:
+                # Sin identificador o sin fecha no se guarda: inventar la fecha (hoy) estropearía
+                # la evolución y un id calculado podría duplicar la reseña más adelante.
+                odd += 1
+                continue
             out.append({
-                "id": f"{local['id']}:{ident}",
+                "id": f"{local['id']}:{rid}",
                 "local": local["id"],
                 "rating": stars,
                 "text": text,
-                "date": (it.get("publishedAtDate") or iso_date(datetime.datetime.now(datetime.timezone.utc)))[:10],
+                "date": date,
             })
+        check_format(rows, odd, "reviewId/publishedAtDate")
         return out
 
     out = run(limit)
