@@ -11,6 +11,7 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="preload" href="data/summary.json" as="fetch" crossorigin>
+<script>try{var t=localStorage.getItem("pulso-tema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -36,7 +37,8 @@
       <button class="btn" id="insMore" type="button" hidden></button>
     </section>
     <div class="kpis" id="kpis" role="group" aria-label="Indicadores"></div>
-    <section class="card" aria-labelledby="h-cmp">
+    <nav class="atajos mob-only" id="atajos" aria-label="Más detalle"></nav>
+    <section class="card desk-only" aria-labelledby="h-cmp">
       <header><h2 id="h-cmp">Comparativa por local</h2><span class="note">Toca un local para ver solo ese</span></header>
       <table class="cmp">
         <thead><tr><th scope="col">Local</th><th class="n" scope="col">Reseñas</th><th class="n" scope="col">Nota</th><th class="n" scope="col">Positivas</th><th class="n" scope="col">Negativas</th><th class="n" scope="col">30 días</th><th scope="col">Tono</th></tr></thead>
@@ -44,7 +46,7 @@
       </table>
       <div class="legend" aria-hidden="true"><span><i class="sw pos"></i>Positivas</span><span><i class="sw neu"></i>Neutras</span><span><i class="sw neg"></i>Negativas</span></div>
     </section>
-    <div class="grid2">
+    <div class="grid2 desk-only">
       <section class="card" aria-labelledby="h-neg">
         <header><h2 id="h-neg">Para revisar</h2><span class="note">Últimas negativas</span></header>
         <div class="rlist" id="negs"></div>
@@ -55,6 +57,49 @@
         <div class="dist" id="dist"></div>
       </section>
     </div>
+  </section>
+
+  <!-- LOCALES (página propia en móvil) -->
+  <section class="view" data-view="locales" aria-labelledby="h-loc" hidden>
+    <div class="vhead"><h1 id="h-loc" tabindex="-1">Locales</h1><p>Toca un local para ver su resumen.</p></div>
+    <table class="cmp">
+      <thead><tr><th scope="col">Local</th><th class="n" scope="col">Reseñas</th><th class="n" scope="col">Nota</th><th class="n" scope="col">Positivas</th><th class="n" scope="col">Negativas</th><th class="n" scope="col">30 días</th><th scope="col">Tono</th></tr></thead>
+      <tbody id="cmpBodyM"></tbody>
+    </table>
+    <div class="legend" aria-hidden="true"><span><i class="sw pos"></i>Positivas</span><span><i class="sw neu"></i>Neutras</span><span><i class="sw neg"></i>Negativas</span></div>
+  </section>
+
+  <!-- VALORACIONES -->
+  <section class="view" data-view="valoraciones" aria-labelledby="h-val" hidden>
+    <div class="vhead"><h1 id="h-val" tabindex="-1">Valoraciones</h1><p>Cuántas reseñas hay de cada número de estrellas. Toca una fila para leerlas.</p></div>
+    <div class="seg" id="locV" role="radiogroup" aria-label="Local"></div>
+    <section class="card" aria-label="Reseñas por estrellas"><div class="dist" id="distM"></div></section>
+  </section>
+
+  <!-- PARA REVISAR -->
+  <section class="view" data-view="revisar" aria-labelledby="h-rev" hidden>
+    <div class="vhead"><h1 id="h-rev" tabindex="-1">Para revisar</h1><p>Las últimas reseñas negativas, que son las que más conviene leer.</p></div>
+    <div class="seg" id="locN" role="radiogroup" aria-label="Local"></div>
+    <div class="rlist" id="negsM"></div>
+    <a class="btn" id="seeNegM" href="#resenas?tono=negativa">Ver todas las negativas</a>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="view" data-view="acerca" aria-labelledby="h-ac" hidden>
+    <div class="vhead"><h1 id="h-ac" tabindex="-1">Cómo funciona</h1></div>
+    <section class="card prose">
+      <h2>De dónde salen los datos</h2>
+      <p>Cada dos días se descargan de Google Maps las reseñas nuevas de los cinco locales. Las antiguas se conservan, así que el histórico solo crece.</p>
+      <h2>Cómo se decide el tono</h2>
+      <p>Claude lee cada reseña y la clasifica como positiva, neutra o negativa, y detecta de qué temas habla. Si en algún momento no está disponible, se estima con las estrellas y con palabras clave. Cada reseña indica cuál de los dos se usó.</p>
+      <p>Es una clasificación automática: alguna reseña dudosa puede estar mal clasificada, por eso conviene leer las negativas.</p>
+      <h2>Datos poco fiables</h2>
+      <p>En Evolución, los meses con menos de 10 reseñas, o anteriores a la primera descarga de un local, salen más claros y con «≈»: hay pocos datos para sacar conclusiones.</p>
+      <h2>Actualización</h2>
+      <p>La fecha y la hora de la cabecera indican cuándo se comprobaron los datos por última vez. Si pasan más de 4 días, aparece un aviso en amarillo.</p>
+      <h2>Informes del equipo</h2>
+      <p>Los informes trimestrales están cifrados y solo se pueden leer con la contraseña. La contraseña no se guarda en el dispositivo.</p>
+    </section>
   </section>
 
   <!-- TEMAS -->
@@ -92,14 +137,6 @@
       <div class="view">
         <div class="rbar">
           <label class="ctl">Buscar en el texto<input type="search" id="q" autocomplete="off" placeholder="Por ejemplo: empanada"></label>
-          <label class="ctl sortc">Ordenar
-            <select id="sort">
-              <option value="new">Más recientes</option>
-              <option value="old">Más antiguas</option>
-              <option value="hi">Más estrellas</option>
-              <option value="lo">Menos estrellas</option>
-            </select>
-          </label>
           <button class="btn fbtn" id="fbtn" type="button" aria-haspopup="dialog">Filtros <span class="count" id="fcount" hidden>0</span></button>
         </div>
         <div class="actives" id="actives" aria-label="Filtros activos"></div>
@@ -110,7 +147,7 @@
     </div>
   </section>
 
-  <p class="foot">El tono de cada reseña lo clasifica Claude leyendo el texto; si no hay clave de Anthropic, se estima con las estrellas y con palabras clave. Cada reseña indica cuál de los dos se usó.</p>
+  <p class="foot">El tono de cada reseña es una clasificación automática. <a href="#acerca">Cómo funciona</a></p>
 </main>
 
 <dialog class="sheet" id="sheet" aria-labelledby="h-sheet">
