@@ -30,7 +30,7 @@
   <!-- RESUMEN -->
   <section class="view" data-view="resumen" aria-labelledby="h-resumen">
     <div class="vhead"><h1 id="h-resumen" tabindex="-1">Resumen</h1></div>
-    <div class="seg" id="locR" role="radiogroup" aria-label="Local"></div>
+    <div class="locsel" id="locR"></div>
     <section class="card" aria-labelledby="h-ins">
       <header><h2 id="h-ins">Lo importante</h2><span class="note">Últimos 30 días</span></header>
       <ul class="ins" id="insights"></ul>
@@ -72,14 +72,14 @@
   <!-- VALORACIONES -->
   <section class="view" data-view="valoraciones" aria-labelledby="h-val" hidden>
     <div class="vhead"><h1 id="h-val" tabindex="-1">Valoraciones</h1><p>Cuántas reseñas hay de cada número de estrellas. Toca una fila para leerlas.</p></div>
-    <div class="seg" id="locV" role="radiogroup" aria-label="Local"></div>
+    <div class="locsel" id="locV"></div>
     <section class="card" aria-label="Reseñas por estrellas"><div class="dist" id="distM"></div></section>
   </section>
 
   <!-- PARA REVISAR -->
   <section class="view" data-view="revisar" aria-labelledby="h-rev" hidden>
     <div class="vhead"><h1 id="h-rev" tabindex="-1">Para revisar</h1><p>Las últimas reseñas negativas, que son las que más conviene leer.</p></div>
-    <div class="seg" id="locN" role="radiogroup" aria-label="Local"></div>
+    <div class="locsel" id="locN"></div>
     <div class="rlist" id="negsM"></div>
     <a class="btn" id="seeNegM" href="#resenas?tono=negativa">Ver todas las negativas</a>
   </section>
@@ -105,7 +105,7 @@
   <!-- TEMAS -->
   <section class="view" data-view="temas" aria-labelledby="h-temas" hidden>
     <div class="vhead"><h1 id="h-temas" tabindex="-1">Temas</h1><p>De qué hablan los clientes y si es para bien o para mal. Ordenados por número de menciones.</p></div>
-    <div class="seg" id="locT" role="radiogroup" aria-label="Local"></div>
+    <div class="locsel" id="locT"></div>
     <section class="card" aria-label="Menciones por tema">
       <div class="axis" aria-hidden="true"><span>← Para mal</span><span>Para bien →</span></div>
       <div class="div" id="topics"></div>
@@ -118,7 +118,7 @@
   <section class="view" data-view="evolucion" aria-labelledby="h-evo" hidden>
     <div class="vhead"><h1 id="h-evo" tabindex="-1">Evolución</h1><p>Tono de las reseñas mes a mes.</p></div>
     <div class="ctls">
-      <div class="seg" id="locE" role="radiogroup" aria-label="Local"></div>
+      <div class="locsel" id="locE"></div>
       <div class="seg" id="perE" role="group" aria-label="Periodo"></div>
     </div>
     <section class="card" aria-label="Gráfica de evolución">
