@@ -197,7 +197,7 @@ $("logout").onclick = () => {
 window.addEventListener("hashchange", () => { if (DATA.size) mostrar(); });
 
 (async function init() {
-  pintarPestanas("informes", false);
+  montarCabecera("informes", false);
   getJSON("data/summary.json").then(s => pintarActualizado(s.comprobado || s.updated)).catch(() => pintarActualizado(null));
   try { INFS = (await getJSON("data/informes.json")).informes || []; } catch (e) { INFS = []; }
   if (!INFS.length) { $("infNote").textContent = "Todavía no hay informes. El primero se publica al terminar el trimestre."; return; }
