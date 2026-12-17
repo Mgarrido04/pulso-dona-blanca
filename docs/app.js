@@ -11,7 +11,7 @@ let LOCALS = [], LNAME = {}, ROWS = [], NEGS = [], SUMMARY = null, HOY = 0;
 let REVIEWS = null, reviewsLoading = null;
 let current = "resumen";
 const S = { local: store.get("pulso-local") || "all" };
-const EV = { local: "all", periodo: store.get("pulso-periodo") || "12" };
+const EV = { periodo: store.get("pulso-periodo") || "12" };
 const F = { local: "all", stars: new Set(), tono: "all", fecha: "all", tema: "all", q: "", sort: "new" };
 let shown = 20;
 
@@ -91,28 +91,27 @@ function renderView() {
   else if (current === "revisar") { localChips($("locN"), S.local, setLocal); renderNegs("negsM", "seeNegM", 10); }
 }
 
-/* selector de local en forma de chips desplazables */
-function localChips(box, value, onPick, counts) {
-  box.textContent = "";
-  box.setAttribute("role", "radiogroup");
-  [{ id: "all", name: "Todos" }, ...LOCALS].forEach(l => {
-    const on = value === l.id;
-    box.append(el("button", { class: "chip", type: "button", role: "radio", "aria-checked": String(on), tabindex: on ? "0" : "-1", onclick: () => onPick(l.id) },
-      l.name, counts ? el("small", { text: counts(l.id) }) : null));
-  });
-  box.onkeydown = e => { // flechas para moverse entre opciones, como un grupo de radio
-    if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
-    const bs = [...box.querySelectorAll("button")]; const i = bs.indexOf(document.activeElement);
-    const n = bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length]; n.focus(); n.click(); e.preventDefault();
-  };
-  const sel = box.querySelector('[aria-checked="true"]'); if (sel) sel.scrollIntoView({ block: "nearest", inline: "nearest" });
+/* selector de local: un desplegable en cada página. El local elegido se comparte entre páginas. */
+function localChips(box, value, onPick) {
+  let sel = box.querySelector("select");
+  if (!sel) {
+    box.textContent = "";
+    box.removeAttribute("role");
+    const id = box.id + "Sel";
+    sel = el("select", { id, onchange: e => onPick(e.target.value) });
+    box.append(el("label", { for: id, text: "Local" }), sel);
+  }
+  const opts = [{ id: "all", name: "Todos los locales" }, ...LOCALS];
+  sel.textContent = "";
+  opts.forEach(l => sel.append(el("option", { value: l.id, text: l.name + " (" + inLocal(ROWS, l.id).length + ")" })));
+  sel.value = value;
 }
-function setLocal(id) { S.local = id; store.set("pulso-local", id); renderView(); const b = document.querySelector('[data-view="' + current + '"] .seg [aria-checked="true"]'); if (b) b.focus(); }
+function setLocal(id) { S.local = id; store.set("pulso-local", id); renderView(); }
 
 /* ---------- RESUMEN ---------- */
 function renderResumen() {
   const rs = inLocal(ROWS, S.local);
-  localChips($("locR"), S.local, setLocal, id => String(inLocal(ROWS, id).length));
+  localChips($("locR"), S.local, setLocal);
   renderInsights(rs); renderKpis(rs);
   renderAtajos(rs);
   if (mqDesk.matches) { renderCompare("cmpBody"); renderDist(rs, "dist"); renderNegs("negs", "seeNeg", 3); }
@@ -193,9 +192,9 @@ function renderAtajos(rs) {
   const box = $("atajos"); box.textContent = "";
   const negs = NEGS.filter(r => S.local === "all" || r.local === S.local).length;
   [["locales", "Comparar locales", LOCALS.length + " locales"],
-   ["temas", "Temas", "De qué hablan"],
    ["valoraciones", "Valoraciones", "Por estrellas"],
-   ["revisar", "Para revisar", negs ? plural(negs, "negativa reciente", "negativas recientes") : "Sin negativas"]]
+   ["revisar", "Para revisar", negs ? plural(negs, "negativa reciente", "negativas recientes") : "Sin negativas"],
+   ["acerca", "Cómo funciona", "De dónde salen los datos"]]
     .forEach(([id, t, d]) => {
       const a = el("a", { class: "atajo", href: "#" + id });
       a.innerHTML = svgI(ICO[id]);
@@ -256,13 +255,13 @@ function renderTemas() {
 
 /* ---------- EVOLUCIÓN ---------- */
 function renderEvolucion() {
-  localChips($("locE"), EV.local, id => { EV.local = id; renderEvolucion(); $("locE").querySelector('[aria-checked="true"]').focus(); });
+  localChips($("locE"), S.local, setLocal);
   const pbox = $("perE"); pbox.textContent = "";
   [["6", "6 meses"], ["12", "12 meses"], ["all", "Todo"]].forEach(([v, t]) => pbox.append(el("button", { class: "chip", type: "button", "aria-pressed": String(EV.periodo === v), onclick: () => { EV.periodo = v; store.set("pulso-periodo", v); renderEvolucion(); } }, t)));
   drawChart();
 }
 function monthsData() {
-  const rs = inLocal(ROWS, EV.local);
+  const rs = inLocal(ROWS, S.local);
   if (!rs.length) return [];
   const g = {};
   rs.forEach(r => { const k = r.date.slice(0, 7); (g[k] = g[k] || []).push(r); });
@@ -270,7 +269,7 @@ function monthsData() {
   let first = Object.keys(g).sort()[0];
   if (EV.periodo !== "all") { const d = new Date(Date.UTC(last.getUTCFullYear(), last.getUTCMonth() - (+EV.periodo - 1), 1)); const k = d.toISOString().slice(0, 7); if (k > first) first = k; }
   // Antes de la primera descarga, cada local solo tiene sus reseñas más recientes: esos meses están incompletos
-  const locs = EV.local === "all" ? LOCALS.map(l => l.id) : [EV.local];
+  const locs = S.local === "all" ? LOCALS.map(l => l.id) : [S.local];
   const starts = locs.map(id => { const x = rs.filter(r => r.local === id); return x.length ? Math.min(...x.map(r => r.day)) : null; }).filter(x => x !== null);
   const cutoff = Math.max(...starts);
   const out = [];
