@@ -61,7 +61,7 @@ const lastDays = (rs, a, b = 0) => rs.filter(r => r.day > HOY - a && r.day <= HO
 const starsTxt = n => "★".repeat(n) + "☆".repeat(5 - n);
 
 /* ---------- navegación por pestañas (#resumen, #temas…) ---------- */
-const TITLES = { resumen: "Resumen", temas: "Temas", evolucion: "Evolución", resenas: "Reseñas" };
+const TITLES = { resumen: "Resumen", locales: "Locales", temas: "Temas", evolucion: "Evolución", valoraciones: "Valoraciones", revisar: "Para revisar", resenas: "Reseñas", acerca: "Cómo funciona" };
 function parseHash() {
   const [v, q] = location.hash.slice(1).split("?");
   return { v: TITLES[v] ? v : "resumen", p: new URLSearchParams(q || "") };
@@ -72,7 +72,7 @@ function route(initial) {
   current = v;
   document.querySelectorAll("[data-view]").forEach(s => { s.hidden = s.dataset.view !== v; });
   document.title = TITLES[v] + " · Pulso Doña Blanca";
-  pintarPestanas(v, true);
+  pintarPestanas(v);
   if (v === "resenas" && p.toString()) applyParams(p);
   renderView();
   if (!initial && changed) { window.scrollTo(0, 0); const h = document.querySelector('[data-view="' + v + '"] h1'); if (h) h.focus({ preventScroll: true }); }
@@ -86,6 +86,9 @@ function renderView() {
   else if (current === "temas") renderTemas();
   else if (current === "evolucion") renderEvolucion();
   else if (current === "resenas") renderResenas();
+  else if (current === "locales") renderCompare("cmpBodyM");
+  else if (current === "valoraciones") { localChips($("locV"), S.local, setLocal); renderDist(inLocal(ROWS, S.local), "distM"); }
+  else if (current === "revisar") { localChips($("locN"), S.local, setLocal); renderNegs("negsM", "seeNegM", 10); }
 }
 
 /* selector de local en forma de chips desplazables */
@@ -110,7 +113,9 @@ function setLocal(id) { S.local = id; store.set("pulso-local", id); renderView()
 function renderResumen() {
   const rs = inLocal(ROWS, S.local);
   localChips($("locR"), S.local, setLocal, id => String(inLocal(ROWS, id).length));
-  renderInsights(rs); renderKpis(rs); renderCompare(); renderDist(rs); renderNegs();
+  renderInsights(rs); renderKpis(rs);
+  renderAtajos(rs);
+  if (mqDesk.matches) { renderCompare("cmpBody"); renderDist(rs, "dist"); renderNegs("negs", "seeNeg", 3); }
 }
 let insAll = false;
 function renderInsights(rs) {
@@ -141,7 +146,7 @@ function renderInsights(rs) {
   }
   const aA = avg(A), aAll = avg(rs);
   if (aA && aAll && A.length >= 5) out.push({ tone: aA - aAll >= .1 ? "good" : aA - aAll <= -.1 ? "bad" : "neu", t: "Nota de los últimos 30 días: " + dec(aA) + " ★", d: "Frente a " + dec(aAll) + " ★ en todo el histórico." });
-  const MAX = 4, lista = insAll ? out : out.slice(0, MAX);
+  const MAX = mqDesk.matches ? 4 : 2, lista = insAll ? out : out.slice(0, MAX);
   lista.forEach(o => box.append(el("li", { class: o.tone },
     el("span", { class: "ico", "aria-hidden": "true", text: o.tone === "good" ? "✓" : o.tone === "bad" ? "!" : "i" }),
     el("div", {}, el("b", {}, el("span", { class: "sr", text: o.tone === "good" ? "Bien: " : o.tone === "bad" ? "Atención: " : "" }), o.t), el("p", { text: o.d })),
@@ -181,13 +186,30 @@ function toneBar(c, n, label, minPct = 12) {
   return bar;
 }
 const counts = rs => { const c = { positiva: 0, neutra: 0, negativa: 0 }; rs.forEach(r => c[r.label]++); return c; };
-function renderCompare() {
-  const tb = $("cmpBody"); tb.textContent = "";
+/* En móvil el Resumen solo lleva lo importante y los indicadores; el resto tiene su propia página */
+const mqDesk = matchMedia("(min-width:900px)");
+mqDesk.addEventListener("change", () => { if (current === "resumen") renderView(); });
+function renderAtajos(rs) {
+  const box = $("atajos"); box.textContent = "";
+  const negs = NEGS.filter(r => S.local === "all" || r.local === S.local).length;
+  [["locales", "Comparar locales", LOCALS.length + " locales"],
+   ["temas", "Temas", "De qué hablan"],
+   ["valoraciones", "Valoraciones", "Por estrellas"],
+   ["revisar", "Para revisar", negs ? plural(negs, "negativa reciente", "negativas recientes") : "Sin negativas"]]
+    .forEach(([id, t, d]) => {
+      const a = el("a", { class: "atajo", href: "#" + id });
+      a.innerHTML = svgI(ICO[id]);
+      a.append(el("span", {}, t, el("small", { text: d })));
+      box.append(a);
+    });
+}
+function renderCompare(tbId) {
+  const tb = $(tbId); tb.textContent = "";
   LOCALS.forEach(l => {
     const rs = inLocal(ROWS, l.id); if (!rs.length) return;
     const c = counts(rs), a = avg(rs), r30 = lastDays(rs, 30);
     const tr = el("tr", { class: S.local === l.id ? "sel" : null },
-      el("td", { class: "name", "data-label": "Local" }, el("button", { class: "rowlink", type: "button", "aria-pressed": String(S.local === l.id), onclick: () => setLocal(S.local === l.id ? "all" : l.id) }, l.name)),
+      el("td", { class: "name", "data-label": "Local" }, el("button", { class: "rowlink", type: "button", "aria-pressed": String(S.local === l.id), onclick: () => { if (current === "locales") { S.local = l.id; store.set("pulso-local", l.id); go("resumen"); } else setLocal(S.local === l.id ? "all" : l.id); } }, l.name)),
       el("td", { class: "n", "data-label": "Reseñas", text: rs.length }),
       el("td", { class: "n", "data-label": "Nota", text: a ? dec(a) + " ★" : "–" }),
       el("td", { class: "n", "data-label": "Positivas", text: pct(c.positiva, rs.length) + "%" }),
@@ -197,8 +219,8 @@ function renderCompare() {
     tb.append(tr);
   });
 }
-function renderDist(rs) {
-  const box = $("dist"); box.textContent = "";
+function renderDist(rs, boxId) {
+  const box = $(boxId); box.textContent = "";
   const x = rs.filter(r => r.rating); if (!x.length) { box.append(el("p", { class: "empty", text: "Sin datos." })); return; }
   const cnt = [0, 0, 0, 0, 0, 0]; x.forEach(r => cnt[r.rating]++);
   const max = Math.max(...cnt);
@@ -206,12 +228,12 @@ function renderDist(rs) {
     el("span", { "aria-hidden": "true", text: n + " ★" }), el("span", { class: "t", "aria-hidden": "true" }, el("i", { style: "width:" + (cnt[n] * 100 / max).toFixed(1) + "%" })),
     el("span", { class: "n", "aria-hidden": "true", text: cnt[n] + " · " + pct(cnt[n], x.length) + "%" }))));
 }
-function renderNegs() {
-  const box = $("negs"); box.textContent = "";
-  const ns = NEGS.filter(r => S.local === "all" || r.local === S.local).sort(byNew).slice(0, 3);
+function renderNegs(boxId, linkId, n) {
+  const box = $(boxId); box.textContent = "";
+  const ns = NEGS.filter(r => S.local === "all" || r.local === S.local).sort(byNew).slice(0, n);
   if (!ns.length) box.append(el("p", { class: "empty", text: "No hay reseñas negativas. Buena señal." }));
   ns.forEach(r => box.append(reviewCard(r, "")));
-  $("seeNeg").href = "#resenas?" + new URLSearchParams({ tono: "negativa", local: S.local });
+  $(linkId).href = "#resenas?" + new URLSearchParams({ tono: "negativa", local: S.local });
 }
 
 /* ---------- TEMAS: barras divergentes ---------- */
@@ -395,6 +417,7 @@ function renderFilterPanel() {
   let gi = 0;
   const opt = (on, txt, fn, extra) => el("button", Object.assign({ class: "chip", type: "button", "data-k": "f" + (gi++), "aria-pressed": String(on), onclick: () => { fn(); shown = 20; renderResenas(); } }, extra || {}), txt);
   P.append(
+    group("Ordenar", [["new", "Más recientes"], ["old", "Más antiguas"], ["hi", "Mejor nota"], ["lo", "Peor nota"]].map(([v, t]) => opt(F.sort === v, t, () => F.sort = v))),
     group("Local", [{ id: "all", name: "Todos" }, ...LOCALS].map(l => opt(F.local === l.id, l.name, () => F.local = l.id))),
     group("Estrellas", [5, 4, 3, 2, 1].map(s => opt(F.stars.has(String(s)), s + " ★", () => F.stars.has(String(s)) ? F.stars.delete(String(s)) : F.stars.add(String(s)), { "aria-label": s + (s === 1 ? " estrella" : " estrellas") }))),
     group("Tono", [["all", "Todos"], ["positiva", "Positivas"], ["neutra", "Neutras"], ["negativa", "Negativas"]].map(([v, t]) => opt(F.tono === v, t, () => F.tono = v))),
@@ -461,7 +484,6 @@ function markClamps() {
 }
 let qt;
 $("q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { F.q = e.target.value; shown = 20; renderResenas(); }, 200); });
-$("sort").addEventListener("change", e => { F.sort = e.target.value; shown = 20; renderResenas(); });
 $("more").onclick = () => { const first = shown; shown += 20; renderResenas().then(() => { const c = $("rlist").children[first]; if (c) { c.setAttribute("tabindex", "-1"); c.focus(); } }); };
 
 /* filtros: en una hoja deslizable en móvil, en una columna fija en escritorio */
@@ -482,6 +504,7 @@ $("sheet").addEventListener("close", () => $("fbtn").focus());
 
 /* ---------- arranque ---------- */
 placePanel();
+montarCabecera(parseHash().v, true);
 route(true);
 load();
 setInterval(() => { if (!document.hidden) load(); }, 30 * 60 * 1000);
