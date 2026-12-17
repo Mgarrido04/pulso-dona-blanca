@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  issues: write               # para abrir un aviso si algo falla
 
 concurrency:
   group: actualizar-resenas
@@ -37,21 +38,35 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Si falla un local (Apify caído, saldo agotado, formato cambiado), los demás
+      # se guardan igualmente; el fallo se avisa al final con un issue.
       - name: Descargar y clasificar reseñas
+        id: descarga
         if: steps.turno.outputs.run == 'true'
-        run: python scripts/update_reviews.py
+        continue-on-error: true
+        run: python scripts/update_reviews.py 2>&1 | tee descarga.log; exit ${PIPESTATUS[0]}
+        shell: bash
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           OUTSCRAPER_API_KEY: ${{ secrets.OUTSCRAPER_API_KEY }}
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
+      # Nada se publica si los datos no pasan la validación: se queda la última versión buena.
+      - name: Validar datos y generar resumen
+        id: validar
+        if: steps.turno.outputs.run == 'true'
+        run: python scripts/validar_y_resumir.py 2>&1 | tee -a descarga.log; exit ${PIPESTATUS[0]}
+        shell: bash
+        env:
+          DESCARGA: ${{ steps.descarga.outcome }}
+
       - name: Guardar cambios
-        if: always() && steps.turno.outputs.run == 'true'
+        if: steps.turno.outputs.run == 'true' && steps.validar.outcome == 'success'
         run: |
           git config user.name "bot-resenas"
           git config user.email "bot-resenas@users.noreply.github.com"
-          git add docs/data/reviews.json
+          git add docs/data/reviews.json docs/data/summary.json
           if git diff --staged --quiet; then
             echo "Sin cambios."
           else
@@ -59,3 +74,31 @@ jobs:
             git pull --rebase
             git push
           fi
+
+      - name: Abrir aviso si algo ha fallado
+        if: always() && steps.turno.outputs.run == 'true' && (steps.descarga.outcome == 'failure' || failure())
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          titulo="Fallo al actualizar las reseñas"
+          {
+            echo "La actualización del $(date -u +%d/%m/%Y) no ha terminado bien. La página sigue mostrando la última versión buena."
+            echo
+            echo "Ejecución: $RUN_URL"
+            echo
+            echo '```'
+            grep -E "ERROR|AVISO|aviso|SALDO|CLAVE|FORMATO|reintento|^  - " descarga.log 2>/dev/null | head -40 || true
+            echo '```'
+          } > aviso.md
+          n=$(gh issue list --state open --search "\"$titulo\" in:title" --json number --jq '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body-file aviso.md
+          else
+            gh issue create --title "$titulo" --body-file aviso.md
+          fi
+
+      - name: Marcar la ejecución como fallida
+        if: steps.descarga.outcome == 'failure'
+        run: exit 1
