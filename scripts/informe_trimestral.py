@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs" / "data" / "reviews.json"
 INFORMES = ROOT / "docs" / "data" / "informes.json"
 ITERACIONES = 600_000
+PAGINA = os.environ.get("PAGINA_URL", "").rstrip("/")
 MARCA = "PULSO1\n"
 MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5")
 
@@ -186,35 +187,6 @@ def ejemplo(d):
     return d["ejemplos"][0][1]
 
 
-MAX_RESENAS = 12
-
-
-def resenas_html(d, nombre):
-    e = html.escape
-    items = sorted(d["resenas"], key=lambda x: x["fecha"], reverse=True)
-    out = []
-    for r in items[:MAX_RESENAS]:
-        texto = r["texto"]
-        if len(texto) > 400:
-            texto = texto[:400].rsplit(" ", 1)[0] + "…"
-        texto = e(texto)
-        for var in {nombre, *(w for w in nombre.split())}:
-            texto = re.sub(re.escape(e(var)), lambda m: f"<b>{m.group(0)}</b>", texto, flags=re.I)
-        color = "#1a6fd1" if r["v"] > 0 else "#c8323c" if r["v"] < 0 else "#b8bcc4"
-        estrellas = ("★" * r["rating"] + "☆" * (5 - r["rating"])) if r.get("rating") else ""
-        fecha = "/".join(reversed(r["fecha"].split("-"))) if r["fecha"] else ""
-        out.append(
-            f"<tr><td width='4' bgcolor='{color}' style='background:{color}'></td>"
-            "<td style='padding:6px 10px;font-size:13px;color:#333;line-height:1.45'>"
-            f"<div style='font-size:12px;color:#8a8577'>{e(fecha)}"
-            + (f" · <span style='color:#d99a00'>{estrellas}</span>" if estrellas else "") + "</div>"
-            f"{texto}</td></tr><tr><td colspan='2' height='6' style='font-size:0;line-height:0'>&nbsp;</td></tr>")
-    extra = len(items) - MAX_RESENAS
-    mas = f"<div style='font-size:12px;color:#8a8577'>… y {extra} más</div>" if extra > 0 else ""
-    return ("<table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='margin-top:10px'>"
-            + "".join(out) + "</table>" + mas)
-
-
 def barra(pos, neu, neg):
     n = pos + neu + neg
     if not n:
@@ -258,8 +230,6 @@ def construir(res, titulo, ini, fin, total, orden_locales, logo_src="cid:logo"):
             filas_txt.append(
                 f"  - {nombre}: {n} {palabra} ({d['pos']} buenas, {d['neg']} malas, {d['neu']} neutras)"
                 + (f", nota media {media_txt}" if media else ""))
-            for rv in sorted(d["resenas"], key=lambda x: x["fecha"], reverse=True)[:MAX_RESENAS]:
-                filas_txt.append(f"      · {rv['fecha']} {rv.get('rating') or ''}★: {rv['texto'][:300]}")
             detalle = f"<span style='color:#1a6fd1'>{d['pos']} buenas</span> · <span style='color:#c8323c'>{d['neg']} malas</span>"
             if d["neu"]:
                 detalle += f" · <span style='color:#6b665a'>{d['neu']} neutras</span>"
@@ -271,7 +241,7 @@ def construir(res, titulo, ini, fin, total, orden_locales, logo_src="cid:logo"):
                 + (f" · <span style='color:#d99a00'>★</span> {media_txt}" if media else "") + "</td></tr></table>"
                 f"<div style='margin:8px 0 6px'>{barra(d['pos'], d['neu'], d['neg'])}</div>"
                 f"<div style='font-size:13px'>{detalle}</div>"
-                + resenas_html(d, nombre)
+                + (f"<div style='font-size:13px;color:#4b5563;margin-top:6px;font-style:italic'>«{e(frase)}»</div>" if frase else "")
                 + "</td></tr>")
         bloques.append(
             "<tr><td style='padding:22px 24px 4px'>"
@@ -292,6 +262,8 @@ def construir(res, titulo, ini, fin, total, orden_locales, logo_src="cid:logo"):
         destacado = ("<tr><td style='padding:0 24px'><div style='background:#fff7d6;border-radius:10px;padding:12px 14px;"
                      "font-size:14px;color:#14120f'>Más mencionada: "
                      f"<b>{e(d['nombres'].most_common(1)[0][0])}</b> ({e(top[0])}), con {n} {'mención' if n == 1 else 'menciones'}.</div></td></tr>")
+    enlace = (f"<tr><td style='padding:18px 24px 0'><a href='{e(PAGINA)}/informes.html' style='display:inline-block;background:#14120f;color:#ffffff;"
+              "padding:10px 16px;border-radius:8px;text-decoration:none;font-size:14px'>Ver las reseñas de cada persona (con contraseña)</a></td></tr>") if PAGINA else ""
     nota = ("Solo aparecen las personas que los clientes nombran en sus reseñas, así que los números son una muestra "
             "pequeña y no una medición completa. Claude puede equivocarse con apodos o nombres mal escritos: "
             "conviene revisarlo antes de sacar conclusiones sobre nadie.")
@@ -309,12 +281,13 @@ def construir(res, titulo, ini, fin, total, orden_locales, logo_src="cid:logo"):
         "<tr><td style='padding:8px 18px 4px'><table role='presentation' width='100%' cellpadding='0' cellspacing='0'><tr>"
         + kpi(total, "reseñas analizadas") + kpi(personas, "personas nombradas") + kpi(menciones, "menciones")
         + "</tr></table></td></tr>"
-        + destacado + cuerpo +
+        + destacado + cuerpo + enlace +
         f"<tr><td style='padding:22px 24px 24px;font-size:12px;color:#8a8577'>{e(nota)}</td></tr>"
         "</table></td></tr></table>"
     )
     txt = (f"Informe trimestral · {titulo}\nReseñas de Google Maps del periodo {periodo}: {total} analizadas.\n"
-           f"{cuerpo_txt}\n\n{nota}\n")
+           f"{cuerpo_txt}\n\n" + (f"Las reseñas de cada persona están en {PAGINA}/informes.html (con contraseña).\n\n" if PAGINA else "")
+           + f"{nota}\n")
     return html_doc, txt
 
 
@@ -360,16 +333,77 @@ def datos_informe(res, titulo, periodo, total, orden_locales):
     return {"v": 2, "titulo": titulo, "periodo": periodo, "total": total, "locales": locales}
 
 
+def _node(payload):
+    r = subprocess.run(["node", str(ROOT / "scripts" / "cifrado.mjs")], input=json.dumps(payload).encode("utf-8"),
+                       capture_output=True)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr.decode("utf-8", "replace").strip().splitlines()[-1] if r.stderr else "error de cifrado")
+    return json.loads(r.stdout.decode("utf-8"))
+
+
 def cifrar(texto, password):
-    """AES-256-CBC con clave derivada por PBKDF2-SHA256; se descifra en el navegador con WebCrypto."""
-    salt, iv = os.urandom(16), os.urandom(16)
-    clave = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, ITERACIONES, 32)
-    r = subprocess.run(
-        ["openssl", "enc", "-aes-256-cbc", "-K", clave.hex(), "-iv", iv.hex()],
-        input=(MARCA + texto).encode("utf-8"), capture_output=True, check=True,
-    )
-    b64 = lambda b: base64.b64encode(b).decode("ascii")
-    return {"iter": ITERACIONES, "salt": b64(salt), "iv": b64(iv), "datos": b64(r.stdout)}
+    """AES-256-GCM con clave PBKDF2-SHA256 (600 000 iteraciones), sal e IV aleatorios.
+    Se hace con Web Crypto en Node, la misma API con la que descifra el navegador."""
+    return _node({"modo": "cifrar", "pass": password, "texto": texto, "iter": ITERACIONES})
+
+
+def descifrar(entrada, password):
+    """Descifra un informe guardado. Admite el formato nuevo (AES-GCM) y el antiguo (AES-CBC)."""
+    if entrada.get("alg") == "AES-GCM":
+        return _node({"modo": "descifrar", "pass": password, "entrada": entrada})["texto"]
+    clave = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), base64.b64decode(entrada["salt"]), entrada["iter"], 32)
+    r = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-K", clave.hex(), "-iv", base64.b64decode(entrada["iv"]).hex()],
+                       input=base64.b64decode(entrada["datos"]), capture_output=True)
+    texto = r.stdout.decode("utf-8", "replace")
+    if r.returncode != 0 or not texto.startswith(MARCA):
+        raise ValueError("contraseña incorrecta")
+    return texto[len(MARCA):]
+
+
+CAMPOS_CIFRADO = ("alg", "iter", "salt", "iv", "datos")
+
+
+def leer_informes():
+    if not INFORMES.exists():
+        return []
+    try:
+        return json.loads(INFORMES.read_text(encoding="utf-8")).get("informes", [])
+    except ValueError:
+        sys.exit("ERROR: informes.json no se puede leer; no se toca para no perder el historial")
+
+
+def escribir_informes(lista):
+    lista.sort(key=lambda i: i["id"], reverse=True)
+    INFORMES.parent.mkdir(parents=True, exist_ok=True)
+    tmp = INFORMES.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"informes": lista}, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(INFORMES)
+
+
+def migrar():
+    """Vuelve a cifrar todos los informes con AES-GCM y la contraseña actual (INFORME_PASS).
+    Si se está cambiando la contraseña, la antigua va en INFORME_PASS_ANTERIOR."""
+    nueva = os.environ.get("INFORME_PASS", "")
+    anterior = os.environ.get("INFORME_PASS_ANTERIOR", "") or nueva
+    if not nueva:
+        sys.exit("ERROR: falta INFORME_PASS")
+    lista, hechos = leer_informes(), 0
+    for inf in lista:
+        try:
+            texto = descifrar(inf, anterior)
+        except Exception:
+            try:
+                texto = descifrar(inf, nueva)
+            except Exception:
+                sys.exit(f"ERROR: el informe {inf.get('id')} no se abre ni con la contraseña anterior ni con la nueva; no se toca nada")
+        for k in CAMPOS_CIFRADO:
+            inf.pop(k, None)
+        inf.update(cifrar(texto, nueva))
+        if descifrar(inf, nueva) != texto:
+            sys.exit(f"ERROR: comprobación fallida al volver a cifrar {inf.get('id')}; no se guarda nada")
+        hechos += 1
+    escribir_informes(lista)
+    print(f"Migrados {hechos} informes a AES-GCM con la contraseña actual.")
 
 
 def guardar_cifrado(id_, titulo, periodo, contenido):
@@ -377,26 +411,21 @@ def guardar_cifrado(id_, titulo, periodo, contenido):
     if not password:
         print("aviso: falta INFORME_PASS; el informe no se guarda en la página")
         return
-    lista = []
-    if INFORMES.exists():
-        try:
-            lista = json.loads(INFORMES.read_text(encoding="utf-8")).get("informes", [])
-        except ValueError:
-            sys.exit("ERROR: informes.json no se puede leer; no se toca para no perder el historial")
-    lista = [i for i in lista if i.get("id") != id_]
+    lista = [i for i in leer_informes() if i.get("id") != id_]
     entrada = {"id": id_, "titulo": titulo, "periodo": periodo,
                "generado": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
     entrada.update(cifrar(contenido, password))
+    if descifrar(entrada, password) != contenido:
+        sys.exit("ERROR: el informe cifrado no se puede descifrar; no se guarda")
     lista.append(entrada)
-    lista.sort(key=lambda i: i["id"], reverse=True)
-    INFORMES.parent.mkdir(parents=True, exist_ok=True)
-    tmp = INFORMES.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"informes": lista}, ensure_ascii=False, indent=1), encoding="utf-8")
-    tmp.replace(INFORMES)
+    escribir_informes(lista)
     print(f"Informe {titulo} guardado cifrado en la página.")
 
 
 def main():
+    if os.environ.get("MIGRAR") == "1":
+        migrar()
+        return
     y, q, ini, fin = rango_trimestre(os.environ.get("TRIMESTRE"))
     titulo = f"T{q} {y}"
     if not DATA.exists():

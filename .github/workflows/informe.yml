@@ -14,9 +14,14 @@ on:
         description: "Escribe 1 para NO enviar el correo y solo comprobar que funciona"
         required: false
         default: ""
+      migrar:
+        description: "Escribe 1 para volver a cifrar todos los informes con la contraseña actual (no genera ni envía nada)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: actualizar-resenas
@@ -32,6 +37,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Generar y enviar el informe
         run: python scripts/informe_trimestral.py
         env:
@@ -40,11 +49,22 @@ jobs:
           MAIL_PASS: ${{ secrets.MAIL_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           INFORME_PASS: ${{ secrets.INFORME_PASS }}
+          # Solo al cambiar la contraseña: la antigua, para volver a cifrar los informes guardados
+          INFORME_PASS_ANTERIOR: ${{ secrets.INFORME_PASS_ANTERIOR }}
+          PAGINA_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
           TRIMESTRE: ${{ github.event.inputs.trimestre }}
           SOLO_VER: ${{ github.event.inputs.solo_ver }}
+          MIGRAR: ${{ github.event.inputs.migrar }}
+
+      # Comprueba que informes.json solo contiene datos cifrados antes de publicarlo
+      - name: Validar datos
+        if: github.event.inputs.solo_ver != '1'
+        run: python scripts/validar_y_resumir.py
+        env:
+          DESCARGA: omitida
 
       - name: Guardar el informe cifrado
-        if: always() && github.event.inputs.solo_ver != '1'
+        if: github.event.inputs.solo_ver != '1'
         run: |
           git config user.name "bot-resenas"
           git config user.email "bot-resenas@users.noreply.github.com"
@@ -56,3 +76,12 @@ jobs:
             git pull --rebase
             git push
           fi
+
+      - name: Abrir aviso si algo ha fallado
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue create --title "Fallo en el informe trimestral" \
+            --body "El informe trimestral no ha terminado bien. Revisa la ejecución: $RUN_URL"
