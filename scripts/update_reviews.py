@@ -342,6 +342,72 @@ def classify_with_claude(items):
     return done
 
 
+# ---------------------------------------------------------------- estimación sin clave
+# Misma lógica que tenía la página: estrellas (65 %) + palabras clave (35 %).
+# Se guarda con "by": "estimacion" y se vuelve a clasificar con Claude cuando haya clave.
+KW_TOPICS = {
+    "sabor": ["sabor", "sabros", "delicios", "rico", "rica", "comida", "plato", "bandeja", "empanada", "arepa", "patacon", "sancocho", "salchipapa", "jugo", "cafe", "pan ", "panader", "postre", "carne"],
+    "servicio": ["servicio", "atencion", "atend", "camarer", "amable", "trato", "personal", "antipatic", "grosero"],
+    "precio": ["precio", "caro", "cara", "barato", "barata", "economic", "pagar", "calidad-precio", "calidad precio"],
+    "espera": ["espera", "esperar", "tard", "lent", "rapid", "demora", "minutos"],
+    "ambiente": ["ambiente", "local", "musica", "decoracion", "terraza", "acogedor", "ruido", "mesa", "limpio", "limpieza", "sucio"],
+    "porciones": ["porcion", "racion", "abundante", "generos", "cantidad", "poca comida", "pequen"],
+}
+POSR = ["delici", "rico", "rica", "ricos", "ricas", "excelent", "buenisim", "genial", "increibl", "recomiend", "autentic", "abundant", "amable", "atent", "rapid", "perfect", "encant", "mejor", "fresc", "sabros", "espectacul", "barato", "barata", "economic", "limpi", "acogedor", "bueno", "buena", "buenos", "buenas", "genero", "maravill", "fantast", "volver", "volveremos", "gustar", "gusto", "cumplio", "agradable", "calid"]
+NEGR = ["malo", "mala", "malos", "malas", "fria", "frio", "frios", "tardar", "tardaron", "tardo", "lent", "tarde", "caro", "cara", "caros", "sucio", "sucia", "desagradable", "groser", "antipatic", "decepcion", "horrible", "pesim", "insipid", "seco", "seca", "poca", "pocos", "espera", "esperar", "demora", "queja", "peor", "nunca mas", "regular", "mediocre", "desastre", "error", "equivoc", "ruido", "pequen"]
+NEGW = {"no", "ni", "nunca", "sin", "tampoco"}
+
+
+def _norm(s):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", str(s).lower()) if not 0x300 <= ord(c) <= 0x36F)
+
+
+def _lex(text):
+    import re
+    t = [w for w in re.split(r"[^a-zñ]+", _norm(text)) if w]
+    p = n = 0
+    for i, w in enumerate(t):
+        flip = (i >= 1 and t[i - 1] in NEGW) or (i >= 2 and t[i - 2] in NEGW)
+        s = 0
+        if len(w) >= 4 and any(w.startswith(r) for r in POSR):
+            s = 1
+        elif len(w) >= 4 and any(w.startswith(r) for r in NEGR):
+            s = -1
+        if not s:
+            continue
+        if flip:
+            s = -s
+        if s > 0:
+            p += 1
+        else:
+            n += 1
+    return (p - n) / (p + n + 1)
+
+
+def estimate(r):
+    import math
+    import re
+    text, rating = r.get("text") or "", r.get("rating")
+    lx = _lex(text)
+    score = 0.65 * ((rating - 3) / 2) + 0.35 * lx if rating else max(-1, min(1, lx * 1.2))
+    topics = []
+    sentences = [x for x in re.split(r"[.!?;\n]+", text) if x.strip()]
+    for tid, kws in KW_TOPICS.items():
+        hit = None
+        for sn in sentences:
+            ns = " " + _norm(sn) + " "
+            if any(k in ns for k in kws):
+                ls = _lex(sn)
+                s = 1 if ls > 0.1 else -1 if ls < -0.1 else ((1 if rating >= 4 else -1 if rating <= 2 else 0) if rating else 0)
+                if hit is None or abs(s) > abs(hit):
+                    hit = s
+        if hit is not None:
+            topics.append({"t": tid, "s": hit})
+    score = math.floor(score * 100 + 0.5) / 100
+    return {"score": score, "label": label_for(score), "topics": topics, "by": "estimacion"}
+
+
 # ---------------------------------------------------------------- principal
 def load_existing():
     if OUT.exists():
@@ -378,10 +444,17 @@ def main():
                 new += 1
         print(f"   {len(fetched)} descargadas, {new} nuevas")
 
-    pending = [r for r in reviews.values() if "label" not in r]
-    if pending:
+    # Con clave: Claude clasifica las nuevas y las que antes se estimaron sin clave.
+    pending = [r for r in reviews.values() if "label" not in r or r.get("by") != "claude"]
+    if pending and os.environ.get("ANTHROPIC_API_KEY", "").strip():
         n = classify_with_claude(pending)
         print(f"· Clasificadas con Claude: {n} de {len(pending)}")
+    # Sin clave (o si falló un lote): estimación por estrellas y palabras clave.
+    est = [r for r in reviews.values() if "label" not in r]
+    for r in est:
+        r.update(estimate(r))
+    if est:
+        print(f"· Estimadas por estrellas y palabras clave: {len(est)}")
 
     ordered = sorted(reviews.values(), key=lambda r: (r.get("date", ""), r["id"]), reverse=True)
     after = json.dumps(sorted(reviews.items()), ensure_ascii=False, sort_keys=True)
