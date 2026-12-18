@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T17:49:58+00:00",
+ "updated": "2026-12-18T13:40:35+00:00",
  "locals": [
   {
    "id": "manacor",
@@ -23,6 +23,141 @@
   }
  ],
  "reviews": [
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2toZldDMVpZMHRYUmpCckxXZFFOVmcwVTFJemJrRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-18",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2paQlZrRjBSSFZ3TkMxdmJXRkdWRlJEYTFWeVMxRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Ojito con este lugar!!<br><br>Por qué está increíble. Los muchachos del servicio lo mejor.",
+   "date": "2026-12-18",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tVMGFEbEVNVEZKWm5SS05sRnVWemhpVUVGWWNHYxAB",
+   "local": "manacor",
+   "rating": 4,
+   "text": "Excelente servicio y excelentes productos",
+   "date": "2026-12-17",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21kc1JsTnVkRzFOZUdKYVZHMUJSRXByTW5GSmFXYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Delicioso sitio colombiano en Inca. Un menú del día grande, completo y muy rico. La sazón es súper colombiana, casi que ni se nota que no estás en Colombia. No tienen muchos platos vegetarianos pero puedes pedirles que te ajusten lo que quieras. En mi caso, pedí una cazuela de fríjoles y pedí que me pusieran más huevo en vez de la carne y lo hicieron sin problema. Consejo para visitantes: en la parte del menú los platos que se llaman \"Para compartir\" son realmente para compartir. Con uno de esos platos comen perfectamente dos personas. Buenísimo.",
+   "date": "2026-12-17",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "porciones",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2tONGNGWmliR0YxVVdsVE1UWm1UR2RhT1RoUWNGRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "un lugar especial muy limpio y ordenado , la comida y la bebida son de otro mundo muy rico todo ! el servicio espectacular santiago super atento y educado con el servicio  y  los clientes felicidades !  los productos bien ofrecidos y descritos por el",
+   "date": "2026-12-17",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "ambiente",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT25velRDMTZjMmxYUkVGQ2RHaDFZV1JxUVdwbWVVRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Musica, comida y servicio estupendo, gracias",
+   "date": "2026-12-17",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "ambiente",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2toQ2RtdFhhelU1TWxreVIxVm5ja3A0Y2tsWGRVRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Han mejorado el servicio hace poco",
+   "date": "2026-12-16",
+   "score": 0.7,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
   {
    "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2xsQ1pqbG1hRTlQY21Kb1ZqRkNNMFZ3WHpSVVNYYxAB",
    "local": "inca",
