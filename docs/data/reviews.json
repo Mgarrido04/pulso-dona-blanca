@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T13:03:58+00:00",
+ "updated": "2026-12-22T14:49:02+00:00",
  "locals": [
   {
    "id": "manacor",
@@ -24,6 +24,17 @@
  ],
  "reviews": [
   {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tKVE1IWnNkemRvWVdrM2MxQTBXRkZKUm5CRE4xRRAB",
+   "local": "inca",
+   "rating": 4,
+   "text": "",
+   "date": "2026-12-22",
+   "score": 0.6,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
    "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xoNlVVTTBXRTFaVlRkM1YxbGpjMVY0YUhScmRGRRAB",
    "local": "manacor",
    "rating": 5,
@@ -44,6 +55,26 @@
    "by": "claude"
   },
   {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tOSFNtODVkRW94Y21aSlpEaFVSMVZFZUZkMVEwRRAB",
+   "local": "manacor",
+   "rating": 3,
+   "text": "Solemos venir a desayunar porque la comida está muy rica, pero lamentablemente la atención de hoy ha dejado mucho que desear.<br>El personal se ha mostrado bastante desagradable, sin saludar, sin apenas mirarnos a la cara y con una actitud poco acogedora. Al preguntarle a la camarera que nos tomaba nota qué nos recomendaba, su respuesta fue un simple «lo que queráis», con una expresión que nos hizo sentir como si estuviéramos molestando.<br>No esperamos un trato especial, simplemente un mínimo de educación, amabilidad y profesionalidad.<br>Es una pena que un sitio con tan buena comida descuide algo tan importante como la atención al cliente. La experiencia gastronómica no depende únicamente de lo que se sirve en el plato, sino también de cómo se hace sentir al cliente.<br>Pedimos a los responsables del establecimiento que hablen con el personal y tomen las medidas necesarias para mejorar la atención al cliente. Nos gustaría seguir viniendo a desayunar y disfrutar tanto de la calidad de la comida como de un trato agradable, sin tener la sensación de que nuestra presencia supone una molestia.",
+   "date": "2026-12-20",
+   "score": -0.3,
+   "label": "negativa",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": -1
+    }
+   ],
+   "by": "claude"
+  },
+  {
    "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25sTVdXOUdhekpOVW1kaVNHeDBlRmxMUkMxemJYYxAB",
    "local": "manacor",
    "rating": 5,
@@ -54,6 +85,26 @@
    "topics": [
     {
      "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25BME0ySnFhelpIZEdZdGRITjRNM1JNWlRGVFJHYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "La comida muy buena y la atención excelente me encanto",
+   "date": "2026-12-20",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
      "s": 1
     }
    ],
@@ -79,6 +130,26 @@
     {
      "t": "porciones",
      "s": -1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2t3eFZVSnJRa2t3ZVRKZk0zaGpObU5hTTJNM1NIYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "Julio fue bastante amable<br>Y los platillos excelentes",
+   "date": "2026-12-20",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
     }
    ],
    "by": "claude"
