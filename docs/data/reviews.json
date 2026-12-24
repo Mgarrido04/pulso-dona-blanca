@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T14:49:02+00:00",
+ "updated": "2026-12-24T14:40:30+00:00",
  "locals": [
   {
    "id": "manacor",
@@ -24,6 +24,38 @@
  ],
  "reviews": [
   {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xOVWQzbGZlREp2V2pnd09HdDRUM1kwZW0xbVMzYxAB",
+   "local": "manacor",
+   "rating": 1,
+   "text": "Definitivamente el peor doña Blanca de toda Mallorca. El camarero moreno muy amable, pero la comunicación con el cliente muy mala. Llegamos primero antes de que llegase una mesa de 2 que estaba al lado nuestra. Nuestra orden fueron 3 pandebonos, una empanada de lechona y un rollo de queso, pero le dieron primero la orden a la mesa de al lado, viendo q nosotros íbamos primero. Al pasaron 10 minutos nos avisaron que no habían más y resulta que se lo habían a ellos primero. Falta de organización con las comandas y se saltan mesas por hacer rápido otras que vienen luego. No volveremos a este Doña Blanca.",
+   "date": "2026-12-24",
+   "score": -0.9,
+   "label": "negativa",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": -1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25aUE16ZDBkWGhYZEZOeVUyOVpkSEZmVjJ0WGIxRRAB",
+   "local": "inca",
+   "rating": 4,
+   "text": "Muy bueno el menú de medio día 14 euros es el precio",
+   "date": "2026-12-23",
+   "score": 0.7,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "precio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
    "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tKVE1IWnNkemRvWVdrM2MxQTBXRkZKUm5CRE4xRRAB",
    "local": "inca",
    "rating": 4,
@@ -31,6 +63,17 @@
    "date": "2026-12-22",
    "score": 0.6,
    "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25nMWRtVlliazQ1YXpWZllYUXdYMkp0TWtsV1VYYxAB",
+   "local": "inca",
+   "rating": 1,
+   "text": "",
+   "date": "2026-12-22",
+   "score": -0.8,
+   "label": "negativa",
    "topics": [],
    "by": "claude"
   },
