@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T14:40:30+00:00",
+ "updated": "2026-12-26T13:58:42+00:00",
  "locals": [
   {
    "id": "manacor",
@@ -32,6 +32,26 @@
    "score": -0.9,
    "label": "negativa",
    "topics": [
+    {
+     "t": "servicio",
+     "s": -1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT2xwR1luSllWWGRLVUZVMFFYQnhiVVpuYVhGU1ZFRRAB",
+   "local": "darder",
+   "rating": 1,
+   "text": "Fui un par de veces y el servicio es muy regular, la comida no está mal pero tampoco destaca mucho, y el servicio de la señora de la caja fue terrible que no dan ganas de volver!",
+   "date": "2026-12-24",
+   "score": -0.8,
+   "label": "negativa",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 0
+    },
     {
      "t": "servicio",
      "s": -1
@@ -468,6 +488,30 @@
     {
      "t": "servicio",
      "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT21OT1ZGaG9PVUpGYjAxT1JWZzFiSFJvYWtjM1NVRRAB",
+   "local": "inca",
+   "rating": 1,
+   "text": "Té dicen que atienden en la mesa, pero si vas justa por el tren debes levantarte, porque el camarero prefiere recoger mesas sucias que atender comandas, encima sirven un vino blanco que nadie verificó que estaba bueno... Sabe a caramelo amargo. Suerte, con los precios y el tipo de servicio 🙏🫡",
+   "date": "2026-12-17",
+   "score": -0.95,
+   "label": "negativa",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": -1
+    },
+    {
+     "t": "sabor",
+     "s": -1
+    },
+    {
+     "t": "precio",
+     "s": -1
     }
    ],
    "by": "claude"
