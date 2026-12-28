@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T13:58:42+00:00",
+ "updated": "2026-12-28T17:30:57+00:00",
  "locals": [
   {
    "id": "manacor",
@@ -23,6 +23,602 @@
   }
  ],
  "reviews": [
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xkck5qWnhRMkpFU1c5cWNEbEtZMnBtTWxCU05HYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-28",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xaMWFHNUdja3N3WlVsTk5tcGlhMHRNVWpOc1VIYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Emily nos atendió increíble",
+   "date": "2026-12-28",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xNMU1WRlFaVzl6Y0ZoVVlqQjRTa290TlY5b05FRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "La chica de gafas, super atenta y excelente servicio. Recomendado para caulquier momento del dia.😊",
+   "date": "2026-12-28",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tGeU1HSXlVa3BvTFZObWIzcHVWelZWZFZwaFMwRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Elexente atención! Me encanta",
+   "date": "2026-12-28",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tGRFZVcHRTV2xUWW1GTFRETlhlVU5CTW0xTWIyYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Una buena atención por Maritza",
+   "date": "2026-12-28",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pkeVVXOW1OVGRtTFVKeU5tTjNNSFJSVFVFeWJWRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Un 10, Merisa encantadora!",
+   "date": "2026-12-28",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pWVU1uQjFXa0oxYzFsR1QyaDRjbFZtUVd0WVNsRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-28",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT214WmMwcEtlR2RoYzB0WE9VUmhNbmhoUjFBMFVYYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Atención bien recibida por Mariza  siempre está queriendo venderme los productos recomiendo el lugar",
+   "date": "2026-12-28",
+   "score": 0.7,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT205dk5EZHFOM0I2VmtsSmJXcDFWMjV3Ykd3NWFYYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy buena experiencia y muy buena atención por parte de Marisa",
+   "date": "2026-12-28",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2pkMWNrbFNkMVJ2ZFdvMk1HZGtXa3B4VTFkTExXYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "He ido con un amiga de otro país que no conocía la gastronomia colombiana y quedó encantada, la atención además es rápida y profesional, los David's son encantadores, aunque no había michelada en la carta me la prepararon sin ningún problema y la verdad que detalles como esos son los que hacen que quieras volver. Además la calidad, cantidad, precio son razonables.",
+   "date": "2026-12-28",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "precio",
+     "s": 1
+    },
+    {
+     "t": "porciones",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xoS1ZGWlZXR2xxV2t4ZmEwc3hjRVY0ZEVjeWVVRRAB",
+   "local": "forti",
+   "rating": 3,
+   "text": "",
+   "date": "2026-12-28",
+   "score": 0.0,
+   "label": "neutra",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25oeWJrc3RSRlZwZWtZMk1YZzJjamRvZEhoaWMxRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Muy buena atención y un buen lugar para compartir.",
+   "date": "2026-12-28",
+   "score": 0.85,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "ambiente",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT25scmJsRmFWR3Q1ZWtWTGNEaGtXR0ZCVGpGaVFuYxAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "Comida excelente y el servicio muy bueno , calidad precio muy bien .",
+   "date": "2026-12-28",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "precio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2taRmQzQlpWbVl5TW5SNmRHbHBlRll5VlMxblNXYxAB",
+   "local": "manacor",
+   "rating": 1,
+   "text": "Comida sabrosa, pero muy mala atencion",
+   "date": "2026-12-27",
+   "score": -0.5,
+   "label": "negativa",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": -1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25kTE1XaG5ZelZ5WDJsYWJGQmZkVzk0ZFU5emNYYxAB",
+   "local": "manacor",
+   "rating": 1,
+   "text": "Muy mal servicio, ne nada sirve que la comida este buena si te atienden mal",
+   "date": "2026-12-27",
+   "score": -0.9,
+   "label": "negativa",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": -1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT21wRVJ6bHRka1ZEYUZVMk9WbGFNVmhUYUVWMWQyYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Un sitio muy acogedor, comida con una sazón colombiana original, la atención de Maritza de 10, recomiendo venir, y si estás por Palma de Mallorca un sitio que no puede faltar en tu visita.",
+   "date": "2026-12-27",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "ambiente",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2xOeUxYbENPVFJsVjFsYU1sVTVkbTV0V1VKTGFtYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-27",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tscE5tZDVZbFZRYjBsSGVXcEZSRTV1UVVkU2QzYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-27",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tRelUyZDZabnB1Y1U1Nk9XeGxjQzEzU25Sb2NtYxAB",
+   "local": "inca",
+   "rating": 4,
+   "text": "",
+   "date": "2026-12-27",
+   "score": 0.6,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25wNlprNVVTM1l3Uld0SGFGaHhaVU50YVdwTGNYYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-27",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25ScWQxZFdWbU5GTFhvME5HeE1ZV3R1ZEZVM1ZYYxAB",
+   "local": "inca",
+   "rating": 4,
+   "text": "Comida típica colombiana, buen lugar",
+   "date": "2026-12-27",
+   "score": 0.6,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "ambiente",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25Gek1sWnRiek5ST0dSd1YxOWtNVUZpWkhacGJWRRAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-27",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25sNFFWQldkVmxTZW1Rd1dtSnliSHAxUlV4VmJWRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-27",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xwdU9GTjRiWFU0Y0doNFRYUmFPVlZSYUZCUWFYYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-26",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xaT1FYSklSVE5oUWtkMU0yUkJZbkZ6WmxCTFpVRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-26",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2toSE0xTk5WM0IwUzNCMU1XMTVTSFk1YVRkd05WRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy buen servicio atención muy buena y la comida muy buena y platos muy grandes .100% recomendado",
+   "date": "2026-12-26",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "porciones",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2tkdk5qazFZazVMVW1kdFRXRnBVVmxrYldGTU1uYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Excelente atención y excelente Comida",
+   "date": "2026-12-26",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2taWVlXVk1ibXRyYUdKSVEycDRVMU5RVkdZNFZYYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-26",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2sxTmJqSlJUVEpRTUdFeFdXb3hVM0U1UW5sM1dtYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy rico la salchipapa 10/10",
+   "date": "2026-12-26",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2sxNlJEVlNNbEZqV1RGR1lWSXhOR016VGxCVFRWRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Excelente servicio y la comida muy buena ☺️",
+   "date": "2026-12-26",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2s1amExWnRWblUxU0VaYVZYQnBVbFpxWkd0Q1owRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Muy bien servicio y la comida muy rica",
+   "date": "2026-12-26",
+   "score": 0.85,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT21WNlMzZGFhV0ZtTjNGNmEwUmtkRFJWZFRCUWJFRRAB",
+   "local": "manacor",
+   "rating": 4,
+   "text": "Me ha gustado muchísimo. La gente, el ambiente, los empleados.",
+   "date": "2026-12-26",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "ambiente",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT2tGclVHVnJZbUpWYVd0cVdtMDFVbkZrTFU5V1VWRRAB",
+   "local": "inca",
+   "rating": 1,
+   "text": "Super mal servicio la verdad, desde que llegamos nos tocó a nosotros organizarnos la mesa porque aunque había mucho personal todos estaban en su cuento, el servicio de las chicas de la barra y el camarero fatal y ni que decir de las cocineras... Llegamos a comer aún había servicio de menú y solo habían dos mesas ocupadas, pedimos el menú del día que en teoría era sancocho de costilla donde no se vio sino el final del sancocho sin papa, sin costilla, sin plátano y la única mazorca que quedó, habiendo llegado en buen momento atendieron todas las mesas que llegaron mucho después que nosotros y al final no había comida porque se acabó el menú.... Pero eso sí para combrar una sopa que no tenía ni ripio de carne si hay servicio ... Y no solo era un menú eran tres  ninguno tenía el tal sancocho de costilla que decían y solo uno de los tres llegó el segundo plato a la mesa.... Definitivamente dejan mucho que desear....by súmele que salen las cocineras enfadadas a pelear por qué les han pedido cosas que no hay....  Ah bueno se me olvidaba decir que por un ripio de sopa pagamos 12€ por cada una... Unos ladrones total",
+   "date": "2026-12-26",
+   "score": -0.9,
+   "label": "negativa",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": -1
+    },
+    {
+     "t": "espera",
+     "s": -1
+    },
+    {
+     "t": "sabor",
+     "s": -1
+    },
+    {
+     "t": "porciones",
+     "s": -1
+    },
+    {
+     "t": "precio",
+     "s": -1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT20xNmIxSlVhR2x5ZVVReFpVNXVURlF6WTBKYWJtYxAB",
+   "local": "inca",
+   "rating": 1,
+   "text": "Que atencion tan mala, llegas y nadie te atiende, luego pides, y se demora demasiado tiempo en llegar la comida, tanto que le daban la la comida a la gente que llegó despues. (Pedian lo mismo que pedimos nosotros, MENU DEL SABADO.<br>Ahora la comida. Después de esperar cerca de una hora llega un plato de sancocho de costilla que no tenía costilla, (solo caldo) parece el fondo de la olla.<br>Luego cuando todo parecía mejorar paso media hora y el segundo nunca llego las personas que venían con nosotros terminaron sus platos y el nuestro nunca llego. lo peor fue al pagar , nos querían cobrar unos menú completos que nunca nos sirvieron, y luego de hablar con la cajera, nos cobra 11 euros por un plato de sancocho que no valía para nada. Allá no se<br>puede volver.",
+   "date": "2026-12-26",
+   "score": -0.95,
+   "label": "negativa",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": -1
+    },
+    {
+     "t": "espera",
+     "s": -1
+    },
+    {
+     "t": "sabor",
+     "s": -1
+    },
+    {
+     "t": "porciones",
+     "s": -1
+    },
+    {
+     "t": "precio",
+     "s": -1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT2xVMU9YWkVXRGxuUmsxdGExbHBURzB4VDFSa1kyYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Excelente atención de yina y la comida muy rica De Diego",
+   "date": "2026-12-26",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    },
+    {
+     "t": "sabor",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
   {
    "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xOVWQzbGZlREp2V2pnd09HdDRUM1kwZW0xbVMzYxAB",
    "local": "manacor",
