@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T17:30:57+00:00",
+ "updated": "2026-12-30T14:57:19+00:00",
  "locals": [
   {
    "id": "manacor",
@@ -23,6 +23,87 @@
   }
  ],
  "reviews": [
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25od1JqVlRWR3hQWHpKR2JXNUtTMlZHVDBGS1ZrRRAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Un excelente trato de Briana y gina",
+   "date": "2026-12-30",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT201MFMzbzNWRU5OTUhWeWNXSkdTR290ZDI0NWMyYxAB",
+   "local": "forti",
+   "rating": 5,
+   "text": "Excelente servicio y atención",
+   "date": "2026-12-30",
+   "score": 0.95,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "darder:Ci9DQUlRQUNvZENodHljRjlvT25aaE1sWmFNekJZYVdOU1NEbDFUamxVV214NVMwRRAB",
+   "local": "darder",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-30",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xsRFJraGtiMFpFZERkalF6ZFZTVkJYWmtwa1gyYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Excelente atención, la chica rubia con lentes muy amable.",
+   "date": "2026-12-29",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2pOc1VGRm1SRnBvWlVoNGRUSlNkMlpuWTJWVGFuYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-29",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT21jd01pMVphV3cxYUhKM1QyMXRiSFI1UVdRMFFVRRAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-29",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
   {
    "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT2xkck5qWnhRMkpFU1c5cWNEbEtZMnBtTWxCU05HYxAB",
    "local": "manacor",
@@ -229,6 +310,33 @@
      "t": "servicio",
      "s": 1
     },
+    {
+     "t": "precio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT2pGWVREaEdlR1oyWVVsdk5IbGlWSEZsWDNKclYyYxAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-28",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25wbWNubG1TV2hYUjE5VmJFVnVSRWRDY1ZSMWVGRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Buen precio y calidad",
+   "date": "2026-12-28",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
     {
      "t": "precio",
      "s": 1
