@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T14:57:19+00:00",
+ "updated": "2027-01-01T15:35:58+00:00",
  "locals": [
   {
    "id": "manacor",
@@ -23,6 +23,57 @@
   }
  ],
  "reviews": [
+  {
+   "id": "manacor:Ci9DQUlRQUNvZENodHljRjlvT25sbGVYRTFORXhHVVVWVFQwVnROa1pyT1d4MVpIYxAB",
+   "local": "manacor",
+   "rating": 5,
+   "text": "Buen café y servicio",
+   "date": "2026-12-31",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
+  {
+   "id": "inca:Ci9DQUlRQUNvZENodHljRjlvT25sR2RWZGxabTV6V1dremVEQndUbHBMZEd4VVgyYxAB",
+   "local": "inca",
+   "rating": 5,
+   "text": "",
+   "date": "2026-12-31",
+   "score": 0.8,
+   "label": "positiva",
+   "topics": [],
+   "by": "claude"
+  },
+  {
+   "id": "balmes:Ci9DQUlRQUNvZENodHljRjlvT25oU2VFOW9lbEpNYW1VNFZqQnRNbkJyTkROMk5GRRAB",
+   "local": "balmes",
+   "rating": 5,
+   "text": "Muy rico desayuno colombiano y buen servicio",
+   "date": "2026-12-31",
+   "score": 0.9,
+   "label": "positiva",
+   "topics": [
+    {
+     "t": "sabor",
+     "s": 1
+    },
+    {
+     "t": "servicio",
+     "s": 1
+    }
+   ],
+   "by": "claude"
+  },
   {
    "id": "forti:Ci9DQUlRQUNvZENodHljRjlvT25od1JqVlRWR3hQWHpKR2JXNUtTMlZHVDBGS1ZrRRAB",
    "local": "forti",
